@@ -6,44 +6,44 @@
 <title>Artpeace — Document Portal</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:#0D1117;color:#E6EDF3;min-height:100vh;font-size:14px;line-height:1.6}
+body{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:#F4F6FA;color:#1A1A2E;min-height:100vh;font-size:14px;line-height:1.6}
 
-.header{background:#161B22;border-bottom:1px solid #21262D;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
-.header-left .co{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#6E7681;margin-bottom:2px}
-.header-left h1{font-size:17px;font-weight:800;color:#E6EDF3}
+.header{background:#fff;border-bottom:1px solid #E2E8F0;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.header-left .co{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#9AA5B4;margin-bottom:2px}
+.header-left h1{font-size:17px;font-weight:800;color:#1B2F6B}
 .hdr-right{display:flex;align-items:center;gap:12px}
-#hcount{font-size:12px;color:#6E7681}
-#rbtn{display:none;background:none;border:1px solid #30363D;color:#8B949E;padding:4px 12px;border-radius:6px;cursor:pointer;font-size:12px;font-family:inherit;transition:.15s}
-#rbtn:hover{border-color:#58A6FF;color:#58A6FF}
+#hcount{font-size:12px;color:#9AA5B4}
+#rbtn{display:none;background:none;border:1px solid #E2E8F0;color:#6B7A99;padding:4px 12px;border-radius:6px;cursor:pointer;font-size:12px;font-family:inherit;transition:.15s}
+#rbtn:hover{border-color:#1B2F6B;color:#1B2F6B}
 
 .main{padding:28px 32px;max-width:1400px;margin:0 auto}
 
 .section{margin-bottom:36px}
-.sec-hd{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #21262D}
+.sec-hd{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #E2E8F0}
 .sec-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
 .sec-name{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.sec-cnt{font-size:11px;color:#6E7681;margin-left:auto;background:#21262D;padding:2px 8px;border-radius:10px}
+.sec-cnt{font-size:11px;color:#9AA5B4;margin-left:auto;background:#EDF0F7;padding:2px 8px;border-radius:10px;color:#6B7A99}
 
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 
-.card{background:#161B22;border:1px solid #21262D;border-radius:8px;overflow:hidden;position:relative;transition:border-color .15s,transform .2s,opacity .2s}
-.card:hover{border-color:#30363D;transform:translateY(-1px)}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:8px;overflow:hidden;position:relative;transition:border-color .15s,box-shadow .15s,transform .2s,opacity .2s}
+.card:hover{border-color:#C5CEDF;box-shadow:0 4px 16px rgba(27,47,107,.1);transform:translateY(-2px)}
 .card-bar{height:3px;width:100%}
 .card-body{padding:12px 12px 10px 14px}
-.card-tag{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;opacity:.7}
-.card-title{font-size:13px;font-weight:700;color:#E6EDF3;line-height:1.4;margin-bottom:3px}
-.card-desc{font-size:11.5px;color:#8B949E;line-height:1.5}
-.card-foot{padding:7px 10px 8px 14px;display:flex;align-items:center;justify-content:space-between;background:#0D1117;border-top:1px solid #21262D}
-.card-date{font-size:10.5px;color:#6E7681}
+.card-tag{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;opacity:.8}
+.card-title{font-size:13px;font-weight:700;color:#1A1A2E;line-height:1.4;margin-bottom:3px}
+.card-desc{font-size:11.5px;color:#6B7A99;line-height:1.5}
+.card-foot{padding:7px 10px 8px 14px;display:flex;align-items:center;justify-content:space-between;background:#F9FAFB;border-top:1px solid #E2E8F0}
+.card-date{font-size:10.5px;color:#9AA5B4}
 .card-acts{display:flex;align-items:center;gap:6px}
-.btn-open{font-size:11px;font-weight:600;color:#58A6FF;text-decoration:none;padding:3px 9px;border:1px solid #1F3D5C;border-radius:4px;transition:.15s;white-space:nowrap}
-.btn-open:hover{background:#1F3D5C}
-.btn-del{background:none;border:none;color:#6E7681;font-size:14px;cursor:pointer;padding:3px 6px;border-radius:4px;transition:.15s;line-height:1;font-family:inherit}
-.btn-del:hover{color:#FF6B6B;background:rgba(255,107,107,.12)}
+.btn-open{font-size:11px;font-weight:600;color:#1B2F6B;text-decoration:none;padding:3px 9px;border:1px solid #C5CEDF;border-radius:4px;transition:.15s;white-space:nowrap;background:#fff}
+.btn-open:hover{background:#EEF2FF;border-color:#1B2F6B}
+.btn-del{background:none;border:none;color:#C5CEDF;font-size:14px;cursor:pointer;padding:3px 6px;border-radius:4px;transition:.15s;line-height:1;font-family:inherit}
+.btn-del:hover{color:#E85D26;background:rgba(232,93,38,.08)}
 
 .section[data-empty="true"]{display:none}
 
-footer{text-align:center;padding:24px;color:#6E7681;font-size:11px;border-top:1px solid #21262D;margin-top:16px}
+footer{text-align:center;padding:24px;color:#9AA5B4;font-size:11px;border-top:1px solid #E2E8F0;margin-top:16px}
 
 @media(max-width:600px){
   .header{padding:14px 16px}
