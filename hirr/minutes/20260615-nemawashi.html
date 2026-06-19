@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>根回しメモ 2026.06.15 | 橋本・久保へ / AP内部</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b24;
+      --border: #272e3c;
+      --gold: #c9a84c;
+      --text: #ced4de;
+      --muted: #6e7889;
+      --green: #3ecf6b;
+      --red: #e05555;
+      --yellow: #e8b840;
+      --blue: #5b9cf6;
+      --purple: #a78bde;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; font-size: 14px; line-height: 1.8; padding: 0; }
+
+    .doc-header {
+      background: var(--surface);
+      border-bottom: 2px solid var(--red);
+      padding: 24px 48px 20px;
+    }
+    .ap-only {
+      display: inline-block;
+      background: #2a0808;
+      color: var(--red);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      padding: 3px 10px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+    }
+    .doc-header h1 { font-size: 22px; color: #edf0f6; font-weight: 700; margin-bottom: 6px; }
+    .doc-header .meta { font-size: 12px; color: var(--muted); }
+
+    main { max-width: 760px; margin: 0 auto; padding: 44px 48px 100px; }
+
+    /* 前提 */
+    .premise {
+      background: #12100a;
+      border: 1px solid var(--yellow);
+      border-radius: 6px;
+      padding: 18px 22px;
+      margin-bottom: 40px;
+    }
+    .premise h2 { font-size: 13px; color: var(--yellow); margin-bottom: 10px; letter-spacing: .05em; }
+    .premise p { font-size: 13px; color: #c8b060; margin-bottom: 6px; }
+
+    /* 人物セクション */
+    .person-section { margin-bottom: 56px; }
+    .person-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid;
+    }
+    .person-header.hashimoto { border-color: var(--blue); }
+    .person-header.kubo { border-color: var(--purple); }
+
+    .person-icon {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 900;
+      flex-shrink: 0;
+    }
+    .person-icon.h { background: #080c14; color: var(--blue); border: 2px solid var(--blue); }
+    .person-icon.k { background: #0d0a18; color: var(--purple); border: 2px solid var(--purple); }
+
+    .person-name { font-size: 20px; font-weight: 700; color: #edf0f6; }
+    .person-role { font-size: 12px; color: var(--muted); }
+
+    /* タスクカード */
+    .task {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .task-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface);
+    }
+    .timing-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .timing-badge.h { background: #080c14; color: var(--blue); }
+    .timing-badge.k { background: #0d0a18; color: var(--purple); }
+
+    .task-title { font-size: 14px; color: #c8d0de; font-weight: 700; }
+
+    .task-body { padding: 14px 16px; background: #0d1117; }
+
+    /* 言ってほしいこと */
+    .say-box {
+      border-left: 3px solid;
+      padding: 10px 14px;
+      margin: 8px 0;
+      border-radius: 0 4px 4px 0;
+      font-size: 13px;
+    }
+    .say-box.h { border-color: var(--blue); background: #080c14; color: #a0c8f0; }
+    .say-box.k { border-color: var(--purple); background: #0d0a18; color: #c0a8f0; }
+    .say-box .say-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      margin-bottom: 5px;
+    }
+    .say-box.h .say-label { color: var(--blue); }
+    .say-box.k .say-label { color: var(--purple); }
+
+    .note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    p { margin-bottom: 6px; }
+    ul { padding-left: 18px; }
+    li { margin-bottom: 3px; font-size: 13px; }
+    a { color: var(--gold); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<div class="doc-header">
+  <div class="ap-only">AP内部 / HIRR非公開</div>
+  <h1>根回しメモ — 橋本・久保へ</h1>
+  <div class="meta">2026年6月15日 MTG前に共有。「このタイミングでこれを言ってほしい」の一覧。</div>
+</div>
+
+<main>
+
+  <!-- 前提 -->
+  <div class="premise">
+    <h2>前提共有（MTG前に二人に伝えること）</h2>
+    <p><strong style="color:var(--yellow);">ファシリは新井が全部回す。</strong>二人は新井が「振る」タイミングでだけ話せばOK。自発的に話す必要はない。</p>
+    <p>松本は本日不在・今後出席なし。HIRRへは「AP体制の一部変更で橋本が実務進行を担当」と紹介するのみ。詳細説明不要。</p>
+    <p>今日のゴールは「誰が何をいつまでに」を全員明言して終わること。議論を深堀りするよりも決める会。</p>
+  </div>
+
+  <!-- 橋本 -->
+  <div class="person-section">
+    <div class="person-header hashimoto">
+      <div class="person-icon h">橋</div>
+      <div>
+        <div class="person-name">橋本</div>
+        <div class="person-role">コーディング担当 / 松本引き継ぎ / 実務進行</div>
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="task-header">
+        <span class="timing-badge h">5:00〜20:00 ／ 04①</span>
+        <span class="task-title">予約定期仕様 — 技術補足</span>
+      </div>
+      <div class="task-body">
+        <p style="color:var(--muted);font-size:13px;">新井が「橋本、技術的な補足をお願い」と振ったら話す。</p>
+        <div class="say-box h">
+          <div class="say-label">言ってほしいこと</div>
+          「ecforce上での実装方式については、〔事前に確認できていれば状況を一言〕。SBペイメントの審査結果次第で対応が変わりますが、Amazon Payで受注開始できる状態は整えます。」
+        </div>
+        <div class="note">事前にecforceへの確認状況を把握しておくと◎。SBPSの結果が出ていたら先に教えてほしい。</div>
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="task-header">
+        <span class="timing-badge h">41:00〜47:00 ／ 05⑥</span>
+        <span class="task-title">ドメイン切替 — 公開当日の切替確認</span>
+      </div>
+      <div class="task-body">
+        <p style="color:var(--muted);font-size:13px;">新井が「橋本、ドメインの件をお願い」と振ったら話す。お名前.comのログイン情報はすでに取得済み。今日確認するのは当日の切替段取りのみ。</p>
+        <div class="say-box h">
+          <div class="say-label">言ってほしいこと</div>
+          「お名前.comのログイン情報はいただいていますので、ドメイン設定自体は進められます。公開当日の切替作業については、〔切替タイミング〕に実施予定です。当日HIRR側で確認いただきたい点があればお伝えください。」
+        </div>
+        <div class="note">切替当日に問題が起きた場合の連絡先（HIRR側の担当者）を確認しておく。</div>
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="task-header">
+        <span class="timing-badge h">41:00〜46:00 ／ 05⑧</span>
+        <span class="task-title">Amazon Pay — 認証情報依頼</span>
+      </div>
+      <div class="task-body">
+        <p style="color:var(--muted);font-size:13px;">ドメインの話に続けてそのまま話す。</p>
+        <div class="say-box h">
+          <div class="say-label">言ってほしいこと</div>
+          「Amazon Payの認証情報の共有もお願いできますか？ecforceへの連携設定を進めます。こちらも今週中にいただけると助かります。」
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 久保 -->
+  <div class="person-section">
+    <div class="person-header kubo">
+      <div class="person-icon k">久</div>
+      <div>
+        <div class="person-name">久保</div>
+        <div class="person-role">デザイン担当 / ディレクションサポート</div>
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="task-header">
+        <span class="timing-badge k">38:00〜41:00 ／ 05⑤</span>
+        <span class="task-title">ロゴ — 状況説明・方向性確認・6月末FIX合意</span>
+      </div>
+      <div class="task-body">
+        <p style="color:var(--muted);font-size:13px;">新井が「久保から話してもらいます」と振ったら、このセクションは久保が主体で進める。状況報告 → 方向性確認 → 期限合意の流れで。</p>
+        <div class="say-box k">
+          <div class="say-label">言ってほしいこと（流れ）</div>
+          ① 現状報告：「現在〔状況〕まで進んでいます。」<br>
+          ② 方向性確認：「〔デザイン方向〕でよいか確認させてください。」<br>
+          ③ 期限合意：「パッケージ発注のリードタイムから逆算して6月末FIXが必要です。完成度100%でなくても発注できる状態で進めます。6月末FIXで合意いただけますか？」
+        </div>
+        <div class="note">細かいデザインの議論が始まったら「詳細は別途確認します」で次に進めてOK。期限合意だけ取れれば十分。</div>
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="task-header">
+        <span class="timing-badge k">33:00〜38:00 ／ 05④</span>
+        <span class="task-title">カテゴリ / ラベル — ユーザー導線の補足説明</span>
+      </div>
+      <div class="task-body">
+        <p style="color:var(--muted);font-size:13px;">新井が「久保から実際の見せ方を補足してもらいます」と振ったら話す。1分以内でOK。</p>
+        <div class="say-box k">
+          <div class="say-label">言ってほしいこと</div>
+          「実際のユーザーの見え方としては、まず『予約販売を見る』へ誘導する導線を最上位に置きます。次に『いま買えるお米を見る』、その後に用途ラベルで品種を絞っていただく流れを想定しています。7〜9月は予約が主役なので、サイト全体がその方向に寄っています。」
+        </div>
+        <div class="note">HIRR側が「実際の画面どうなるの？」と聞いてきたら、「ワイヤーフレームで別途お見せします」と添えてOK。</div>
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="task-header">
+        <span class="timing-badge k">41:00〜47:00 ／ 05⑨</span>
+        <span class="task-title">商品詳細・商品一覧 デザイン — 現状共有・方針確認</span>
+      </div>
+      <div class="task-body">
+        <p style="color:var(--muted);font-size:13px;">新井が「久保から話してもらいます」と振ったら主体で進める。現状共有 → 確認したいポイント提示 → HIRR側の要望ヒアリングの流れで。</p>
+        <div class="say-box k">
+          <div class="say-label">話す内容（流れ）</div>
+          ① 現状：「現在こういう方向でデザインを進めています。」<br>
+          ② 確認：「特にここの構成について方向性を確認させてください。」（商品一覧のカード構成 / 商品詳細の購入ボックス / 予約と通常の見分け方）<br>
+          ③ ヒアリング：「HIRR側でご意見や変更のご要望はありますか？」
+        </div>
+        <div class="note">
+          細部の議論が始まりそうなら「今日は方向性の合意だけです」と自分で締めてOK。<br>
+          修正がある場合は「いつまでに連絡いただければ対応できますか？」と期限を引き出す。<br>
+          <strong style="color:var(--purple);">事前に見せたい画面・ワイヤーを手元で開いておくと◎</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="task-header">
+        <span class="timing-badge k">46:00〜49:00 ／ 06</span>
+        <span class="task-title">ブランド表現ルール — さらっと確認</span>
+      </div>
+      <div class="task-body">
+        <p style="color:var(--muted);font-size:13px;">新井が「久保からブランドのルール確認をお願い」と振ったら話す。1分で終わらせる。</p>
+        <div class="say-box k">
+          <div class="say-label">言ってほしいこと</div>
+          「ブランド表現について3点確認です。ブランドの主語は利休宝園（個人名を主語にしない）。こめじいはストーリーページのみで、商品一覧・FVには出しません。松竹梅はサイト上に露出させません。この3点は変更なしで進めます。よろしいでしょうか？」
+        </div>
+        <div class="note">反応が出たらそのまま受けてOK。深い議論になりそうなら「詳細は別途確認します」で次に進めて。</div>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+</body>
+</html>

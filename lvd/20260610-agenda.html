@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>LOUVREDO B2B成長定例MTG 2026-06-10</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Hiragino Sans', 'Yu Gothic', sans-serif; font-size: 13px; color: #222; background: #FAFAFA; padding: 24px; line-height: 1.6; }
+  .doc { max-width: 900px; margin: 0 auto; background: #fff; border-radius: 8px; padding: 32px 40px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+  /* Header */
+  .header { border-bottom: 3px solid #00796B; padding-bottom: 16px; margin-bottom: 24px; }
+  .header .label { font-size: 11px; font-weight: 700; color: #00796B; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px; }
+  .header h1 { font-size: 26px; font-weight: 900; color: #1A1A1A; line-height: 1.3; }
+  .header .sub { font-size: 13px; color: #555; margin-top: 6px; }
+  .header .meta { display: flex; gap: 24px; margin-top: 10px; font-size: 12px; color: #777; }
+  /* Goal banner */
+  .goal-banner { background: linear-gradient(135deg, #FF6F00, #FF8F00); color: #fff; border-radius: 8px; padding: 14px 20px; margin-bottom: 28px; }
+  .goal-banner .title { font-size: 11px; font-weight: 700; letter-spacing: 1px; opacity: .8; margin-bottom: 6px; }
+  .goal-banner .goals { display: flex; gap: 16px; flex-wrap: wrap; }
+  .goal-banner .goal-item { background: rgba(255,255,255,.15); border-radius: 4px; padding: 6px 12px; font-size: 13px; font-weight: 700; }
+  .goal-item.urgent::before { content: "🔴 "; }
+  /* Section */
+  .section { margin-bottom: 32px; }
+  .section-title { font-size: 11px; font-weight: 700; color: #00796B; letter-spacing: 1.5px; text-transform: uppercase; border-left: 3px solid #00796B; padding-left: 10px; margin-bottom: 14px; }
+  /* Agenda table */
+  table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+  th { background: #B2DFDB; color: #004D40; font-size: 11px; font-weight: 700; padding: 8px 10px; text-align: left; }
+  td { padding: 10px 10px; border-bottom: 1px solid #ECEFF1; font-size: 12px; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .row-urgent td { background: #FFF8E1; }
+  .row-alt td { background: #F5FAFA; }
+  /* Status badges */
+  .badge { display: inline-block; border-radius: 3px; padding: 2px 7px; font-size: 10px; font-weight: 700; }
+  .badge-red { background: #FF6F00; color: #fff; }
+  .badge-green { background: #2E7D32; color: #fff; }
+  .badge-blue { background: #1565C0; color: #fff; }
+  .badge-gray { background: #90A4AE; color: #fff; }
+  .badge-warn { background: #F57F17; color: #fff; }
+  /* Strategy cards */
+  .strategy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .strategy-card { border-radius: 6px; padding: 14px 16px; }
+  .card-line { background: #E0F2F1; border-left: 4px solid #00796B; }
+  .card-fukugen { background: #EDE7F6; border-left: 4px solid #6A1B9A; }
+  .card-insta { background: #FCE4EC; border-left: 4px solid #C2185B; }
+  .card-video { background: #E3F2FD; border-left: 4px solid #1565C0; }
+  .card-title { font-size: 11px; font-weight: 700; letter-spacing: .5px; margin-bottom: 8px; }
+  .card-decision { font-size: 13px; font-weight: 900; color: #1A1A1A; margin-bottom: 6px; }
+  .card-body { font-size: 11.5px; color: #444; line-height: 1.7; }
+  /* Positive/Negative */
+  .pn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .pn-box { border-radius: 4px; padding: 10px 12px; font-size: 11.5px; line-height: 1.6; }
+  .positive { background: #E8F5E9; border: 1px solid #A5D6A7; }
+  .negative { background: #FFF3E0; border: 1px solid #FFB74D; }
+  .pn-label { font-weight: 700; font-size: 11px; margin-bottom: 4px; }
+  /* Action table */
+  .action-urgent td:first-child { color: #BF360C; font-weight: 700; }
+  /* Alert box */
+  .alert { background: #FFF8E1; border: 1.5px solid #FF8F00; border-radius: 6px; padding: 12px 16px; margin-bottom: 16px; font-size: 12.5px; }
+  .alert strong { color: #E65100; }
+  /* Footer */
+  .footer { margin-top: 32px; border-top: 1px solid #ECEFF1; padding-top: 16px; font-size: 11px; color: #999; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <!-- ヘッダー -->
+  <div class="header">
+    <div class="label">B2B Salon DX — 定例MTG</div>
+    <h1>LOUVREDO B2B成長定例<br>2026年6月10日（火）</h1>
+    <div class="sub">前回（5/18）からの引継ぎアクション確認 ＋ 3大意思決定</div>
+    <div class="meta">
+      <span>📅 2026-06-10 14:00〜15:30</span>
+      <span>🎯 90分で完全決着</span>
+      <span>📌 準備資料：LINE提案書（別添）、管理シート</span>
+    </div>
+  </div>
+
+  <!-- ゴール -->
+  <div class="goal-banner">
+    <div class="title">本日の3大ゴール — これを決めずに終わらない</div>
+    <div class="goals">
+      <div class="goal-item urgent">LINE ルートA/B 最終決定</div>
+      <div class="goal-item urgent">復元ドライヤーLP 優先チャネル決定</div>
+      <div class="goal-item urgent">Instagram 編集長の名前を決める</div>
+    </div>
+  </div>
+
+  <!-- 緊急アラート -->
+  <div class="alert">
+    <strong>⚠️ タイムリミット警告：</strong>
+    LINE 7月導入を守るには <strong>6月中旬までに稟議完了</strong> が必須。今日ルートを決定しなければ 7月導入は物理的に不可能。
+  </div>
+
+  <!-- アジェンダ -->
+  <div class="section">
+    <div class="section-title">01 — Agenda</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:4%">No.</th>
+          <th style="width:22%">議題</th>
+          <th style="width:26%">決めること</th>
+          <th style="width:7%">時間</th>
+          <th style="width:13%">担当</th>
+          <th style="width:28%">ポイント</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-alt">
+          <td>0</td>
+          <td>前回アクション振り返り</td>
+          <td>未完了アクションの扱い確認</td>
+          <td>10分</td>
+          <td>新井</td>
+          <td>先方：競合リスト・宮本氏仕様・のびらく結果。AP：LINE完成ほか</td>
+        </tr>
+        <tr class="row-urgent">
+          <td><strong>1★</strong></td>
+          <td><strong>LINE導入 意思決定</strong><br><span class="badge badge-red">最優先</span></td>
+          <td><strong>ルートA or B + 稟議担当者・期限</strong></td>
+          <td>25分</td>
+          <td>太田統括 / 新井</td>
+          <td>提案書（別添）を元に最終判断。今日決定しないと7月導入アウト</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>復元ドライヤー<br>コンテンツ方針</td>
+          <td>BtoB LP先行 or EC先行 + リンク/メゾン実装可否</td>
+          <td>20分</td>
+          <td>新井 / 宮本氏</td>
+          <td>28p冊子完成済み。差別化軸「参加しない」設計思想を軸に展開</td>
+        </tr>
+        <tr class="row-alt">
+          <td>3</td>
+          <td>Instagram体制<br>最終化</td>
+          <td>編集長（担当者名）確定 + 月2本Reels初回日決定</td>
+          <td>15分</td>
+          <td>営業部 / 新井</td>
+          <td>B/C当面統合継続。競合候補リストを今日口頭で収集</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>動画編集体制</td>
+          <td>内製移植 or 新井側編集 + C0154 納品目標日</td>
+          <td>10分</td>
+          <td>新井 / 関係者</td>
+          <td>推奨：新井側編集（コスト半減）。C0154=西間氏インタビュー(福岡)</td>
+        </tr>
+        <tr class="row-alt">
+          <td>5</td>
+          <td>次回アクション確認</td>
+          <td>担当・期限・成果物を1行で固定</td>
+          <td>10分</td>
+          <td>全員</td>
+          <td>管理シートに入力して終了</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 各議題の方針 -->
+  <div class="section">
+    <div class="section-title">02 — 各議題の方針・参謀メモ</div>
+    <div class="strategy-grid">
+
+      <!-- LINE -->
+      <div class="strategy-card card-line">
+        <div class="card-title">🔵 LINE導入（Liny）</div>
+        <div class="card-decision">推奨：ルートB（最初からLiny）</div>
+        <div class="card-body">
+          ルートAは「友だちが増えてから移行」だが、<strong>移行時に全既存友だちへの再アンケートが必要</strong>→ 現場負担・離脱リスクが高い。最初からLinyで登録時に自動収集すれば手間ゼロ。<br><br>
+          <strong>Phase 1（APIなし）：月額10万円</strong><br>
+          一斉配信・セグメント配信・登録アンケートのみで開始。APIは必要性を確認してから。<br><br>
+          <strong>スケジュール死守ライン：</strong><br>
+          6/13(金) 稟議ドラフト → 6/20(土) 承認 → 即契約 → 7月導入
+        </div>
+        <div class="pn-row">
+          <div class="pn-box positive"><div class="pn-label">✅ ポジティブ</div>メルマガ開封率30% → LINE 60%。3,000サロン全員に届く基盤。営業工数80%削減（自動返信）</div>
+          <div class="pn-box negative"><div class="pn-label">⚠️ リスク</div>初期費用50万円（構築）+ 月10万。友だち獲得に約半年。ブロック対策が甘いと効果半減</div>
+        </div>
+      </div>
+
+      <!-- 復元ドライヤー -->
+      <div class="strategy-card card-fukugen">
+        <div class="card-title">🟣 復元ドライヤー コンテンツ展開</div>
+        <div class="card-decision">優先順位：BtoB LP → EC強化 → SNS</div>
+        <div class="card-body">
+          28p冊子の技術的優位性を、<strong>BtoB新規サロン獲得LPに転用するのが最速で収益直結</strong>。<br><br>
+          <strong>差別化の核：「参加しない」設計思想</strong><br>
+          電磁波・騒音・酸化・マイナスイオン還元… 一般ドライヤーが持つ問題に"参加しない"という独自フレーム。コーポレートへの掲出も大きなインパクト。<br><br>
+          <strong>前提確認：宮本氏から回答が必要</strong><br>
+          リンク（スマレジEC）とメゾンのLP実装可否→ 確認なしにはLP制作方針が決まらない
+        </div>
+        <div class="pn-row">
+          <div class="pn-box positive"><div class="pn-label">✅ ポジティブ</div>「参加しない」はバズの可能性あり。BtoB LP化で新規サロン申込導線が初めて整備される</div>
+          <div class="pn-box negative"><div class="pn-label">⚠️ リスク</div>電磁波・騒音訴求は景表法配慮必須。CG等の表現はコスト問題。サロン向けクローズド資料を一般公開用に再編集する工数が発生</div>
+        </div>
+      </div>
+
+      <!-- Instagram -->
+      <div class="strategy-card card-insta">
+        <div class="card-title">🩷 Instagram 運用</div>
+        <div class="card-decision">当面：統合アカウント継続 / 月2本Reels死守</div>
+        <div class="card-body">
+          分離は中期課題（人員・予算が条件）。<strong>今は「プロ基準の価値訴求」が軸</strong> → B向けの本物感がCへ波及。<br><br>
+          <strong>今日確定すること：</strong><br>
+          ① 編集長（担当者名）→ 空白のまま絶対に終わらない<br>
+          ② 初回Reels投稿日 → C0154（西間氏）を第一弾推奨<br>
+          ③ 競合候補10社 → 口頭で収集、新井がリサーチ<br><br>
+          <strong>海外対応：</strong> フランス・カナダ活性化月からペット比重を是正し、美容商材の比重を高める
+        </div>
+        <div class="pn-row">
+          <div class="pn-box positive"><div class="pn-label">✅ ポジティブ</div>「サロン導入ストーリー」量産で大手が真似できない資産が積み上がる。保存数・プロフ遷移がKPI</div>
+          <div class="pn-box negative"><div class="pn-label">⚠️ リスク</div>過去に何度も「担当者交代で止まった」。担当者確定と仕組みが整う前に外注すると温度感が乖離</div>
+        </div>
+      </div>
+
+      <!-- 動画 -->
+      <div class="strategy-card card-video">
+        <div class="card-title">🔵 動画編集体制</div>
+        <div class="card-decision">推奨：新井側編集（コスト半減・品質担保）</div>
+        <div class="card-body">
+          社内AI環境移植は将来的には有効だが、<strong>初期設定・習熟コストがかかる</strong>。Phase 1は新井側で編集し、後に移植する方が実態に合う。<br><br>
+          <strong>第一弾：C0154（西間美穂さん / ヘアメイクフルール / 福岡）</strong><br>
+          「寝て姿勢が良くなりたい → それが決め手でした」という強い一言あり。90秒Reels＋商談用3分版の2本体制を推奨。<br><br>
+          <strong>コスト試算：</strong> 外注5万円 → 新井側AI活用で約1万円〜
+        </div>
+        <div class="pn-row">
+          <div class="pn-box positive"><div class="pn-label">✅ ポジティブ</div>AI活用でインタビュー系は量産に適している。素材がある分だけすぐ動ける</div>
+          <div class="pn-box negative"><div class="pn-label">⚠️ リスク</div>インタビュー設計（質問定型化）ができていないと今後の量産で品質が崩れる。テンプレ整備が必要</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 前回アクション確認 -->
+  <div class="section">
+    <div class="section-title">03 — 5/18 前回アクション 確認リスト</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:8%">側</th>
+          <th style="width:35%">アクション</th>
+          <th style="width:12%">期限</th>
+          <th style="width:15%">状況</th>
+          <th style="width:30%">メモ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-blue">AP</span></td>
+          <td>LINE導入提案書（ルートA/B比較）作成</td>
+          <td>6/10</td>
+          <td><span class="badge badge-green">✅ 完成</span></td>
+          <td>別途MTGで完成。本日持参</td>
+        </tr>
+        <tr class="row-alt">
+          <td><span class="badge badge-blue">AP</span></td>
+          <td>復元ドライヤー LP初期案（BtoB/BtoC）</td>
+          <td>6/10</td>
+          <td><span class="badge badge-warn">⚠️ 未完成</span></td>
+          <td>方針確定後・宮本氏回答確認後に6/17初案提出</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-blue">AP</span></td>
+          <td>SNSリール試作</td>
+          <td>6/10</td>
+          <td><span class="badge badge-warn">⚠️ 未完成</span></td>
+          <td>Instagram体制（編集長）確定後に制作着手</td>
+        </tr>
+        <tr class="row-alt">
+          <td><span class="badge badge-blue">AP</span></td>
+          <td>AI編集 費用試算（内製移植 vs 外注）</td>
+          <td>6/10</td>
+          <td><span class="badge badge-warn">⚠️ 未完成</span></td>
+          <td>本日体制決定と同時に口頭提示</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gray">先方</span></td>
+          <td>競合候補10社をSlackで共有</td>
+          <td>5/18〜</td>
+          <td>確認</td>
+          <td>未共有なら本日口頭収集→新井がリサーチ</td>
+        </tr>
+        <tr class="row-alt">
+          <td><span class="badge badge-gray">先方</span></td>
+          <td>リンク/メゾン 仕様整理（LP可否・HTML要件）</td>
+          <td>6/10</td>
+          <td>確認</td>
+          <td><strong>LP制作の前提条件。今日必ず回答を得る</strong></td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gray">先方</span></td>
+          <td>サロン新規募集要件まとめ</td>
+          <td>6/10</td>
+          <td>確認</td>
+          <td>BtoB LP導線設計に直結</td>
+        </tr>
+        <tr class="row-alt">
+          <td><span class="badge badge-gray">先方</span></td>
+          <td>のびらくコンセプト統一（5/19打合せ結果）</td>
+          <td>5/19〜</td>
+          <td>確認</td>
+          <td>福田先生・ユメロン社長打合せで承認されたか</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gray">先方</span></td>
+          <td>Vimeo管理・公開ルール草案</td>
+          <td>6/10</td>
+          <td>確認</td>
+          <td>動画編集体制と連動</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 本日決定後のアクション -->
+  <div class="section">
+    <div class="section-title">04 — 本日決定後のネクストアクション</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:8%">優先度</th>
+          <th style="width:10%">分類</th>
+          <th style="width:33%">アクション</th>
+          <th style="width:14%">担当</th>
+          <th style="width:10%">期限</th>
+          <th style="width:25%">成果物</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-urgent action-urgent">
+          <td>🔴 最高</td>
+          <td>LINE</td>
+          <td>ルートA/B 決定 → 稟議書ドラフト作成開始</td>
+          <td>太田統括 / 営業部</td>
+          <td>6/13(金)</td>
+          <td>稟議書ドラフト</td>
+        </tr>
+        <tr class="row-urgent action-urgent">
+          <td>🔴 最高</td>
+          <td>LINE</td>
+          <td>稟議承認 → Liny 契約手続き</td>
+          <td>稟議担当</td>
+          <td>6/20(土)</td>
+          <td>契約書 or 申込完了</td>
+        </tr>
+        <tr class="row-alt">
+          <td>🟠 高</td>
+          <td>復元ドライヤー</td>
+          <td>BtoB LP骨子案（構成・キャッチ・CTA）</td>
+          <td>AP（新井）</td>
+          <td>6/17(水)</td>
+          <td>LP骨子A4 1枚</td>
+        </tr>
+        <tr>
+          <td>🟠 高</td>
+          <td>復元ドライヤー</td>
+          <td>リンク/メゾン LP実装可否の最終回答</td>
+          <td>宮本氏</td>
+          <td>6/13(金)</td>
+          <td>可否回答メモ</td>
+        </tr>
+        <tr class="row-alt">
+          <td>🟠 高</td>
+          <td>Instagram</td>
+          <td>編集長（担当者名）をSlackで正式決定・通知</td>
+          <td>営業責任者</td>
+          <td>6/12(木)</td>
+          <td>担当者名 + 初回投稿日</td>
+        </tr>
+        <tr>
+          <td>🟡 中</td>
+          <td>Instagram</td>
+          <td>競合10社 Instagramリサーチ（競合比較表更新）</td>
+          <td>AP（新井）</td>
+          <td>6/17(水)</td>
+          <td>競合比較表（Instagram戦略シート）</td>
+        </tr>
+        <tr class="row-alt">
+          <td>🟡 中</td>
+          <td>動画</td>
+          <td>C0154（西間氏）90秒Reels 編集・納品</td>
+          <td>AP（新井）</td>
+          <td>6/24(水)</td>
+          <td>90秒mp4 + Vimeoリンク</td>
+        </tr>
+        <tr>
+          <td>🟡 中</td>
+          <td>動画</td>
+          <td>AI編集 費用試算（内製 vs 外注）共有</td>
+          <td>AP（新井）</td>
+          <td>6/13(金)</td>
+          <td>費用比較表</td>
+        </tr>
+        <tr class="row-alt">
+          <td>🟡 中</td>
+          <td>のびらく</td>
+          <td>コンセプト統一後の見せ方刷新案 検討開始</td>
+          <td>AP（新井）+ 太田統括</td>
+          <td>6/30(火)</td>
+          <td>方針メモ</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 判断基準メモ（参謀メモ） -->
+  <div class="section">
+    <div class="section-title">05 — 参謀メモ（新井→LOUVREDOへの進言）</div>
+    <table>
+      <thead>
+        <tr><th>テーマ</th><th>論点</th><th>推奨判断</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>LINE ルートB vs A</strong></td>
+          <td>移行コスト（友だちへの再アンケート）とCRM品質のトレードオフ</td>
+          <td>ルートB一択。移行コストは一回払うだけだが、アンケート未回収は永続的に情報が使えない</td>
+        </tr>
+        <tr class="row-alt">
+          <td><strong>LINE 稟議の遅延リスク</strong></td>
+          <td>「もう少し考えたい」が最大のリスク</td>
+          <td>6/13に稟議ドラフトを出さなければ、今期中の7月導入は物理的に不可能と明言する</td>
+        </tr>
+        <tr>
+          <td><strong>復元ドライヤーLP</strong></td>
+          <td>BtoB vs BtoC どちらを先行するか</td>
+          <td>BtoB（サロン新規獲得LP）が収益直結で優先。BtoCはECページで対応、LPは後で</td>
+        </tr>
+        <tr class="row-alt">
+          <td><strong>Instagram B/C分離</strong></td>
+          <td>理想の分離 vs 現実の人員不足</td>
+          <td>分離は「決める」のではなく「条件を設定する」（例：専任1名確保が条件）。今日は統合継続で合意</td>
+        </tr>
+        <tr>
+          <td><strong>動画編集体制</strong></td>
+          <td>社内移植 vs 外部委託（新井側）</td>
+          <td>最初は新井側。社内にキャパができた時点で移植の判断。今は「スピード」優先</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer">
+    <span>LOUVREDO B2B定例 2026-06-10 配布資料 ／ Prepared by Artpeace</span>
+    <span>次回MTG：本日確定後に日程調整</span>
+  </div>
+
+</div>
+</body>
+</html>

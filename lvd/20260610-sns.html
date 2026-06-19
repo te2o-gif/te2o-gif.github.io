@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SNSリール試作 ＋ B2Bデジタル施策 費用試算 | LOUVREDO 2026-06-10</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Hiragino Sans', 'Meiryo', sans-serif; background: #f5f4f0; color: #1a1a1a; font-size: 14px; line-height: 1.7; }
+
+  .page-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff;
+    padding: 40px 48px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::before {
+    content: 'LOUVREDO';
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 100px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    letter-spacing: 4px;
+  }
+  .badge { display: inline-block; background: #e85d26; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 12px; border-radius: 2px; letter-spacing: 1px; margin-bottom: 12px; }
+  .page-header h1 { font-size: 26px; font-weight: 900; letter-spacing: 1px; margin-bottom: 6px; }
+  .page-header .subtitle { color: rgba(255,255,255,0.6); font-size: 13px; }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 32px 24px 60px; }
+
+  /* チャプターヘッダー */
+  .chapter {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 36px 0 16px;
+  }
+  .chapter-num { background: #e85d26; color: #fff; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 2px; white-space: nowrap; }
+  .chapter-title { font-size: 20px; font-weight: 900; color: #1a1a2e; }
+  .chapter hr { flex: 1; border: none; border-top: 1px solid #ddd; }
+
+  /* リール台本カード */
+  .reel-card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    border: 1px solid #e0ddd6;
+  }
+  .reel-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .reel-header.b2b { background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); }
+  .reel-header.b2c { background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%); }
+  .reel-tag { background: rgba(255,255,255,0.2); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 2px; }
+  .reel-title { color: #fff; font-size: 17px; font-weight: 900; flex: 1; }
+  .reel-meta { color: rgba(255,255,255,0.7); font-size: 12px; text-align: right; }
+  .reel-body { padding: 0; }
+
+  /* シーンリスト */
+  .scene-list { list-style: none; }
+  .scene-item {
+    display: grid;
+    grid-template-columns: 70px 1fr 2fr 1fr;
+    gap: 0;
+    border-bottom: 1px solid #f0ede6;
+    align-items: stretch;
+  }
+  .scene-item:last-child { border-bottom: none; }
+  .scene-col {
+    padding: 12px 14px;
+    border-right: 1px solid #f0ede6;
+    font-size: 13px;
+  }
+  .scene-col:last-child { border-right: none; }
+  .scene-header-row .scene-col {
+    background: #f8f7f4;
+    font-size: 11px;
+    font-weight: 700;
+    color: #888;
+    letter-spacing: 1px;
+    padding: 8px 14px;
+  }
+  .scene-num { font-size: 11px; font-weight: 700; color: #888; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+  .scene-num .sec { font-size: 16px; font-weight: 900; color: #1a1a2e; }
+  .scene-label { font-weight: 700; font-size: 12px; }
+  .scene-label.hook { color: #e85d26; }
+  .scene-label.problem { color: #dc2626; }
+  .scene-label.solution { color: #0f3460; }
+  .scene-label.proof { color: #16a34a; }
+  .scene-label.cta { color: #7c3aed; }
+  .scene-label.detail { color: #555; }
+  .script-text { color: #1a1a1a; line-height: 1.6; }
+  .script-text em { font-style: normal; font-weight: 700; color: #e85d26; }
+  .visual-note { color: #888; font-size: 12px; font-style: italic; line-height: 1.5; }
+
+  .reel-footer {
+    background: #f8f7f4;
+    padding: 14px 24px;
+    display: flex;
+    gap: 24px;
+    border-top: 1px solid #e8e6e0;
+    flex-wrap: wrap;
+  }
+  .reel-footer-item { font-size: 12px; }
+  .reel-footer-item strong { color: #1a1a2e; }
+
+  /* 費用試算 */
+  .cost-section { background: #fff; border-radius: 10px; border: 1px solid #e0ddd6; margin-bottom: 24px; overflow: hidden; }
+  .cost-section-header { background: #1a1a2e; color: #fff; padding: 14px 24px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+  .cost-section-body { padding: 20px 24px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #1a1a2e; color: #fff; padding: 10px 14px; text-align: left; font-weight: 700; }
+  td { padding: 10px 14px; border-bottom: 1px solid #eee; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8f7f4; }
+  .total-row td { background: #fff8f0 !important; font-weight: 700; font-size: 14px; border-top: 2px solid #e85d26; }
+  .price-main { font-size: 18px; font-weight: 900; color: #1a1a2e; }
+  .price-range { font-size: 12px; color: #666; }
+  .included { color: #16a34a; font-size: 11px; font-weight: 700; }
+
+  /* パターン比較 */
+  .pattern-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .pattern-card { border-radius: 8px; overflow: hidden; border: 1px solid #e0ddd6; }
+  .pattern-card.recommended { border-color: #e85d26; box-shadow: 0 0 0 2px rgba(232,93,38,0.15); }
+  .pattern-header { padding: 14px 16px; text-align: center; }
+  .pattern-header.min { background: #f8f7f4; }
+  .pattern-header.std { background: #1a1a2e; color: #fff; }
+  .pattern-header.full { background: #f8f7f4; }
+  .pattern-tag { font-size: 10px; font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
+  .pattern-name { font-size: 15px; font-weight: 900; }
+  .pattern-body { padding: 14px 16px; font-size: 12px; }
+  .pattern-item { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #f0ede6; }
+  .pattern-item:last-child { border-bottom: none; }
+  .p-label { color: #666; }
+  .p-value { font-weight: 700; color: #1a1a2e; }
+  .p-value.off { color: #bbb; }
+  .pattern-total { margin-top: 12px; padding: 10px; background: #f8f7f4; border-radius: 6px; text-align: center; }
+  .pattern-total .pt-label { font-size: 11px; color: #888; margin-bottom: 4px; }
+  .pattern-total .pt-val { font-size: 20px; font-weight: 900; color: #1a1a2e; }
+  .pattern-total .pt-init { font-size: 11px; color: #888; margin-top: 2px; }
+  .rec-badge { background: #e85d26; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 2px; display: inline-block; margin-bottom: 4px; }
+
+  /* タイムライン */
+  .timeline { margin-top: 16px; }
+  .tl-item { display: flex; gap: 16px; margin-bottom: 12px; align-items: flex-start; }
+  .tl-date { background: #1a1a2e; color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 4px; white-space: nowrap; min-width: 80px; text-align: center; margin-top: 2px; }
+  .tl-date.today { background: #e85d26; }
+  .tl-content { font-size: 13px; color: #444; line-height: 1.6; flex: 1; }
+
+  .note-box { background: #f0f8f0; border-left: 3px solid #16a34a; border-radius: 0 6px 6px 0; padding: 12px 16px; font-size: 13px; margin-top: 14px; }
+  .warn-box { background: #fff8f0; border-left: 3px solid #e85d26; border-radius: 0 6px 6px 0; padding: 12px 16px; font-size: 13px; margin-top: 14px; }
+
+  .footer { text-align: center; color: #aaa; font-size: 12px; padding: 20px 0 40px; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="badge">LOUVREDO / 外部CMO資料</div>
+  <h1>SNSリール試作（B2B・B2C各1本）＋ B2Bデジタル施策 費用試算</h1>
+  <div class="subtitle">作成：Artpeace 新井哲雄　｜　2026-06-10　｜　B2B成長定例MTG配布資料</div>
+</div>
+
+<div class="container">
+
+  <!-- ==================== PART 1: SNSリール ==================== -->
+  <div class="chapter">
+    <div class="chapter-num">PART 1</div>
+    <div class="chapter-title">SNSリール試作　台本・絵コンテ</div>
+    <hr>
+  </div>
+
+  <!-- B2B Reel -->
+  <div class="reel-card">
+    <div class="reel-header b2b">
+      <div>
+        <div class="reel-tag">B2B</div>
+        <div class="reel-title">サロンオーナー向け ── 導入検討を促すリール</div>
+      </div>
+      <div class="reel-meta">目標尺：60秒<br>Instagram / TikTok</div>
+    </div>
+    <div class="reel-body">
+      <ul class="scene-list">
+        <li class="scene-item scene-header-row">
+          <div class="scene-col">尺</div>
+          <div class="scene-col">シーン</div>
+          <div class="scene-col">台詞 / テロップ</div>
+          <div class="scene-col">映像・演出メモ</div>
+        </li>
+        <li class="scene-item">
+          <div class="scene-col"><div class="scene-num"><span class="sec">0-3</span>秒</div></div>
+          <div class="scene-col"><span class="scene-label hook">HOOK</span></div>
+          <div class="scene-col script-text">「バナナを30分当て続けても、<em>黒くならない</em>ドライヤーがある。」</div>
+          <div class="scene-col visual-note">バナナに復元ドライヤーを当てている手元 → Before/Afterを高速カット。冒頭0.5秒で「黒くないバナナ」を見せる</div>
+        </li>
+        <li class="scene-item">
+          <div class="scene-col"><div class="scene-num"><span class="sec">3-10</span>秒</div></div>
+          <div class="scene-col"><span class="scene-label problem">PROBLEM</span></div>
+          <div class="scene-col script-text">「一般的なドライヤーは<em>30分でバナナが真っ黒</em>に。<br>熱・電磁波・酸化 ── これが毎日お客様の髪に起きていること。」</div>
+          <div class="scene-col visual-note">他社ドライヤー×バナナが黒くなる映像 → 電磁波測定数値グラフ（83μT vs 6μT）テロップ強調</div>
+        </li>
+        <li class="scene-item">
+          <div class="scene-col"><div class="scene-num"><span class="sec">10-25</span>秒</div></div>
+          <div class="scene-col"><span class="scene-label solution">SOLUTION</span></div>
+          <div class="scene-col script-text">「復元ドライヤーは<em>低温65℃以下・電磁波6.12μT</em>。<br>傷める要素に、参加しない設計。<br>乾かしながら、<em>キューティクルを補修</em>していく。」</div>
+          <div class="scene-col visual-note">Pro8のクリーンなプロダクトカット → キューティクル図解アニメ（開いた→整う）→ 艶髪ビフォーアフター</div>
+        </li>
+        <li class="scene-item">
+          <div class="scene-col"><div class="scene-num"><span class="sec">25-40</span>秒</div></div>
+          <div class="scene-col"><span class="scene-label proof">PROOF</span></div>
+          <div class="scene-col script-text">「全国のサロンで導入中。<br>『<em>パーマの持ちが変わった</em>』<br>『<em>お客様から艶がすごいと言われる</em>』<br>美容師からの声が止まらない。」</div>
+          <div class="scene-col visual-note">導入サロンの施術シーン（許可済み素材）→ テロップで口コミ2-3件を高速表示 → サロン名表示</div>
+        </li>
+        <li class="scene-item">
+          <div class="scene-col"><div class="scene-num"><span class="sec">40-55</span>秒</div></div>
+          <div class="scene-col"><span class="scene-label detail">DETAIL</span></div>
+          <div class="scene-col script-text">「美容サロン専売品。<em>特許取得済み</em>。<br>耐久時間800時間。業務使用に対応。<br>Pro8：希望小売36,900円〜」</div>
+          <div class="scene-col visual-note">Pro8本体 + 特許証書 → 3つのアタッチメント紹介 → 価格テロップ</div>
+        </li>
+        <li class="scene-item">
+          <div class="scene-col"><div class="scene-num"><span class="sec">55-60</span>秒</div></div>
+          <div class="scene-col"><span class="scene-label cta">CTA</span></div>
+          <div class="scene-col script-text">「<em>プロフのリンクから無料資料請求</em> ↑<br>または導入相談（30分・無料）」</div>
+          <div class="scene-col visual-note">LOUVREDOロゴ + プロフリンク誘導テロップ → 問い合わせQRコード表示</div>
+        </li>
+      </ul>
+    </div>
+    <div class="reel-footer">
+      <div class="reel-footer-item"><strong>ハッシュタグ案：</strong>#復元ドライヤー #美容室開業 #サロン仕入れ #美容師さんと繋がりたい #ヘアケア</div>
+      <div class="reel-footer-item"><strong>投稿タイミング：</strong>平日朝7-9時 or 昼12時（サロンオーナーの情報収集タイム）</div>
+      <div class="reel-footer-item"><strong>必要素材：</strong>バナナ実験映像（動画）・Pro8プロダクト動画・導入サロン許可映像</div>
+    </div>
+  </div>
+
+  <!-- B2C Reel -->
+  <div class="reel-card">
+    <div class="reel-header b2c">
+      <div>
+        <div class="reel-tag">B2C</div>
+        <div class="reel-title">エンドユーザー向け ── 体験欲求を喚起するリール</div>
+      </div>
+      <div class="reel-meta">目標尺：60秒<br>Instagram / TikTok</div>
+    </div>
+    <div class="reel-body">
+      <ul class="scene-list">
+        <li class="scene-item scene-header-row">
+          <div class="scene-col">尺</div>
+          <div class="scene-col">シーン</div>
+          <div class="scene-col">台詞 / テロップ</div>
+          <div class="scene-col">映像・演出メモ</div>
+        </li>
+        <li class="scene-item">
+          <div class="scene-col"><div class="scene-num"><span class="sec">0-3</span>秒</div></div>
+          <div class="scene-col"><span class="scene-label hook">HOOK</span></div>
+          <div class="scene-col script-text">「<em>毎朝のドライヤーが、髪を傷めている</em>って知ってた？」</div>
+          <div class="scene-col visual-note">洗面台で普通にドライヤーをかける日常シーン。0.5秒で「❌」テロップをオーバーレイ</div>
+        </li>
+        <li class="scene-item">
+          <div class="scene-col"><div class="scene-num"><span class="sec">3-12</span>秒</div></div>
+          <div class="scene-col"><span class="scene-label problem">PROBLEM</span></div>
+          <div class="scene-col script-text">「一般的なドライヤーの温度は<em>80〜100℃</em>。<br>髪はタンパク質でできているから、<em>70℃以上でキューティクルが変性</em>する。<br>毎日、少しずつ傷んでいく。」</div>
+          <div class="scene-col visual-note">温度計グラフィック → キューティクル図解（開いている状態）→ 白髪・抜け毛・広がりのビジュアル</div>
+        </li>
+        <li class="scene-item">
+          <div class="scene-col"><div class="scene-num"><span class="sec">12-30</span>秒</div></div>
+          <div class="scene-col"><span class="scene-label solution">SOLUTION</span></div>
+          <div class="scene-col script-text">「復元ドライヤーは<em>65℃以下</em>。<br>でも乾くのは<em>今まで使ってたドライヤーより速い</em>。<br>乾かすたびに、キューティクルが整っていく。<br>これ、"乾かす" じゃなくて <em>"復元する"</em> んです。」</div>
+          <div class="scene-col visual-note">女性がPro8をゆっくり近づけて使う（正しい使い方）→ 艶髪アップ → キューティクルが閉じるアニメ</div>
+        </li>
+        <li class="scene-item">
+          <div class="scene-col"><div class="scene-num"><span class="sec">30-47</span>秒</div></div>
+          <div class="scene-col"><span class="scene-label proof">PROOF</span></div>
+          <div class="scene-col script-text">「使った人の声 ──<br>『<em>オイルを付けないのに、翌朝まとまる</em>』（30代・女性）<br>『<em>髪を乾かしただけなのに潤いが増した</em>』（50代・女性）<br>全国の美容サロンに導入中。」</div>
+          <div class="scene-col visual-note">体験者インタビュー切り抜き（冊子P17の女性3名）→ テロップ強調 → 全国サロン導入テキスト</div>
+        </li>
+        <li class="scene-item">
+          <div class="scene-col"><div class="scene-num"><span class="sec">47-57</span>秒</div></div>
+          <div class="scene-col"><span class="scene-label detail">DETAIL</span></div>
+          <div class="scene-col script-text">「特許取得の日本製。<br>育成光線・マイナス電子・低電磁波 ── <em>3つのエネルギーの相乗効果</em>。<br>髪だけじゃなく顔・全身にも使える。」</div>
+          <div class="scene-col visual-note">拡散ノズルで顔にあてるシーン → 全身に使えるイラスト → メイド・イン・ジャパンテロップ</div>
+        </li>
+        <li class="scene-item">
+          <div class="scene-col"><div class="scene-num"><span class="sec">57-60</span>秒</div></div>
+          <div class="scene-col"><span class="scene-label cta">CTA</span></div>
+          <div class="scene-col script-text">「取り扱いサロンで<em>体験できます</em>。<br>プロフのリンクから近くのサロンを探して ↑」</div>
+          <div class="scene-col visual-note">LOUVREDOロゴ + 「サロンで体験」テロップ → プロフリンク誘導</div>
+        </li>
+      </ul>
+    </div>
+    <div class="reel-footer">
+      <div class="reel-footer-item"><strong>ハッシュタグ案：</strong>#ヘアケア #ドライヤー #復元ドライヤー #美髪 #サロン帰り #艶髪</div>
+      <div class="reel-footer-item"><strong>投稿タイミング：</strong>夜21-23時（入浴後・ドライヤーを使う時間帯に見てもらう）</div>
+      <div class="reel-footer-item"><strong>必要素材：</strong>正しい使い方映像・艶髪ビフォーアフター・体験者インタビュー許可確認</div>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <strong>共通の制作上の注意：</strong>どちらのリールも「冒頭0.5〜1秒で視聴者が止まる絵」が必須。バナナ実験映像（B2B）と「❌NG使い方」映像（B2C）の撮影素材確保を優先してください。台本は既存の冊子素材で構成できますが、<strong>動画素材の撮り直しが必要な箇所あり（→ 費用試算に含む）</strong>。
+  </div>
+
+  <!-- ==================== PART 2: 費用試算 ==================== -->
+  <div class="chapter" style="margin-top: 48px;">
+    <div class="chapter-num">PART 2</div>
+    <div class="chapter-title">B2Bデジタル施策 費用試算</div>
+    <hr>
+  </div>
+
+  <!-- 初期費用 -->
+  <div class="cost-section">
+    <div class="cost-section-header">
+      <span>🔵</span> 初期費用（導入時のみ発生）
+    </div>
+    <div class="cost-section-body">
+      <table>
+        <tr>
+          <th style="width:25%;">施策</th>
+          <th style="width:20%;">費用レンジ</th>
+          <th>内容・前提条件</th>
+          <th style="width:15%;">優先度</th>
+        </tr>
+        <tr>
+          <td><strong>LP制作（簡易版）</strong><br><span style="font-size:11px; color:#888;">Canva / Notion / Strikingly等</span></td>
+          <td><strong style="color:#16a34a;">0〜10万円</strong><br><span class="price-range">Artpeace工数のみ</span></td>
+          <td>本骨子をベースにノーコードで構築。画像素材は冊子から流用。CTA受け口はGoogleフォームで代替。<strong>最速1週間で公開可能。</strong></td>
+          <td style="color:#e85d26; font-weight:700;">★★★ 最優先</td>
+        </tr>
+        <tr>
+          <td><strong>LP制作（本格版）</strong><br><span style="font-size:11px; color:#888;">Webflow / Shopify等</span></td>
+          <td><strong>40〜80万円</strong><br><span class="price-range">外部開発費含む</span></td>
+          <td>アニメーション・動画埋め込み・フォーム連携・アクセス解析を本格実装。撮り下ろし素材費用は別途（10〜30万円）。</td>
+          <td style="color:#888; font-weight:700;">★★☆ Phase2</td>
+        </tr>
+        <tr>
+          <td><strong>Reels撮影・編集</strong><br><span style="font-size:11px; color:#888;">B2B・B2C各1本</span></td>
+          <td><strong>10〜25万円</strong><br><span class="price-range">外注編集費</span></td>
+          <td>既存冊子素材を最大活用する前提。バナナ実験・正しい使い方の追加撮影が必要な場合は+5〜10万円。CapCut内製なら0〜3万円。</td>
+          <td style="color:#e85d26; font-weight:700;">★★★ 今月中</td>
+        </tr>
+        <tr>
+          <td><strong>LINE公式アカウント整備</strong><br><span style="font-size:11px; color:#888;">Liny導入設定</span></td>
+          <td><strong>5〜10万円</strong><br><span class="price-range">初期設定工数</span></td>
+          <td>ルートB（最初からLiny）の場合の初期設定費。シナリオ設計・自動返信設定・タグ設計を含む。</td>
+          <td style="color:#dc2626; font-weight:700;">★★★ 7月導入前提</td>
+        </tr>
+        <tr class="total-row">
+          <td><strong>初期費用　合計（最小構成）</strong></td>
+          <td colspan="3"><span class="price-main">15〜45万円</span>　<span class="price-range">（簡易LP + Reels内製 + LINE設定）</span></td>
+        </tr>
+        <tr class="total-row">
+          <td><strong>初期費用　合計（本格構成）</strong></td>
+          <td colspan="3"><span class="price-main">65〜145万円</span>　<span class="price-range">（本格LP + 撮り下ろし + Reels外注 + LINE設定）</span></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 月次費用 -->
+  <div class="cost-section">
+    <div class="cost-section-header">
+      <span>🟠</span> 月次費用（ランニング）
+    </div>
+    <div class="cost-section-body">
+      <table>
+        <tr>
+          <th style="width:25%;">施策</th>
+          <th style="width:20%;">費用レンジ/月</th>
+          <th>内容・前提条件</th>
+          <th style="width:15%;">備考</th>
+        </tr>
+        <tr>
+          <td><strong>LINE / Liny</strong><br><span style="font-size:11px; color:#888;">Phase1（APIなし）</span></td>
+          <td><strong style="color:#dc2626;">10万円/月</strong></td>
+          <td>Linyサービス料金。Phase1はAPIなし・手動配信メイン。<strong>7月導入の場合、6月中旬までに稟議完了が必要。</strong></td>
+          <td style="color:#dc2626; font-weight:700;">確定数字</td>
+        </tr>
+        <tr>
+          <td><strong>Instagram運用</strong><br><span style="font-size:11px; color:#888;">内製スタート</span></td>
+          <td><strong style="color:#16a34a;">0〜3万円/月</strong></td>
+          <td>月1〜2本投稿の内製体制。Artpeaceが戦略・カレンダー・FB提供（CMO費に含む）。CapCut編集は社内担当者が対応。</td>
+          <td>CMO費に含む</td>
+        </tr>
+        <tr>
+          <td><strong>Instagram運用</strong><br><span style="font-size:11px; color:#888;">編集外注移行後</span></td>
+          <td><strong>5〜10万円/月</strong></td>
+          <td>月2本のReels編集を外部パートナーへ委託。3ヶ月内製で軌道に乗ってから移行を推奨。Artpeaceが編集パートナーを紹介可能。</td>
+          <td>3ヶ月後〜推奨</td>
+        </tr>
+        <tr>
+          <td><strong>LP広告運用</strong><br><span style="font-size:11px; color:#888;">Meta広告 / Google広告</span></td>
+          <td><strong>5〜20万円/月</strong></td>
+          <td>LP公開後、見込みサロンオーナーへのターゲティング広告。最初の3ヶ月はオーガニックで検証してから投資を推奨。</td>
+          <td>LP公開後に判断</td>
+        </tr>
+        <tr class="total-row">
+          <td><strong>月次費用　合計（最小構成）</strong></td>
+          <td colspan="3"><span class="price-main">10〜13万円/月</span>　<span class="price-range">（LINE Liny + Instagram内製）</span></td>
+        </tr>
+        <tr class="total-row">
+          <td><strong>月次費用　合計（標準構成）</strong></td>
+          <td colspan="3"><span class="price-main">20〜30万円/月</span>　<span class="price-range">（LINE + Instagram外注 + 広告スタート）</span></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- パターン別サマリ -->
+  <div class="cost-section">
+    <div class="cost-section-header">
+      <span>📊</span> パターン別 投資サマリ（初年度）
+    </div>
+    <div class="cost-section-body">
+      <div class="pattern-grid">
+        <div class="pattern-card">
+          <div class="pattern-header min">
+            <div class="pattern-tag" style="color:#888;">PATTERN A</div>
+            <div class="pattern-name">最小構成</div>
+            <div style="font-size:11px; color:#888; margin-top:4px;">まず動かすフェーズ</div>
+          </div>
+          <div class="pattern-body">
+            <div class="pattern-item"><span class="p-label">LP制作（簡易）</span><span class="p-value">〜10万円</span></div>
+            <div class="pattern-item"><span class="p-label">Reels制作（内製）</span><span class="p-value">〜3万円</span></div>
+            <div class="pattern-item"><span class="p-label">LINE / Liny</span><span class="p-value">10万円/月</span></div>
+            <div class="pattern-item"><span class="p-label">Instagram（内製）</span><span class="p-value">0〜3万円/月</span></div>
+            <div class="pattern-item"><span class="p-label">LP広告</span><span class="p-value off">なし</span></div>
+            <div class="pattern-total">
+              <div class="pt-label">月次ランニング</div>
+              <div class="pt-val">10〜13万円</div>
+              <div class="pt-init">初期：15〜20万円</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pattern-card recommended">
+          <div class="pattern-header std">
+            <div class="rec-badge">推奨</div>
+            <div class="pattern-tag" style="color:rgba(255,255,255,0.6);">PATTERN B</div>
+            <div class="pattern-name" style="color:#fff;">標準構成</div>
+            <div style="font-size:11px; color:rgba(255,255,255,0.6); margin-top:4px;">3ヶ月で効果を出すフェーズ</div>
+          </div>
+          <div class="pattern-body">
+            <div class="pattern-item"><span class="p-label">LP制作（簡易→移行）</span><span class="p-value">10〜25万円</span></div>
+            <div class="pattern-item"><span class="p-label">Reels制作（外注1本）</span><span class="p-value">10〜15万円</span></div>
+            <div class="pattern-item"><span class="p-label">LINE / Liny</span><span class="p-value">10万円/月</span></div>
+            <div class="pattern-item"><span class="p-label">Instagram（内製+編集外注）</span><span class="p-value">5〜8万円/月</span></div>
+            <div class="pattern-item"><span class="p-label">LP広告（3ヶ月目〜）</span><span class="p-value">5〜10万円/月</span></div>
+            <div class="pattern-total" style="background:#1a1a2e;">
+              <div class="pt-label" style="color:rgba(255,255,255,0.6);">月次ランニング</div>
+              <div class="pt-val" style="color:#fff;">20〜28万円</div>
+              <div class="pt-init" style="color:rgba(255,255,255,0.5);">初期：20〜40万円</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pattern-card">
+          <div class="pattern-header full">
+            <div class="pattern-tag" style="color:#888;">PATTERN C</div>
+            <div class="pattern-name">フル構成</div>
+            <div style="font-size:11px; color:#888; margin-top:4px;">スケールするフェーズ</div>
+          </div>
+          <div class="pattern-body">
+            <div class="pattern-item"><span class="p-label">LP制作（本格）</span><span class="p-value">60〜100万円</span></div>
+            <div class="pattern-item"><span class="p-label">Reels制作（B2B+B2C）</span><span class="p-value">20〜30万円</span></div>
+            <div class="pattern-item"><span class="p-label">LINE / Liny（API連携）</span><span class="p-value">15〜20万円/月</span></div>
+            <div class="pattern-item"><span class="p-label">Instagram（運用全委託）</span><span class="p-value">15〜25万円/月</span></div>
+            <div class="pattern-item"><span class="p-label">LP広告（フル展開）</span><span class="p-value">20〜50万円/月</span></div>
+            <div class="pattern-total">
+              <div class="pt-label">月次ランニング</div>
+              <div class="pt-val">50〜95万円</div>
+              <div class="pt-init">初期：80〜150万円</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-box" style="margin-top:20px;">
+        <strong>Artpeaceの推奨：Pattern B（標準構成）でスタートし、成果を見ながらCへ移行。</strong><br>
+        Pattern Aで始めると動かすことに満足してしまい投資対効果の検証が遅れる。BはLINE・Instagram・LP広告の3点を同時に動かせる最小投資ラインであり、3ヶ月以内に導入問い合わせ数で効果測定できる。
+      </div>
+    </div>
+  </div>
+
+  <!-- 実施タイムライン -->
+  <div class="cost-section">
+    <div class="cost-section-header">
+      <span>📅</span> 実施タイムライン（Pattern B 標準構成）
+    </div>
+    <div class="cost-section-body">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date today">6/10〜13</div>
+          <div class="tl-content">本日MTGでPattern B合意 → LP仕様7項目の回答を依頼 → LINE稟議のための社内調整開始</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">6/13〜14</div>
+          <div class="tl-content">LP初稿（簡易版）提出・レビュー → Reels B2B版の素材確認・撮影日程調整</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">6/中旬</div>
+          <div class="tl-content"><strong style="color:#dc2626;">LINE Liny稟議完了（7月導入必須条件）</strong> → Liny設定・シナリオ設計開始</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">6/末</div>
+          <div class="tl-content">LP簡易版公開 → Instagram 1投稿目（Reels B2B版）公開 → LINE公式アカウント整備完了</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">7月〜</div>
+          <div class="tl-content">LINE Liny本番稼働 → Instagram月2本ペースへ → LP広告検討（効果測定後に判断）</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">9月〜</div>
+          <div class="tl-content">3ヶ月KPI検証（導入問い合わせ数・Instagram到達数・LINE登録数）→ Pattern C移行判断</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Artpeace 新井哲雄　｜　LOUVREDO B2B成長定例MTG資料　｜　2026-06-10
+</div>
+
+</body>
+</html>

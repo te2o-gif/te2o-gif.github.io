@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>はじめての方へ | Lilla</title>
+  <style>
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #C9A96E; --gold-light: #E8D5B0; --gold-pale: #F7F1E8;
+      --rose: #DDB8BC; --rose-light: #EDCDD0; --rose-pale: #FBF3F3; --rose-deep: #C49A9E;
+      --blue: #9BBCD0; --blue-light: #BDD4E2; --blue-pale: #EDF5FA; --blue-deep: #7299B0;
+      --white: #FDFCFB; --ivory: #F7F3EE;
+      --text-dark: #2C2C2C; --text-mid: #5A5A5A; --text-light: #8A8A8A;
+      --border: #E8E0D8;
+      --radius-sm: 8px; --radius-md: 16px; --radius-lg: 24px;
+      --shadow-sm: 0 2px 12px rgba(0,0,0,0.06); --shadow-md: 0 6px 28px rgba(0,0,0,0.10);
+      --transition: 0.3s ease;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Hiragino Mincho ProN','Yu Mincho','Georgia',serif; background: var(--white); color: var(--text-dark); line-height: 1.8; font-size: 15px; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 80px 0; }
+    .section-title { font-size: clamp(22px,3.5vw,30px); font-weight: 400; text-align: center; letter-spacing: 0.12em; color: var(--text-dark); margin-bottom: 12px; }
+    .section-sub { text-align: center; color: var(--text-mid); font-size: 13px; letter-spacing: 0.08em; margin-bottom: 48px; }
+    .divider { width: 48px; height: 1px; background: var(--gold); margin: 16px auto 40px; }
+    .btn { display: inline-block; padding: 14px 32px; border-radius: 40px; font-size: 13px; letter-spacing: 0.12em; cursor: pointer; transition: var(--transition); border: 1px solid transparent; font-family: inherit; }
+    .btn-primary { background: var(--rose); color: #fff; box-shadow: 0 4px 20px rgba(221,184,188,0.40); }
+    .btn-primary:hover { background: var(--rose-deep); transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--text-mid); border-color: var(--border); border-radius: 40px; }
+    .btn-outline:hover { border-color: var(--rose-light); color: var(--rose); }
+    .btn-ghost { background: transparent; color: var(--text-mid); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--rose-light); color: var(--rose); }
+    /* header */
+    .header { position: sticky; top: 0; z-index: 100; background: rgba(253,251,249,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .logo { font-size: 22px; letter-spacing: 0.3em; color: var(--text-dark); }
+    .logo span { display: block; font-size: 8px; letter-spacing: 0.15em; color: var(--gold); margin-top: 2px; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 12px; letter-spacing: 0.1em; color: var(--text-mid); transition: var(--transition); }
+    .nav-links a:hover { color: var(--rose); }
+    .header-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--ivory); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--text-dark); border-radius: 2px; }
+    /* footer */
+    .footer { background: var(--ivory); color: var(--text-light); border-top: 1px solid var(--border); padding: 48px 24px 32px; text-align: center; }
+    .footer-logo { font-size: 20px; letter-spacing: 0.3em; color: var(--text-mid); margin-bottom: 24px; }
+    .footer-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+    .footer-links a { font-size: 11px; letter-spacing: 0.08em; color: var(--text-light); transition: var(--transition); }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy { font-size: 11px; color: var(--text-light); margin-top: 8px; }
+    /* breadcrumb */
+    .breadcrumb { padding: 16px 24px; font-size: 11px; color: var(--text-light); letter-spacing: 0.08em; max-width: 1100px; margin: 0 auto; }
+    .breadcrumb a { color: var(--text-light); }
+    .breadcrumb a:hover { color: var(--gold); }
+    .breadcrumb span { margin: 0 8px; }
+    /* product hero */
+    .product-hero { padding: 60px 0; background: var(--ivory); }
+    .product-hero-inner { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: start; }
+    .product-img-area { aspect-ratio: 4/3; background: linear-gradient(160deg, var(--blue-light), var(--rose-light)); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; letter-spacing: 0.1em; box-shadow: var(--shadow-md); }
+    .product-label { font-size: 10px; letter-spacing: 0.25em; color: var(--gold); text-transform: uppercase; margin-bottom: 12px; }
+    .product-title { font-size: clamp(22px,3vw,32px); font-weight: 400; line-height: 1.4; margin-bottom: 20px; letter-spacing: 0.06em; }
+    .product-copy { font-size: 14px; color: var(--text-mid); line-height: 2; margin-bottom: 28px; }
+    .product-meta { display: flex; gap: 24px; padding: 20px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+    .product-meta-item small { display: block; font-size: 10px; color: var(--text-light); letter-spacing: 0.1em; margin-bottom: 4px; }
+    .product-meta-item strong { font-size: 20px; font-weight: 400; color: var(--text-dark); }
+    .product-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    /* detail sections */
+    .detail-section { padding: 64px 0; }
+    .detail-section:nth-child(even) { background: var(--ivory); }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .detail-heading { font-size: 20px; font-weight: 400; letter-spacing: 0.1em; margin-bottom: 20px; color: var(--text-dark); padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .detail-text { font-size: 14px; color: var(--text-mid); line-height: 2.2; }
+    .detail-list { list-style: none; }
+    .detail-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: var(--text-mid); margin-bottom: 14px; line-height: 1.8; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .detail-list li:last-child { border-bottom: none; margin-bottom: 0; }
+    .detail-list li::before { content: '✦'; color: var(--gold); flex-shrink: 0; font-size: 10px; margin-top: 6px; }
+    .check-list { list-style: none; }
+    .check-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text-mid); margin-bottom: 12px; line-height: 1.8; }
+    .check-list li::before { content: '✓'; color: var(--rose); flex-shrink: 0; margin-top: 2px; }
+    /* info page hero */
+    .page-hero { padding: 80px 24px 60px; text-align: center; background: linear-gradient(160deg, #FBF6F4, #F8FBFD); }
+    .page-hero-label { font-size: 11px; letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase; margin-bottom: 16px; }
+    .page-hero-title { font-size: clamp(28px,4vw,42px); font-weight: 300; letter-spacing: 0.15em; margin-bottom: 16px; }
+    .page-hero-sub { font-size: 14px; color: var(--text-mid); line-height: 2; }
+    /* faq */
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 20px 0; font-size: 14px; color: var(--text-dark); cursor: pointer; text-align: left; background: none; border: none; font-family: inherit; letter-spacing: 0.04em; gap: 16px; }
+    .faq-q-icon { width: 24px; height: 24px; border-radius: 50%; background: var(--rose-pale); color: var(--rose); display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; transition: var(--transition); }
+    .faq-item.open .faq-q-icon { background: var(--rose); color: #fff; transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease; font-size: 13px; color: var(--text-mid); line-height: 2; }
+    .faq-item.open .faq-a { max-height: 400px; padding-bottom: 20px; }
+    /* CTA band */
+    .cta-band { background: linear-gradient(160deg, #1E3048, #281E3E); color: #fff; text-align: center; padding: 80px 24px; }
+    .cta-band-title { font-size: clamp(22px,3vw,30px); font-weight: 300; letter-spacing: 0.1em; margin-bottom: 12px; }
+    .cta-band-sub { color: rgba(255,255,255,0.55); font-size: 13px; margin-bottom: 36px; }
+    .btn-gold { background: var(--rose); color: #fff; border: 1px solid transparent; box-shadow: 0 4px 20px rgba(221,184,188,0.45); }
+    .btn-gold:hover { background: var(--rose-deep); }
+    .btn-outline-white { background: transparent; color: rgba(255,255,255,0.8); border: 1px solid rgba(255,255,255,0.3); }
+    .btn-outline-white:hover { border-color: var(--gold); color: var(--gold); }
+    /* form */
+    .form-group { margin-bottom: 24px; }
+    .form-label { display: block; font-size: 12px; letter-spacing: 0.1em; color: var(--text-mid); margin-bottom: 8px; }
+    .form-label span { color: var(--rose); margin-left: 4px; }
+    .form-input, .form-textarea, .form-select { width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; color: var(--text-dark); background: var(--white); transition: var(--transition); }
+    .form-input:focus, .form-textarea:focus, .form-select:focus { outline: none; border-color: var(--rose-light); box-shadow: 0 0 0 3px rgba(221,184,188,0.15); }
+    .form-textarea { min-height: 160px; resize: vertical; }
+    /* responsive */
+    @media (max-width: 900px) {
+      .nav-links { display: none; } .hamburger { display: flex; }
+      .product-hero-inner { grid-template-columns: 1fr; gap: 32px; }
+      .detail-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+    @media (max-width: 600px) {
+      .section { padding: 56px 0; }
+      .product-btns { flex-direction: column; }
+    }
+
+
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="lilla-top-wireframe.html" class="logo">
+      Lilla <span>心と魂のセレクトストア</span>
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="lilla-entrance.html">はじめての方へ</a></li>
+        <li><a href="lilla-top-wireframe.html#products">商品一覧</a></li>
+        <li><a href="lilla-salon.html">オンラインサロン</a></li>
+        <li><a href="lilla-profile.html">千晴について</a></li>
+        <li><a href="lilla-faq.html">よくある質問</a></li>
+        <li><a href="lilla-contact.html">お問い合わせ</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <div style="display:flex;gap:8px;">
+        <div class="header-icon">👤</div>
+        <div class="header-icon">🛒</div>
+      </div>
+      <div class="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+
+<div class="breadcrumb"><a href="lilla-top-wireframe.html">TOP</a><span>›</span>はじめての方へ</div>
+<section class="page-hero">
+  <p class="page-hero-label">FOR FIRST TIME VISITORS</p>
+  <h1 class="page-hero-title">はじめての方へ</h1>
+  <p class="page-hero-sub">Lillaは「本来の自分に戻る」ための場所です。<br>必要なタイミングで、必要な入口から選んでください。</p>
+</section>
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">今のあなたには、どの入口が必要ですか？</h2>
+    <div class="divider"></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;">
+      <a href="lilla-book.html" style="display:block;padding:36px 28px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--white);transition:var(--transition);">
+        <div style="font-size:32px;margin-bottom:16px;">📖</div>
+        <div style="font-size:10px;letter-spacing:0.2em;color:var(--gold);margin-bottom:8px;">READ</div>
+        <h3 style="font-size:16px;font-weight:400;margin-bottom:8px;line-height:1.6;">まずは自分に戻る<br>きっかけが欲しい</h3>
+        <p style="font-size:12px;color:var(--text-light);margin-bottom:16px;">本・ミニPDF・ワーク</p>
+        <span style="font-size:12px;color:var(--rose);">詳しく見る →</span>
+      </a>
+      <a href="lilla-compass.html" style="display:block;padding:36px 28px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--white);transition:var(--transition);">
+        <div style="font-size:32px;margin-bottom:16px;">🗺️</div>
+        <div style="font-size:10px;letter-spacing:0.2em;color:var(--gold);margin-bottom:8px;">KNOW</div>
+        <h3 style="font-size:16px;font-weight:400;margin-bottom:8px;line-height:1.6;">今の自分の流れや<br>人生の現在地を知りたい</h3>
+        <p style="font-size:12px;color:var(--text-light);margin-bottom:16px;">人生の統合羅針盤</p>
+        <span style="font-size:12px;color:var(--rose);">詳しく見る →</span>
+      </a>
+      <a href="lilla-support.html" style="display:block;padding:36px 28px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--white);transition:var(--transition);">
+        <div style="font-size:32px;margin-bottom:16px;">💬</div>
+        <div style="font-size:10px;letter-spacing:0.2em;color:var(--gold);margin-bottom:8px;">SUPPORT</div>
+        <h3 style="font-size:16px;font-weight:400;margin-bottom:8px;line-height:1.6;">すぐに相談したい<br>整えたい</h3>
+        <p style="font-size:12px;color:var(--text-light);margin-bottom:16px;">特急サポート／単発セッション</p>
+        <span style="font-size:12px;color:var(--rose);">詳しく見る →</span>
+      </a>
+      <a href="lilla-maya.html" style="display:block;padding:36px 28px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--white);transition:var(--transition);">
+        <div style="font-size:32px;margin-bottom:16px;">🌱</div>
+        <div style="font-size:10px;letter-spacing:0.2em;color:var(--gold);margin-bottom:8px;">LEARN</div>
+        <h3 style="font-size:16px;font-weight:400;margin-bottom:8px;line-height:1.6;">自分でも読める<br>扱えるようになりたい</h3>
+        <p style="font-size:12px;color:var(--text-light);margin-bottom:16px;">マヤ暦講座 / カード講座 / インマインド講座</p>
+        <span style="font-size:12px;color:var(--rose);">詳しく見る →</span>
+      </a>
+      <a href="lilla-salon.html" style="display:block;padding:36px 28px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--white);transition:var(--transition);">
+        <div style="font-size:32px;margin-bottom:16px;">🕊️</div>
+        <div style="font-size:10px;letter-spacing:0.2em;color:var(--gold);margin-bottom:8px;">CONNECT</div>
+        <h3 style="font-size:16px;font-weight:400;margin-bottom:8px;line-height:1.6;">継続的に千晴の<br>世界観に触れたい</h3>
+        <p style="font-size:12px;color:var(--text-light);margin-bottom:16px;">オンラインサロン Lilla　月額¥3,000</p>
+        <span style="font-size:12px;color:var(--rose);">詳しく見る →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="footer-logo">Lilla</div>
+  <nav>
+    <div class="footer-links">
+      <a href="lilla-entrance.html">はじめての方へ</a>
+      <a href="lilla-top-wireframe.html#products">商品一覧</a>
+      <a href="lilla-salon.html">オンラインサロン</a>
+      <a href="lilla-profile.html">千晴について</a>
+      <a href="lilla-faq.html">よくある質問</a>
+      <a href="lilla-contact.html">お問い合わせ</a>
+      <a href="lilla-privacy.html">プライバシーポリシー</a>
+      <a href="lilla-tokutei.html">特定商取引法に基づく表示</a>
+    </div>
+  </nav>
+  <p class="footer-copy">© 2025 Lilla. All rights reserved.</p>
+</footer>
+<script>
+  function toggleFaq(btn){
+    const item=btn.closest('.faq-item');
+    const isOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el=>el.classList.remove('open'));
+    if(!isOpen)item.classList.add('open');
+  }
+</script>
+
+
+<script>
+  const hamburger=document.querySelector('.hamburger');
+  const navLinks=document.querySelector('.nav-links');
+  if(hamburger&&navLinks){
+    hamburger.addEventListener('click',()=>{
+      const isOpen=navLinks.style.display==='flex';
+      navLinks.style.display=isOpen?'none':'flex';
+      navLinks.style.flexDirection='column';
+      navLinks.style.position='absolute';
+      navLinks.style.top='64px';
+      navLinks.style.left='0';
+      navLinks.style.right='0';
+      navLinks.style.background='var(--white)';
+      navLinks.style.padding='24px';
+      navLinks.style.gap='20px';
+      navLinks.style.borderBottom='1px solid var(--border)';
+      navLinks.style.zIndex='99';
+    });
+  }
+</script>
+
+</body>
+</html>

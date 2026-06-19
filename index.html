@@ -3,101 +3,220 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Artpeace — ドキュメントポータル</title>
+<title>Artpeace — Document Portal</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --primary:#1B2F6B;
-  --primary-light:#2A4099;
-  --accent:#E85D26;
-  --bg:#F4F6FA;
-  --border:#E2E8F0;
-  --text:#1A1A2E;
-  --text2:#4A5568;
-}
-body{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+body{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:#0D1117;color:#E6EDF3;min-height:100vh;font-size:14px;line-height:1.6}
 
-/* HEADER */
-.header{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;padding:40px 48px 36px}
-.header-inner{max-width:900px;margin:0 auto}
-.logo{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;opacity:.55;margin-bottom:12px}
-.header h1{font-size:26px;font-weight:800;line-height:1.3;margin-bottom:8px}
-.header p{font-size:14px;color:rgba(255,255,255,.8);line-height:1.7}
+.header{background:#161B22;border-bottom:1px solid #21262D;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.header-left .co{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#6E7681;margin-bottom:2px}
+.header-left h1{font-size:17px;font-weight:800;color:#E6EDF3}
+.hdr-right{display:flex;align-items:center;gap:12px}
+#hcount{font-size:12px;color:#6E7681}
+#rbtn{display:none;background:none;border:1px solid #30363D;color:#8B949E;padding:4px 12px;border-radius:6px;cursor:pointer;font-size:12px;font-family:inherit;transition:.15s}
+#rbtn:hover{border-color:#58A6FF;color:#58A6FF}
 
-/* MAIN */
-.main{flex:1;max-width:900px;margin:0 auto;width:100%;padding:40px 48px}
+.main{padding:28px 32px;max-width:1400px;margin:0 auto}
 
-/* SECTION */
-.section{margin-bottom:48px}
-.section-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.section{margin-bottom:36px}
+.sec-hd{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #21262D}
+.sec-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.sec-name{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.sec-cnt{font-size:11px;color:#6E7681;margin-left:auto;background:#21262D;padding:2px 8px;border-radius:10px}
 
-/* CARDS */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 
-.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(27,47,107,.07);text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;border:1px solid var(--border)}
-.card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(27,47,107,.13)}
+.card{background:#161B22;border:1px solid #21262D;border-radius:8px;overflow:hidden;position:relative;transition:border-color .15s,transform .2s,opacity .2s}
+.card:hover{border-color:#30363D;transform:translateY(-1px)}
+.card-bar{height:3px;width:100%}
+.card-body{padding:12px 12px 10px 14px}
+.card-tag{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;opacity:.7}
+.card-title{font-size:13px;font-weight:700;color:#E6EDF3;line-height:1.4;margin-bottom:3px}
+.card-desc{font-size:11.5px;color:#8B949E;line-height:1.5}
+.card-foot{padding:7px 10px 8px 14px;display:flex;align-items:center;justify-content:space-between;background:#0D1117;border-top:1px solid #21262D}
+.card-date{font-size:10.5px;color:#6E7681}
+.card-acts{display:flex;align-items:center;gap:6px}
+.btn-open{font-size:11px;font-weight:600;color:#58A6FF;text-decoration:none;padding:3px 9px;border:1px solid #1F3D5C;border-radius:4px;transition:.15s;white-space:nowrap}
+.btn-open:hover{background:#1F3D5C}
+.btn-del{background:none;border:none;color:#6E7681;font-size:14px;cursor:pointer;padding:3px 6px;border-radius:4px;transition:.15s;line-height:1;font-family:inherit}
+.btn-del:hover{color:#FF6B6B;background:rgba(255,107,107,.12)}
 
-.card-color{height:5px}
-.card-body{padding:22px 24px;flex:1;display:flex;flex-direction:column}
-.card-tag{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;opacity:.7}
-.card h2{font-size:16px;font-weight:800;color:var(--primary);line-height:1.4;margin-bottom:8px}
-.card p{font-size:13px;color:var(--text2);line-height:1.7;flex:1}
-.card-footer{padding:14px 24px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:#FAFBFD}
-.card-date{font-size:11px;color:var(--text2);opacity:.7}
-.card-arrow{font-size:13px;color:var(--accent);font-weight:700}
+.section[data-empty="true"]{display:none}
 
-/* EMPTY */
-.empty{background:#fff;border-radius:12px;padding:32px;text-align:center;border:2px dashed var(--border);color:var(--text2);font-size:14px}
-
-/* FOOTER */
-.footer{background:var(--primary);color:rgba(255,255,255,.5);padding:20px 48px;font-size:12px;text-align:center}
+footer{text-align:center;padding:24px;color:#6E7681;font-size:11px;border-top:1px solid #21262D;margin-top:16px}
 
 @media(max-width:600px){
-  .header{padding:28px 20px}
-  .main{padding:24px 20px}
-  .footer{padding:16px 20px}
+  .header{padding:14px 16px}
+  .main{padding:16px}
+  .cards{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
 <header class="header">
-  <div class="header-inner">
-    <div class="logo">Artpeace</div>
-    <h1>ドキュメントポータル</h1>
-    <p>戦略・提案・サービス設計などの共有ドキュメント一覧</p>
+  <div class="header-left">
+    <div class="co">Artpeace</div>
+    <h1>Document Portal</h1>
+  </div>
+  <div class="hdr-right">
+    <span id="hcount"></span>
+    <button id="rbtn" onclick="restoreAll()">すべて復元</button>
   </div>
 </header>
 
-<main class="main">
+<main class="main" id="main"></main>
 
-  <div class="section">
-    <div class="section-label">Strategy &amp; Service</div>
-    <div class="cards">
+<footer>Artpeace株式会社 — テクノロジー × ハート</footer>
 
-      <a class="card" href="https://te2o-gif.github.io/ap-kankeishisan/" target="_blank">
-        <div class="card-color" style="background:linear-gradient(90deg,#1B2F6B,#2A4099)"></div>
-        <div class="card-body">
-          <div class="card-tag" style="color:#1B2F6B">戦略ドキュメント</div>
-          <h2>関係資産型CS・運用</h2>
-          <p>AIで効率化し、人との関係を資産に変える。APのポジショニング・3つの仕組み・Kenshin進化設計を収録。</p>
-        </div>
-        <div class="card-footer">
-          <span class="card-date">2025年6月</span>
-          <span class="card-arrow">開く →</span>
-        </div>
-      </a>
+<script>
+const DOCS = [
+  // AP（自社）
+  {id:'ap-01',cl:'AP（自社）',co:'#4F7FFF',tag:'戦略',title:'関係資産型CS・運用 戦略ドキュメント',desc:'AIで効率化し、人との関係を資産に変える。3つの仕組みとKenshin進化設計。',date:'2025.06',url:'https://te2o-gif.github.io/ap-kankeishisan/'},
+  {id:'ap-02',cl:'AP（自社）',co:'#4F7FFF',tag:'台本',title:'説明台本（リーダーMTG / Kenshin）',desc:'リーダーMTG用・Kenshin進化説明の2本。',date:'2025.06',url:'/ap-strategy/scripts.html'},
 
-      <!-- 追加ページはここに追加 -->
+  // BCL
+  {id:'bcl-01',cl:'BCL',co:'#A371F7',tag:'提案書',title:'提案書（印刷用）',desc:'',date:'',url:'/bcl/proposal.html'},
+  {id:'bcl-02',cl:'BCL',co:'#A371F7',tag:'診断ツール',title:'EC診断（本番）',desc:'',date:'',url:'/bcl/diagnosis/'},
+  {id:'bcl-03',cl:'BCL',co:'#A371F7',tag:'診断ツール',title:'EC診断（クラシック）',desc:'',date:'',url:'/bcl/diagnosis-classic/'},
+  {id:'bcl-04',cl:'BCL',co:'#A371F7',tag:'診断ツール',title:'EC診断（ミラー）',desc:'',date:'',url:'/bcl/diagnosis-mirror/'},
+  {id:'bcl-05',cl:'BCL',co:'#A371F7',tag:'診断ツール',title:'EC診断（シーン）',desc:'',date:'',url:'/bcl/diagnosis-scene/'},
+  {id:'bcl-06',cl:'BCL',co:'#A371F7',tag:'提案書',title:'提案書（デプロイ版）',desc:'',date:'',url:'/bcl/proposal-deploy/'},
 
+  // HIRR（利休宝園）
+  {id:'hirr-01',cl:'HIRR（利休宝園）',co:'#3FB950',tag:'戦略',title:'プロジェクト全体コンテキスト',desc:'Shopify→ecforce移行プロジェクト全体像。',date:'',url:'/hirr/project-context.html'},
+  {id:'hirr-02',cl:'HIRR（利休宝園）',co:'#3FB950',tag:'WF',title:'ワイヤーフレーム一覧',desc:'全ページのワイヤーフレームインデックス。',date:'',url:'/hirr/creative/wireframe_index.html'},
+  {id:'hirr-03',cl:'HIRR（利休宝園）',co:'#3FB950',tag:'議事録',title:'6/15 MTG骨子',desc:'',date:'2026.06.15',url:'/hirr/minutes/20260615-mtg.html'},
+  {id:'hirr-04',cl:'HIRR（利休宝園）',co:'#3FB950',tag:'メモ',title:'6/15 根回しメモ',desc:'',date:'2026.06.15',url:'/hirr/minutes/20260615-nemawashi.html'},
+  {id:'hirr-05',cl:'HIRR（利休宝園）',co:'#3FB950',tag:'台本',title:'6/15 進行台本',desc:'',date:'2026.06.15',url:'/hirr/minutes/20260615-script.html'},
+
+  // LKI
+  {id:'lki-01',cl:'LKI',co:'#F0883E',tag:'提案書',title:'提案書 初稿',desc:'',date:'2026.06.18',url:'/lki/proposal-draft.html'},
+  {id:'lki-02',cl:'LKI',co:'#F0883E',tag:'提案書',title:'提案書 v2（戦略版）',desc:'',date:'2026.06.18',url:'/lki/proposal-v2.html'},
+  {id:'lki-03',cl:'LKI',co:'#F0883E',tag:'台本',title:'商談台本',desc:'',date:'2026.06.18',url:'/lki/script.html'},
+
+  // LVD（LOUVREDO）
+  {id:'lvd-01',cl:'LVD（LOUVREDO）',co:'#F778BA',tag:'定例資料',title:'5/18 定例配布資料',desc:'',date:'2026.05.18',url:'/lvd/20260518-teire.html'},
+  {id:'lvd-02',cl:'LVD（LOUVREDO）',co:'#F778BA',tag:'台本',title:'6/10 MTG 90分台本',desc:'',date:'2026.06.10',url:'/lvd/20260610-mtg-script.html'},
+  {id:'lvd-03',cl:'LVD（LOUVREDO）',co:'#F778BA',tag:'提案',title:'6/10 SNSリール試作＋費用試算',desc:'',date:'2026.06.10',url:'/lvd/20260610-sns.html'},
+  {id:'lvd-04',cl:'LVD（LOUVREDO）',co:'#F778BA',tag:'アジェンダ',title:'6/10 アジェンダ（GDocs用）',desc:'',date:'2026.06.10',url:'/lvd/20260610-agenda-gdocs.html'},
+  {id:'lvd-05',cl:'LVD（LOUVREDO）',co:'#F778BA',tag:'アジェンダ',title:'6/10 定例MTGアジェンダ配布資料',desc:'',date:'2026.06.10',url:'/lvd/20260610-agenda.html'},
+  {id:'lvd-06',cl:'LVD（LOUVREDO）',co:'#F778BA',tag:'LP',title:'6/10 復元ドライヤーLP骨子',desc:'',date:'2026.06.10',url:'/lvd/20260610-lp.html'},
+
+  // TCA（THEキャラ）
+  {id:'tca-01',cl:'TCA（THEキャラ）',co:'#39D0D8',tag:'戦略',title:'プロジェクト全体まとめ',desc:'MakeShop→FlexBX2移行＋業務BPO移管。',date:'',url:'/tca/project-summary.html'},
+  {id:'tca-02',cl:'TCA（THEキャラ）',co:'#39D0D8',tag:'戦略',title:'現状と今後の動き',desc:'',date:'2026.06.12',url:'/tca/current-status.html'},
+  {id:'tca-03',cl:'TCA（THEキャラ）',co:'#39D0D8',tag:'提案',title:'運用移管説明',desc:'',date:'2026.06.13',url:'/tca/operation-transfer.html'},
+
+  // YKM
+  {id:'ykm-01',cl:'YKM',co:'#56D364',tag:'台本',title:'6/15 SPIN台本',desc:'',date:'2026.06.15',url:'/ykm/spin-script.html'},
+  {id:'ykm-02',cl:'YKM',co:'#56D364',tag:'営業',title:'6/12 営業準備資料',desc:'',date:'2026.06.12',url:'/ykm/sales-prep.html'},
+
+  // lilla
+  {id:'lilla-01',cl:'lilla',co:'#C9A0DC',tag:'WF',title:'TOPページ ワイヤーフレーム',desc:'',date:'',url:'/lilla/lilla-top-wireframe.html'},
+  {id:'lilla-02',cl:'lilla',co:'#C9A0DC',tag:'ページ',title:'エントランス',desc:'',date:'',url:'/lilla/lilla-entrance.html'},
+  {id:'lilla-03',cl:'lilla',co:'#C9A0DC',tag:'ページ',title:'書籍',desc:'',date:'',url:'/lilla/lilla-book.html'},
+  {id:'lilla-04',cl:'lilla',co:'#C9A0DC',tag:'ページ',title:'ブレスレット',desc:'',date:'',url:'/lilla/lilla-bracelet.html'},
+  {id:'lilla-05',cl:'lilla',co:'#C9A0DC',tag:'ページ',title:'カード',desc:'',date:'',url:'/lilla/lilla-card.html'},
+  {id:'lilla-06',cl:'lilla',co:'#C9A0DC',tag:'ページ',title:'コンパス',desc:'',date:'',url:'/lilla/lilla-compass.html'},
+  {id:'lilla-07',cl:'lilla',co:'#C9A0DC',tag:'ページ',title:'お問い合わせ',desc:'',date:'',url:'/lilla/lilla-contact.html'},
+  {id:'lilla-08',cl:'lilla',co:'#C9A0DC',tag:'ページ',title:'FAQ',desc:'',date:'',url:'/lilla/lilla-faq.html'},
+  {id:'lilla-09',cl:'lilla',co:'#C9A0DC',tag:'ページ',title:'フルビック',desc:'',date:'',url:'/lilla/lilla-fulvic.html'},
+  {id:'lilla-10',cl:'lilla',co:'#C9A0DC',tag:'ページ',title:'In Mind',desc:'',date:'',url:'/lilla/lilla-inmind.html'},
+  {id:'lilla-11',cl:'lilla',co:'#C9A0DC',tag:'ページ',title:'マヤ',desc:'',date:'',url:'/lilla/lilla-maya.html'},
+  {id:'lilla-12',cl:'lilla',co:'#C9A0DC',tag:'ページ',title:'プライバシーポリシー',desc:'',date:'',url:'/lilla/lilla-privacy.html'},
+  {id:'lilla-13',cl:'lilla',co:'#C9A0DC',tag:'ページ',title:'プロフィール',desc:'',date:'',url:'/lilla/lilla-profile.html'},
+  {id:'lilla-14',cl:'lilla',co:'#C9A0DC',tag:'ページ',title:'サロン',desc:'',date:'',url:'/lilla/lilla-salon.html'},
+  {id:'lilla-15',cl:'lilla',co:'#C9A0DC',tag:'ページ',title:'セッション',desc:'',date:'',url:'/lilla/lilla-session.html'},
+  {id:'lilla-16',cl:'lilla',co:'#C9A0DC',tag:'ページ',title:'サポート',desc:'',date:'',url:'/lilla/lilla-support.html'},
+  {id:'lilla-17',cl:'lilla',co:'#C9A0DC',tag:'ページ',title:'特定商取引法',desc:'',date:'',url:'/lilla/lilla-tokutei.html'},
+
+  // 議事録・ブリーフィング
+  {id:'min-01',cl:'議事録・ブリーフィング',co:'#8B949E',tag:'ブリーフィング',title:'6/18 朝ブリーフィング',desc:'',date:'2026.06.18',url:'/minutes/briefing-20260618.html'},
+];
+
+// ---- STATE ----
+const STORE_KEY = 'ap-portal-hidden-v1';
+const hidden = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]'));
+
+function deleteCard(id) {
+  hidden.add(id);
+  save();
+  const el = document.getElementById('c-'+id);
+  if (!el) return;
+  el.style.opacity = '0';
+  el.style.transform = 'scale(0.92)';
+  setTimeout(() => { el.remove(); checkEmpty(); updateUI(); }, 180);
+}
+
+function restoreAll() {
+  localStorage.removeItem(STORE_KEY);
+  location.reload();
+}
+
+function save() { localStorage.setItem(STORE_KEY, JSON.stringify([...hidden])); }
+
+function checkEmpty() {
+  document.querySelectorAll('.section').forEach(sec => {
+    sec.dataset.empty = sec.querySelectorAll('.card').length === 0 ? 'true' : 'false';
+  });
+}
+
+function updateUI() {
+  const n = hidden.size;
+  document.getElementById('hcount').textContent = n ? n+'件非表示' : '';
+  document.getElementById('rbtn').style.display = n ? 'inline-block' : 'none';
+}
+
+// ---- RENDER ----
+const groups = {};
+DOCS.forEach(d => { (groups[d.cl] = groups[d.cl] || []).push(d); });
+
+const main = document.getElementById('main');
+Object.entries(groups).forEach(([cl, docs]) => {
+  const color = docs[0].co;
+  const visCount = docs.filter(d => !hidden.has(d.id)).length;
+
+  const sec = document.createElement('section');
+  sec.className = 'section';
+  sec.dataset.empty = visCount === 0 ? 'true' : 'false';
+
+  const clKey = cl.replace(/[^\w]/g, '-');
+  sec.innerHTML = `
+    <div class="sec-hd">
+      <div class="sec-dot" style="background:${color}"></div>
+      <div class="sec-name" style="color:${color}">${cl}</div>
+      <div class="sec-cnt">${docs.length}</div>
     </div>
-  </div>
+    <div class="cards" id="g-${clKey}"></div>`;
 
-</main>
+  const grid = sec.querySelector('.cards');
+  docs.forEach(d => {
+    if (hidden.has(d.id)) return;
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.id = 'c-' + d.id;
+    card.innerHTML = `
+      <div class="card-bar" style="background:${d.co}"></div>
+      <div class="card-body">
+        <div class="card-tag" style="color:${d.co}">${d.tag}</div>
+        <div class="card-title">${d.title}</div>
+        ${d.desc ? `<div class="card-desc">${d.desc}</div>` : ''}
+      </div>
+      <div class="card-foot">
+        <span class="card-date">${d.date}</span>
+        <div class="card-acts">
+          <a class="btn-open" href="${d.url}" target="_blank">開く →</a>
+          <button class="btn-del" onclick="deleteCard('${d.id}')" title="非表示">×</button>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
 
-<footer class="footer">
-  Artpeace株式会社 — テクノロジー × ハートで関わる人達の日常をもっと元気に、もっと笑顔に
-</footer>
+  main.appendChild(sec);
+});
 
+updateUI();
+</script>
 </body>
 </html>

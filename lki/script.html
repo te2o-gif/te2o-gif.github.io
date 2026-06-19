@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>商談台本 — ライクイット様 二次商談 2026.06.18 16:30</title>
+<style>
+  :root {
+    --navy: #0f2440;
+    --navy2: #1a3a5c;
+    --orange: #e8722a;
+    --orange-light: #f5a06a;
+    --green: #2e7d52;
+    --green-bg: #edf7f2;
+    --red: #b33a3a;
+    --red-bg: #fdf0f0;
+    --yellow: #c27a00;
+    --yellow-bg: #fef9ec;
+    --blue: #1a5c48;
+    --blue-bg: #e8f5f0;
+    --purple: #5b3ec1;
+    --purple-bg: #f3f0fd;
+    --muted: #5f6b7a;
+    --border: #d8dee8;
+    --bg: #f7f8fa;
+    --white: #ffffff;
+    --text: #1e2430;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.8; }
+
+  /* ヘッダー */
+  .hero { background: var(--navy); color: #fff; padding: 36px 0 28px; }
+  .hero-inner { max-width: 960px; margin: 0 auto; padding: 0 32px; }
+  .hero-eyebrow { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--orange-light); margin-bottom: 8px; }
+  .hero-title { font-size: 22px; font-weight: 800; line-height: 1.4; }
+  .hero-sub { font-size: 13px; color: rgba(255,255,255,0.55); margin-top: 6px; }
+  .hero-meta { margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .meta-chip { background: rgba(255,255,255,0.1); border-radius: 6px; padding: 6px 14px; font-size: 12px; color: rgba(255,255,255,0.8); }
+  .meta-chip strong { color: #fff; display: block; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1px; }
+
+  /* メイン */
+  .main { max-width: 960px; margin: 0 auto; padding: 36px 32px 80px; }
+
+  /* セクション */
+  .scene { margin-bottom: 52px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--white); }
+  .scene-head { display: flex; align-items: center; gap: 14px; padding: 16px 24px; border-bottom: 1px solid var(--border); }
+  .scene-num { background: var(--navy); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 1px; padding: 4px 10px; border-radius: 4px; flex-shrink: 0; }
+  .scene-title { font-size: 16px; font-weight: 800; color: var(--navy2); flex: 1; }
+  .scene-time { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .scene-clock { font-size: 12px; font-weight: 700; color: var(--orange); white-space: nowrap; margin-left: 8px; }
+  .scene-body { padding: 24px; }
+
+  /* 話者ラベル */
+  .spk { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 4px; margin-right: 8px; vertical-align: middle; }
+  .spk-arai { background: var(--navy); color: #fff; }
+  .spk-miyagi { background: var(--orange); color: #fff; }
+  .spk-client { background: #e8e8e8; color: #555; }
+
+  /* セリフブロック */
+  .line { margin-bottom: 18px; }
+  .line-speaker { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .line-text { background: #f9fafc; border-left: 3px solid var(--navy2); border-radius: 0 6px 6px 0; padding: 12px 18px; font-size: 14px; line-height: 1.85; }
+  .line-text.orange { border-left-color: var(--orange); background: #fff8f4; }
+  .line-text.green { border-left-color: var(--green); background: var(--green-bg); }
+  .em { font-weight: 800; color: var(--navy2); }
+  .em-orange { font-weight: 800; color: var(--orange); }
+  .num { font-weight: 800; color: var(--orange); }
+
+  /* 指示・ステージ指示 */
+  .stage { font-size: 12px; color: var(--muted); font-style: italic; padding: 6px 12px; margin: 6px 0 14px 0; border-radius: 4px; background: #f0f2f5; }
+  .stage::before { content: "▷ "; font-style: normal; }
+
+  /* ポイントカード */
+  .tip { border-radius: 8px; padding: 14px 18px; margin: 14px 0; font-size: 13px; line-height: 1.75; }
+  .tip.key { background: var(--yellow-bg); border-left: 4px solid var(--yellow); }
+  .tip.warn { background: var(--red-bg); border-left: 4px solid var(--red); }
+  .tip.insight { background: var(--purple-bg); border-left: 4px solid var(--purple); }
+  .tip.qa { background: var(--blue-bg); border-left: 4px solid var(--blue); }
+  .tip-label { font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .tip.key .tip-label { color: var(--yellow); }
+  .tip.warn .tip-label { color: var(--red); }
+  .tip.insight .tip-label { color: var(--purple); }
+  .tip.qa .tip-label { color: var(--blue); }
+
+  /* Q&A */
+  .qa-block { border: 1px solid var(--border); border-radius: 8px; margin: 10px 0; overflow: hidden; }
+  .qa-q { background: var(--navy2); color: #fff; font-size: 13px; font-weight: 700; padding: 10px 16px; }
+  .qa-a { font-size: 13px; padding: 12px 16px; line-height: 1.8; background: var(--white); }
+
+  /* ディバイダー */
+  .divider { border: none; border-top: 1px dashed var(--border); margin: 18px 0; }
+
+  /* 概要ボックス */
+  .overview { background: var(--navy); color: #fff; border-radius: 10px; padding: 20px 24px; margin-bottom: 32px; }
+  .overview h3 { font-size: 13px; font-weight: 700; color: var(--orange-light); margin-bottom: 10px; letter-spacing: 1px; }
+  .ov-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .ov-item { background: rgba(255,255,255,0.06); border-radius: 8px; padding: 12px 14px; }
+  .ov-label { font-size: 10px; color: rgba(255,255,255,0.45); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+  .ov-val { font-size: 14px; font-weight: 700; color: #fff; }
+
+  /* タイムライン */
+  .timeline { display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px; margin-bottom: 28px; }
+  .tl-item { background: var(--navy2); color: rgba(255,255,255,0.6); text-align: center; padding: 8px 4px; font-size: 10px; border-radius: 4px; cursor: default; }
+  .tl-item strong { display: block; font-size: 11px; color: #fff; margin-bottom: 2px; }
+  .tl-item.cta { background: var(--orange); color: #fff; }
+  .tl-item.cta strong { color: #fff; }
+
+  /* 費用サマリ */
+  .price-row { display: flex; gap: 12px; margin: 14px 0; }
+  .price-card { flex: 1; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; text-align: center; }
+  .price-card.rec { border-color: var(--orange); border-width: 2px; background: #fff8f4; }
+  .price-card .plan { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 1px; margin-bottom: 4px; }
+  .price-card .amount { font-size: 22px; font-weight: 900; color: var(--navy2); }
+  .price-card.rec .amount { color: var(--orange); }
+  .price-card .range { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  @media print {
+    .main { padding: 20px 24px; }
+    .scene { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Artpeace — 商談台本（社内限定）</div>
+    <div class="hero-title">ライクイット株式会社 二次商談（コンペ提案）<br>当日進行台本</div>
+    <div class="hero-sub">社内限定 / 当日のみ有効 / 口外禁止</div>
+    <div class="hero-meta">
+      <div class="meta-chip"><strong>日時</strong>2026年6月18日（木）16:30〜17:30</div>
+      <div class="meta-chip"><strong>先方</strong>内川様・猪又様</div>
+      <div class="meta-chip"><strong>形式</strong>コンペ（競合4〜5社）</div>
+      <div class="meta-chip"><strong>使用資料</strong>V2（戦略提案書）+ V1（費用詳細）</div>
+      <div class="meta-chip"><strong>主担当</strong>宮城 / 同席：新井</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- 概要 -->
+  <div class="overview">
+    <h3>今日の勝ち筋</h3>
+    <div class="ov-grid">
+      <div class="ov-item">
+        <div class="ov-label">競合との差別化</div>
+        <div class="ov-val">比較表ではなく「稟議の答え」を渡す</div>
+      </div>
+      <div class="ov-item">
+        <div class="ov-label">刺さるポイント</div>
+        <div class="ov-val">上長が重視する「ライクイットファミリー施策」を具体化</div>
+      </div>
+      <div class="ov-item">
+        <div class="ov-label">クロージング</div>
+        <div class="ov-val">本命はB〜C案（¥380〜450万）。本日3点確認を取る</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- タイムライン -->
+  <div class="timeline">
+    <div class="tl-item"><strong>16:30</strong>Opening</div>
+    <div class="tl-item"><strong>16:35</strong>事業理解</div>
+    <div class="tl-item"><strong>16:42</strong>やりたいこと</div>
+    <div class="tl-item"><strong>16:47</strong>稟議論点</div>
+    <div class="tl-item"><strong>16:55</strong>プラン比較</div>
+    <div class="tl-item"><strong>17:02</strong>アンバサダー</div>
+    <div class="tl-item"><strong>17:10</strong>ROI・実績</div>
+    <div class="tl-item"><strong>17:17</strong>なぜArtpeace</div>
+    <div class="tl-item cta"><strong>17:22</strong>費用・CTA</div>
+  </div>
+
+  <!-- ====== SCENE 1 ====== -->
+  <div class="scene">
+    <div class="scene-head">
+      <div class="scene-num">SCENE 01</div>
+      <div class="scene-title">Opening ─ 冒頭の差別化発言</div>
+      <div class="scene-time">5分</div>
+      <div class="scene-clock">16:30 → 16:35</div>
+    </div>
+    <div class="scene-body">
+
+      <div class="stage">入室・着席後。宮城から口火を切る。資料はまだ開かない。</div>
+
+      <div class="line">
+        <div class="line-speaker"><span class="spk spk-miyagi">宮城</span></div>
+        <div class="line-text orange">
+          内川様、猪又様、本日はお時間をいただきありがとうございます。宮城です。本日同席しているのは、弊社代表の新井と、制作責任者の◯◯です。<br><br>
+          今日は60分いただいています。最初に正直にお伝えしたいことがあります。<br><br>
+          <span class="em">「MakeShop vs Shopify の比較表」は、おそらく今日ご覧いただく提案の中に何社も持ってきていると思います。弊社も別冊で用意しています。</span>ただ、今日の60分はその比較表を読み上げることには使いません。<br><br>
+          この1時間を、<span class="em-orange">内川様が上長の方に説明するときの「答えの骨格」をつくること</span>に使いたいと思っています。
+        </div>
+      </div>
+
+      <div class="tip key">
+        <div class="tip-label">★ ここが冒頭の勝負どころ</div>
+        「稟議の答えを渡す」という一言が競合との差をつくる。他社は機能説明・価格提示に終始する。Artpeaceは「内川様の仕事を楽にする」ポジションを取る。
+      </div>
+
+      <div class="line">
+        <div class="line-speaker"><span class="spk spk-miyagi">宮城</span></div>
+        <div class="line-text">
+          今日お伝えしたいことは3つです。<br>
+          <strong>① ライクイット様のEC事業を、弊社がどう理解しているか</strong><br>
+          <strong>② なぜ弊社がShopify移行を推奨するのか、その根拠</strong><br>
+          <strong>③ 具体的にいくらかかるか、何ができるか</strong><br><br>
+          最後に3点だけ確認させてください。では始めます。
+        </div>
+      </div>
+
+      <div class="stage">V2（戦略提案書）を提示する。「EXECUTIVE SUMMARY」のページを開く。</div>
+
+    </div>
+  </div>
+
+  <!-- ====== SCENE 2 ====== -->
+  <div class="scene">
+    <div class="scene-head">
+      <div class="scene-num">SCENE 02</div>
+      <div class="scene-title">事業理解の提示 ─ 「こう理解しています」の確認</div>
+      <div class="scene-time">7分</div>
+      <div class="scene-clock">16:35 → 16:42</div>
+    </div>
+    <div class="scene-body">
+
+      <div class="stage">V2「S1 事業理解」のスライドへ。数字を指差しながら話す。</div>
+
+      <div class="line">
+        <div class="line-speaker"><span class="spk spk-miyagi">宮城</span></div>
+        <div class="line-text">
+          まず、弊社がライクイット様の事業をどう理解しているかを確認させてください。<br><br>
+          現在のAmazon売上は<span class="num">約8億円</span>、自社ECは<span class="num">約4,000万円</span>。来期の目標は<span class="num">5,000万円（前年比121%）</span>、3ヶ年で<span class="num">50億円</span>。<br><br>
+          <span class="em">この数字が示すのは、今回のリニューアルが「サイトのリニューアル」ではなく「D2C基盤への投資判断」だということです。</span><br><br>
+          この認識で合っていますか？
+        </div>
+      </div>
+
+      <div class="stage">内川様・猪又様の反応を見る。うなずいたら続ける。</div>
+
+      <div class="line">
+        <div class="line-speaker"><span class="spk spk-miyagi">宮城</span></div>
+        <div class="line-text">
+          そしてライクイット様には、他のEC会社にはない強みが3つあります。<br><br>
+          <span class="em">① 整理収納アドバイザー</span>という全国1万名超の「専門家コミュニティ」が潜在顧客として存在すること。<br>
+          <span class="em">② ライクイットファミリー</span>という既存のアンバサダー組織（現在150名）があること。<br>
+          <span class="em">③ FITS WORLDとの検索競争で一部1位を獲得している</span>SEO資産があること。<br><br>
+          今回のリニューアルは、この3つをどう活かすかが核心です。
+        </div>
+      </div>
+
+      <div class="tip insight">
+        <div class="tip-label">INSIGHT</div>
+        「整理収納アドバイザー」への言及が刺さるはず。前回のヒアリングで初めて出てきた言葉。これを覚えていてちゃんと組み込んでいることを示す。
+      </div>
+
+      <div class="line">
+        <div class="line-speaker"><span class="spk spk-arai">新井</span></div>
+        <div class="line-text orange">
+          補足させてください。弊社は「FITS WORLD」という収納カテゴリの競合ブランドのコンテンツ制作を実際に行っています。その経験から言うと、<span class="em">収納用品の検索ユーザーは整理収納アドバイザーが書いたコンテンツを信頼します</span>。整理収納アドバイザーがライクイットのアンバサダーになることで、SEOとアンバサダーが同時に強化される構造を設計できる。これが今回の提案の核心です。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====== SCENE 3 ====== -->
+  <div class="scene">
+    <div class="scene-head">
+      <div class="scene-num">SCENE 03</div>
+      <div class="scene-title">やりたいこと整理 ─ 「全部拾った」の提示</div>
+      <div class="scene-time">5分</div>
+      <div class="scene-clock">16:42 → 16:47</div>
+    </div>
+    <div class="scene-body">
+
+      <div class="stage">V2「S2 やりたいこと一覧」のページへ。テーブルを指差す。</div>
+
+      <div class="line">
+        <div class="line-speaker"><span class="spk spk-miyagi">宮城</span></div>
+        <div class="line-text">
+          6月8日のヒアリングでお話しいただいた「やりたいこと」を全部書き出しました。<br><br>
+          売上目標・SEO・アンバサダー・CRM・BtoB・ポイント・データ移行…全部で10項目あります。<br><br>
+          ただ、<span class="em">「全部を初期リリースに詰め込む」のは、品質・期間・コストの観点で得策ではありません。</span>弊社の提案では、初期フェーズとPhase 2に分けています。<br><br>
+          特に<span class="em-orange">BtoB機能の完全実装とアンバサダーの完全自動化はPhase 2</span>です。理由は2つ。第一に、初期から複雑にすると公開まで6ヶ月以上かかる。第二に、Phase 1で実際の運用を経験してから設計した方が、無駄なく作れる。<br><br>
+          この優先順位の考え方、どうでしょうか？
+        </div>
+      </div>
+
+      <div class="stage">ここで内川様・猪又様の反応を確認。「BtoBは早く欲しい」などの反応があれば受け止める。</div>
+
+      <div class="qa-block">
+        <div class="qa-q">想定Q：BtoBは早く進めたい</div>
+        <div class="qa-a">
+          はい、ご意向は承知しています。Phase 1でも「BtoB導線（問い合わせフォーム・専用LP）」は対応します。顧客別価格・法人ログイン・掛け払い機能などの<em>本格的なBtoB機能</em>をPhase 2とさせていただいています。整理収納アドバイザー向け専用ページは初期リリースに含みます。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====== SCENE 4 ====== -->
+  <div class="scene">
+    <div class="scene-head">
+      <div class="scene-num">SCENE 04</div>
+      <div class="scene-title">課題の本質・稟議論点 ─ 「社内説明の武器」を渡す</div>
+      <div class="scene-time">8分</div>
+      <div class="scene-clock">16:47 → 16:55</div>
+    </div>
+    <div class="scene-body">
+
+      <div class="stage">V2「S3 課題の本質・稟議論点」のページ。ここが提案の最大の差別化ポイント。</div>
+
+      <div class="line">
+        <div class="line-speaker"><span class="spk spk-miyagi">宮城</span></div>
+        <div class="line-text orange">
+          少し踏み込んだことをお伝えします。<br><br>
+          今回の提案を内川様・猪又様が社内で説明する際に、<span class="em">上長の方から必ず来るであろう質問が8つあります。</span><br><br>
+          この提案書は、その8つすべてに答える構成になっています。
+        </div>
+      </div>
+
+      <div class="stage">スライドの「稟議論点」ブロックを指差しながら、1つずつ読み上げる。速度はゆっくり。</div>
+
+      <div class="line">
+        <div class="line-speaker"><span class="spk spk-miyagi">宮城</span></div>
+        <div class="line-text">
+          ひとつ目。「<span class="em">なぜ今Shopifyに移行する必要があるのか</span>」— 答えはSection 4の意思決定マトリクスにあります。<br><br>
+          ふたつ目。「<span class="em">SEOが落ちるリスクはないのか</span>」— 弊社が設計するリダイレクト戦略と構造化データ強化で、流入は維持どころか向上させます。<br><br>
+          三つ目。「<span class="em">本当に来期5,000万につながるのか</span>」— Section 8のROI試算で数字でお示しします。アンバサダー×CRM×CVR改善で年間<span class="num">+¥600〜700万</span>の積み上げが見えます。<br><br>
+          ここまで特にご質問はありますか？
+        </div>
+      </div>
+
+      <div class="tip key">
+        <div class="tip-label">★ このシーンで伝えること</div>
+        「Artpeaceはこの案件を社内コンテキストまで理解している」と示す。他社は機能・価格の比較で終わる。Artpeaceは「内川様の社内課題を解く」パートナーとして動いている。
+      </div>
+
+      <div class="line">
+        <div class="line-speaker"><span class="spk spk-arai">新井</span></div>
+        <div class="line-text orange">
+          一点補足させてください。この提案書を設計するにあたって、「<span class="em">内川様が今これを上の方に説明するとしたら、どんな反論が来るか</span>」を想定してつくりました。ですので、もし今日この場で「こういう懸念が出そうだ」という点があれば、遠慮なくぶつけてください。今日の場でできる限り答えます。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====== SCENE 5 ====== -->
+  <div class="scene">
+    <div class="scene-head">
+      <div class="scene-num">SCENE 05</div>
+      <div class="scene-title">プラットフォーム比較・コスト ─ 「ほぼ同水準」で勝負</div>
+      <div class="scene-time">7分</div>
+      <div class="scene-clock">16:55 → 17:02</div>
+    </div>
+    <div class="scene-body">
+
+      <div class="stage">V2「S4 意思決定マトリクス」→「S5 ランニングコスト」の順に進む。</div>
+
+      <div class="line">
+        <div class="line-speaker"><span class="spk spk-miyagi">宮城</span></div>
+        <div class="line-text">
+          プラットフォームの比較に入ります。<br><br>
+          先に結論を言います。<span class="em">「Shopifyの方がMakeShopよりランニングコストが安い」とは言いません。</span><br><br>
+          月商400万円で試算すると、MakeShop クリエイターモードが月<span class="num">¥141,000〜171,000</span>、Shopify スタンダードが月<span class="num">¥156,100〜161,100</span>。<span class="em-orange">ほぼ同水準です。</span><br><br>
+          前回のヒアリングで内川様が「コスト増は覚悟している」とおっしゃっていました。ただ実際には、増えないんです。だから判断軸はコストではなく、<span class="em">来期以降の施策を、どちらの基盤でより実行しやすいか</span>になります。
+        </div>
+      </div>
+
+      <div class="tip insight">
+        <div class="tip-label">INSIGHT</div>
+        「コスト増を覚悟している」というクライアントの発言を引用することで、「ちゃんと聞いていた」ことを示す。そしてその覚悟が不要だったという形で「お得感」を演出できる。
+      </div>
+
+      <div class="line">
+        <div class="line-speaker"><span class="spk spk-miyagi">宮城</span></div>
+        <div class="line-text">
+          詳細なコスト内訳は別冊（V1）に3ケースで整理しています。後ほどご確認ください。<br><br>
+          <span class="em">意思決定の軸をまとめます。</span><br>
+          MakeShop クリエイターモードを選ぶ理由は「初期費用を抑えたい、SEOリスクを最小化したい、公開を早めたい」場合。<br>
+          Shopifyを選ぶ理由は「来期5,000万・3年50億の成長施策を実行しやすい基盤を、今のタイミングで作りたい」場合。<br><br>
+          どちらが今のライクイット様に合うか、もう少し具体的な話をします。
+        </div>
+      </div>
+
+      <div class="qa-block">
+        <div class="qa-q">想定Q：MakeShopでは施策ができないのか？</div>
+        <div class="qa-a">
+          できないわけではありません。MakeShopでも基本的なCRM・SEOは実現できます。ただ、アンバサダー管理の自動化（コミッション計算・ランク管理）とBtoB機能の将来拡張については、Shopifyの方が明確に実行しやすい。整理収納アドバイザー1万名を販売組織に育てる設計をするなら、Shopifyの方が道筋が見えます。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====== SCENE 6 ====== -->
+  <div class="scene">
+    <div class="scene-head">
+      <div class="scene-num">SCENE 06</div>
+      <div class="scene-title">アンバサダー・成長ドライバー ─ 上長が最も注目するところ</div>
+      <div class="scene-time">8分</div>
+      <div class="scene-clock">17:02 → 17:10</div>
+    </div>
+    <div class="scene-body">
+
+      <div class="stage">V2「S6 成長ドライバー」→「S7 アンバサダーフライホイール」へ。このセクションが提案の心臓部。声のトーンを上げる。</div>
+
+      <div class="line">
+        <div class="line-speaker"><span class="spk spk-arai">新井</span></div>
+        <div class="line-text orange">
+          ここからが本題です。<br><br>
+          今のライクイットファミリーが150名なのは、なぜか。<span class="em">手作業で管理できる限界が150名だからです。</span>コミッション計算・成果計測・クーポン管理を手でやっている限り、増やせない。<br><br>
+          一方、整理収納アドバイザーは、ライクイット商品を自分の顧客に勧める立場にある重要なプロユーザー層です。<span class="em-orange">このコミュニティが、ライクイットの「自走する販売組織」になり得ます。</span>
+        </div>
+      </div>
+
+      <div class="stage">V2のフライホイール図を指差しながら。</div>
+
+      <div class="line">
+        <div class="line-speaker"><span class="spk spk-arai">新井</span></div>
+        <div class="line-text orange">
+          Shopifyに移行した場合、Phase 1ではクーポン・タグ・レポートを組み合わせて、クーポン別売上の可視化と月次集計の半自動化を目指します。報酬計算・ランク管理の完全自動化は、実際に運用してみてから設計を固めるPhase 2の話です。<br><br>
+          <span class="em">「今すぐ全部自動化します」とは言いません。</span>実務を踏まえた段階設計の方が確実に動きます。
+        </div>
+      </div>
+
+      <div class="tip key">
+        <div class="tip-label">★ ここで問う質問</div>
+        「現在のライクイットファミリー管理、担当者さんは月に何時間くらいかかっていますか？」と聞いてみる。具体的な工数が出れば、ROIの説得力が増す。
+      </div>
+
+      <div class="line">
+        <div class="line-speaker"><span class="spk spk-miyagi">宮城</span></div>
+        <div class="line-text">
+          アンバサダー以外の成長ドライバーも2つご説明します。<br><br>
+          <span class="em">② CRM（かご落ち回収）：</span>月商500万時点でカート放棄率は業界平均70%。その10%を自動フォローメールで回収するだけで、月<span class="num">+¥35万</span>（年間<span class="num">+¥420万</span>）の積み上げが業界ベンチマークで出ています。現在はメルマガ中心で、このかご落ち回収ができていない。<br><br>
+          <span class="em">③ 商品ページUX改善（CVR向上）：</span>現在の商品ページには「価格に見合う価値が伝わっていない」という課題がある。グッドデザイン賞・素材・収納性を伝えるコンテンツを再設計することで、CVR+0.5%の改善を目指します。月商500万時で月<span class="num">+¥25万</span>以上の効果があります。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====== SCENE 7 ====== -->
+  <div class="scene">
+    <div class="scene-head">
+      <div class="scene-num">SCENE 07</div>
+      <div class="scene-title">ROI試算・実行計画 ─ 数字で締める</div>
+      <div class="scene-time">7分</div>
+      <div class="scene-clock">17:10 → 17:17</div>
+    </div>
+    <div class="scene-body">
+
+      <div class="stage">V2「S8 ROI試算（3ケース表）」→「S10 実行計画」へ。ROI表はあくまで仮説として提示し、「今日数値を確認させてください」で終わる。</div>
+
+      <div class="line">
+        <div class="line-speaker"><span class="spk spk-miyagi">宮城</span></div>
+        <div class="line-text">
+          施策の効果を3ケースの試算でまとめています。<br><br>
+          <span class="em">保守ケース：年間+¥400万</span>（全施策が最低水準でも）<br>
+          <span class="em">標準ケース：年間+¥1,200万</span>（業界ベンチマーク水準）<br>
+          <span class="em-orange">成長ケース：年間+¥2,500万以上</span>（来期5,000万達成時）<br><br>
+          これはあくまで仮説試算です。<span class="em">「アンバサダー1名あたりの年間貢献売上」「カート放棄率」「自然流入規模」の3つを今日確認させてください。</span>実績値が出れば、その場で精緻化します。
+        </div>
+      </div>
+
+      <div class="stage">V2「S10 実行計画」へ。Phaseの図を見せる。</div>
+
+      <div class="line">
+        <div class="line-speaker"><span class="spk spk-miyagi">宮城</span></div>
+        <div class="line-text">
+          スケジュールです。今日ご発注いただいた場合、<span class="em">公開目標は2026年12月末〜2027年1月初</span>です。約5〜6ヶ月。来期のECシーズン（1月以降）に間に合わせる想定です。<br><br>
+          Phase 1（初期リリース）：サイト移行・SEO設計・アンバサダー半自動化・BtoB導線・整理収納アドバイザー向けLP。<br>
+          Phase 2（6ヶ月後〜）：アンバサダー完全自動化・BtoB本格機能・CRM高度化。
+        </div>
+      </div>
+
+      <div class="qa-block">
+        <div class="qa-q">想定Q：もっと早く公開できないか</div>
+        <div class="qa-a">
+          MakeShop クリエイターモード（A案）であれば約3〜4ヶ月での公開が可能です。Shopify移行は301リダイレクト設計・商品データ変換・テスト期間が必要なため5〜6ヶ月が現実的です。ただし、SEO資産を守るためにリダイレクト設計を省略することは推奨しません。品質を落とさない最短がこのスケジュールです。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====== SCENE 8 ====== -->
+  <div class="scene">
+    <div class="scene-head">
+      <div class="scene-num">SCENE 08</div>
+      <div class="scene-title">なぜArtpeace ─ 実績で語る・謙虚に語る</div>
+      <div class="scene-time">5分</div>
+      <div class="scene-clock">17:17 → 17:22</div>
+    </div>
+    <div class="scene-body">
+
+      <div class="stage">V2「S11 なぜArtpeaceか」のページ。ここは短く、証拠だけ示す。長くなりすぎない。</div>
+
+      <div class="line">
+        <div class="line-speaker"><span class="spk spk-miyagi">宮城</span></div>
+        <div class="line-text">
+          「なぜArtpeaceか」について、短くお話しします。自己紹介のような形にはしたくないので、事実だけ3点。<br><br>
+          <span class="em">① 収納カテゴリの検索を知っています。</span>「FITS WORLD」のコンテンツ制作を実際に行っており、ライクイット様と同じ検索競争をしている現場を知っています。<br><br>
+          <span class="em">② D2Cブランドの外部CMOをやっています。</span>現在も継続中のクライアントで、支援開始6ヶ月でCVR 1%改善・月商20%成長を達成しています。ECを「作る」だけでなく「育てる」支援ができます。<br><br>
+          <span class="em">③ MakeShopのリニューアル実績があります。</span>「ベーシックモード」から「クリエイターモード」へのフルリニューアルを完了した実績があり、ライクイット様と同じ移行課題を経験しています。
+        </div>
+      </div>
+
+      <div class="line">
+        <div class="line-speaker"><span class="spk spk-arai">新井</span></div>
+        <div class="line-text orange">
+          一言だけ。弊社は18年間、D2C・EC事業者の伴走をしてきました。<span class="em">「作って終わり」ではなく「作ってから売る」ところまでを一緒にやる会社です。</span>今日の提案書がその証拠だと思っています。
+        </div>
+      </div>
+
+      <div class="tip warn">
+        <div class="tip-label">⚠ 注意</div>
+        「弊社が一番です」「他社には負けません」などの発言は絶対しない。実績・事実だけで語る。自信は態度で示す。
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====== SCENE 9 ====== -->
+  <div class="scene">
+    <div class="scene-head">
+      <div class="scene-num">SCENE 09</div>
+      <div class="scene-title">概算費用の提示 ─ 3段階で選ばせる</div>
+      <div class="scene-time">5分</div>
+      <div class="scene-clock">17:22 → 17:27</div>
+    </div>
+    <div class="scene-body">
+
+      <div class="stage">V2「S12 CTA」の概算費用ブロックを提示。</div>
+
+      <div class="line">
+        <div class="line-speaker"><span class="spk spk-miyagi">宮城</span></div>
+        <div class="line-text">
+          費用の概算をお伝えします。3段階でご用意しています。
+        </div>
+      </div>
+
+      <div class="price-row">
+        <div class="price-card">
+          <div class="plan">A案 MakeShop クリエイターモード</div>
+          <div class="amount">¥200〜300万</div>
+          <div class="range">SEO設計 + デザインリニューアル + 基本機能</div>
+        </div>
+        <div class="price-card">
+          <div class="plan">B案 Shopify スタンダード移行</div>
+          <div class="amount">¥300〜400万</div>
+          <div class="range">移行 + SEO設計 + アンバサダー半自動化</div>
+        </div>
+        <div class="price-card rec">
+          <div class="plan">C案 Shopify 成長基盤移行（推奨）</div>
+          <div class="amount">¥400〜500万</div>
+          <div class="range">B案 + BtoB導線 + CRM設計 + Phase 2設計込み</div>
+        </div>
+      </div>
+
+      <div class="line">
+        <div class="line-speaker"><span class="spk spk-miyagi">宮城</span></div>
+        <div class="line-text orange">
+          弊社の本命はB案の上位〜C案の下位、<span class="em-orange">¥380〜450万</span>のレンジです。<br><br>
+          この金額は「ツールを作る費用」ではありません。<span class="em">「来期5,000万・3年50億の成長基盤を設計する費用」</span>です。<br><br>
+          正式な見積もりはスコープを確定後に提出します。今日は方向感だけ確認させてください。
+        </div>
+      </div>
+
+      <div class="qa-block">
+        <div class="qa-q">想定Q：予算感と合わない（高い）</div>
+        <div class="qa-a">
+          ありがとうございます。A案（¥200〜300万）からスタートしてPhase 2でShopify移行するパターンも設計できます。ただし、MakeShopでの1回目の改修費用が、将来Shopify移行時にはほぼゼロになってしまうため、中長期では2回払いになる可能性があります。まずはB案のスコープを絞ることで、¥300万前後に収めるご提案もできます。どのスコープをPhase 1に含めるか、一緒に考えさせてください。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====== SCENE 10 ====== -->
+  <div class="scene">
+    <div class="scene-head">
+      <div class="scene-num">SCENE 10</div>
+      <div class="scene-title">クロージング ─ 「本日確認したいこと3点」</div>
+      <div class="scene-time">3分</div>
+      <div class="scene-clock">17:27 → 17:30</div>
+    </div>
+    <div class="scene-body">
+
+      <div class="stage">V2「CTA」の「CONFIRM」ブロックへ。最後は短く締める。</div>
+
+      <div class="line">
+        <div class="line-speaker"><span class="spk spk-miyagi">宮城</span></div>
+        <div class="line-text orange">
+          最後に、本日確認させてください。<br><br>
+          <span class="em">① プラットフォームの方向性：</span>Shopify移行の方向で進める場合、A案（MakeShop）を除外していいか。<br><br>
+          <span class="em">② 費用レンジ：</span>¥380〜450万のレンジは稟議の射程内か。<br><br>
+          <span class="em">③ ポイント移行の方針：</span>現行のポイント残高を「どこポイ相当のシステム移行」「クーポン置換」「制度見直し」の3案から選んでいただく必要があります。社内でご確認いただけますか？<br><br>
+          本日いただいたご意見を踏まえ、<span class="em-orange">1週間以内に正式見積もりとスコープ定義書</span>を提出します。ご質問は担当営業の宮城までいつでも。
+        </div>
+      </div>
+
+      <div class="stage">V2の「本日のご提案結論」ページ（判断軸マトリクス）を開く。</div>
+
+      <div class="line">
+        <div class="line-speaker"><span class="spk spk-miyagi">宮城</span></div>
+        <div class="line-text">
+          最後に資料の補足です。V2の末尾に3つの補足ページがあります。<br><br>
+          <span class="em">「本日のご提案結論」</span>：MakeShop案 vs Shopify案を判断軸ごとに◎○△で整理した表です。社内説明の際にそのままご利用いただけます。<br><br>
+          <span class="em">「初期スコープに含めないもの」</span>：Phase 1でやらないことを明示しています。<br><br>
+          <span class="em">「次回以降ご提供いただきたい情報」</span>：正式見積もりに向けて必要な情報のリストです。ご都合に合わせてお渡しください。<br><br>
+          別冊（V1）には月商300万・400万・500万の詳細コストシミュレーションを整理しています。社内共有にご活用ください。<br><br>
+          本日はありがとうございました。
+        </div>
+      </div>
+
+      <div class="tip key">
+        <div class="tip-label">★ 退室後すぐにやること</div>
+        ① 確認3点の回答状況をメモ。② 「ポイント移行」と「予算レンジ」について内川様の反応をSlackに共有。③ 1週間以内の見積もり提出スケジュールを確定する。
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====== Q&A 備考 ====== -->
+  <div class="scene">
+    <div class="scene-head">
+      <div class="scene-num">APPENDIX</div>
+      <div class="scene-title">追加Q&A備考 ─ 来たら答えられるように準備</div>
+      <div class="scene-time">—</div>
+      <div class="scene-clock">随時対応</div>
+    </div>
+    <div class="scene-body">
+
+      <div class="qa-block">
+        <div class="qa-q">Q：他の提案会社と比べて何が違うか？</div>
+        <div class="qa-a">
+          正直なところ、他社の提案内容はわかりません。ただ弊社が意識したのは「機能比較・価格提示で終わらない」こと。社内稟議の論点を整理し、来期の売上目標に直結するROIを試算した提案書をつくりました。それ以上のことは、ご選定の過程でご判断ください。
+        </div>
+      </div>
+
+      <div class="qa-block">
+        <div class="qa-q">Q：データ移行でSEOが落ちるリスクは本当にゼロか？</div>
+        <div class="qa-a">
+          ゼロとは言えませんが、リスクを最小化する設計は確実にできます。301リダイレクト設計・構造化データの強化・XML Sitemapの最適化を移行前後に実施します。弊社がFITS WORLDのコンテンツ制作で把握している収納カテゴリのSEO構造をそのまま活かします。移行後3ヶ月はSEOモニタリングを含むサポート体制を組みます。
+        </div>
+      </div>
+
+      <div class="qa-block">
+        <div class="qa-q">Q：決済手数料がShopifyの方が高くなるケースはないか？</div>
+        <div class="qa-a">
+          PayPay等のShopify Payments外の決済を使う場合、別途1.0%の取引手数料が発生します。例えばPayPay売上が月商の15%ある場合、月約¥6,000（400万時）の追加コストになります。ただしその場合でも、両案の総コストはほぼ同水準の範囲内です。詳細は別冊（V1）のシミュレーションにてご確認いただけます。
+        </div>
+      </div>
+
+      <div class="qa-block">
+        <div class="qa-q">Q：Shopify移行後の保守・運用サポートはどうなるか？</div>
+        <div class="qa-a">
+          移行後の保守・改善サポートは月額契約（別途お見積もり）で対応します。具体的には、月次PDCAレポート・A/Bテスト設計・アプリ追加相談・新機能実装などを含む運用パートナーとして継続できます。弊社の価値は「作って終わり」ではなく「伴走して売上を伸ばすこと」にあります。
+        </div>
+      </div>
+
+      <div class="qa-block">
+        <div class="qa-q">Q：整理収納アドバイザーをアンバサダーにするにはどうすればいいか？</div>
+        <div class="qa-a">
+          Phase 1で整理収納アドバイザー向けの専用LP（登録フォーム・特典説明・活用事例）を設計します。インセンティブは5〜8%のコミッション、ブロンズ/シルバー/ゴールドの3ランク設計を想定しています。既存のライクイットファミリー150名の運用を整理・最適化した上で、アドバイザー向け採用チャネルを開きます。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <p style="font-size:11px; color:var(--muted); text-align:center; margin-top:24px;">社内限定 — 社外への持ち出し・共有禁止 © 2026 株式会社アートピース</p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>進行台本 2026.06.15 | 新井用 / AP内部</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b24;
+      --border: #272e3c;
+      --gold: #c9a84c;
+      --gold-dim: #8a6f30;
+      --text: #ced4de;
+      --muted: #6e7889;
+      --green: #3ecf6b;
+      --red: #e05555;
+      --yellow: #e8b840;
+      --blue: #5b9cf6;
+      --purple: #a78bde;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; font-size: 14px; line-height: 1.8; }
+
+    .doc-header {
+      background: var(--surface);
+      border-bottom: 2px solid var(--red);
+      padding: 24px 48px 20px;
+    }
+    .ap-only {
+      display: inline-block;
+      background: #2a0808;
+      color: var(--red);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      padding: 3px 10px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+    }
+    .doc-header h1 { font-size: 22px; color: #edf0f6; font-weight: 700; margin-bottom: 6px; }
+    .doc-header .meta { font-size: 12px; color: var(--muted); }
+
+    .doc-body {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      min-height: 100vh;
+    }
+    .toc {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 28px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .toc h2 { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+    .toc a { display: block; font-size: 11px; color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: 3px; margin-bottom: 2px; }
+    .toc a:hover { color: var(--gold); background: rgba(201,168,76,.08); }
+    .toc .t { color: var(--gold-dim); margin-right: 5px; font-size: 10px; }
+
+    main { padding: 36px 52px 100px; max-width: 820px; }
+
+    /* section */
+    .mtg-section { margin-bottom: 56px; scroll-margin-top: 20px; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .time-badge {
+      background: #1a1e28;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+    .section-header h2 { font-size: 18px; color: #edf0f6; font-weight: 700; }
+
+    /* script — 新井セリフ */
+    .script {
+      border-left: 3px solid var(--gold);
+      background: #14120a;
+      padding: 14px 18px;
+      margin: 10px 0;
+      border-radius: 0 4px 4px 0;
+    }
+    .script .speaker {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .script p { color: #edf0f6; font-size: 14px; margin: 0; }
+
+    /* 橋本キュー */
+    .cue-hashimoto {
+      border-left: 3px solid var(--blue);
+      background: #080c14;
+      padding: 12px 16px;
+      margin: 10px 0;
+      border-radius: 0 4px 4px 0;
+    }
+    .cue-hashimoto .cue-label {
+      font-size: 10px; font-weight: 700; color: var(--blue);
+      letter-spacing: .1em; margin-bottom: 4px;
+    }
+
+    /* 久保キュー */
+    .cue-kubo {
+      border-left: 3px solid var(--purple);
+      background: #0d0a18;
+      padding: 12px 16px;
+      margin: 10px 0;
+      border-radius: 0 4px 4px 0;
+    }
+    .cue-kubo .cue-label {
+      font-size: 10px; font-weight: 700; color: var(--purple);
+      letter-spacing: .1em; margin-bottom: 4px;
+    }
+
+    /* 欲しい答え */
+    .want {
+      background: #080f0a;
+      border: 1px solid var(--green);
+      border-radius: 4px;
+      padding: 12px 16px;
+      margin: 10px 0;
+    }
+    .want .want-label {
+      font-size: 10px; font-weight: 700; color: var(--green);
+      letter-spacing: .1em; margin-bottom: 6px;
+    }
+    .want ul { padding-left: 18px; margin: 0; }
+    .want li { color: #a0e8b0; font-size: 13px; margin-bottom: 3px; }
+
+    /* 注意 */
+    .caution {
+      background: #120808;
+      border: 1px solid var(--red);
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 13px;
+      color: #e09090;
+    }
+    .caution strong { color: var(--red); }
+
+    /* AP内部メモ */
+    .internal {
+      background: #12100a;
+      border: 1px dashed var(--yellow);
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 13px;
+      color: #c8b060;
+    }
+    .internal strong { color: var(--yellow); }
+
+    ul { padding-left: 20px; }
+    li { margin-bottom: 4px; }
+    p { margin-bottom: 8px; }
+    a { color: var(--gold); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<div class="doc-header">
+  <div class="ap-only">AP内部 / HIRR非公開</div>
+  <h1>進行台本 — 新井用</h1>
+  <div class="meta">2026年6月15日（日）利休宝園 ECリニューアル 7/1公開判断MTG ／ 新井ファシリ進行</div>
+</div>
+
+<div class="doc-body">
+  <nav class="toc">
+    <h2>セクション</h2>
+    <a href="#open"><span class="t">00</span>OPEN</a>
+    <a href="#s1"><span class="t">04①</span>予約定期仕様</a>
+    <a href="#s2"><span class="t">04②</span>商品構成</a>
+    <a href="#s3"><span class="t">04③</span>送料</a>
+    <a href="#s4"><span class="t">05④</span>カテゴリ</a>
+    <a href="#s5"><span class="t">05⑤</span>ロゴ</a>
+    <a href="#s6"><span class="t">05⑥-⑧</span>インフラ実務</a>
+    <a href="#s7"><span class="t">06</span>ブランド確認</a>
+    <a href="#s8"><span class="t">09/10</span>役割・着地</a>
+    <a href="#close"><span class="t">END</span>クロージング</a>
+  </nav>
+
+  <main>
+
+    <!-- OPEN -->
+    <div class="mtg-section" id="open">
+      <div class="section-header">
+        <span class="time-badge">0:00〜5:00</span>
+        <h2>OPEN — 開始・目的確認</h2>
+      </div>
+
+      <div class="internal">
+        <strong>【AP内部】</strong> 松本は本日不在。冒頭で「AP側の担当体制を一部変更しており、今後の実務進行は橋本が担当します」と一言紹介するのみ。理由は説明不要。
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ 開始</div>
+        <p>「本日はよろしくお願いします。アートピースの新井です。本日は7/1公開に向けて、今日必ず決める項目を確実にFIXしていく会にしたいと思います。AP側の担当体制を一部変更しており、今後の実務進行は橋本が担当します。よろしくお願いします。」</p>
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ アジェンダ説明</div>
+        <p>「今日の進め方ですが、前半は今日その場でFIXする3項目：予約定期の仕様・商品構成・送料ルール。後半は方針と締切だけを決める項目です。最後に全員で『誰が何をいつまでに』を確認して終わります。それでは始めましょう。」</p>
+      </div>
+    </div>
+
+    <!-- 04-① -->
+    <div class="mtg-section" id="s1">
+      <div class="section-header">
+        <span class="time-badge">5:00〜20:00</span>
+        <h2>04① 予約定期購入の仕様</h2>
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ 切り出し</div>
+        <p>「最初に最重要論点です。ecforceでの予約定期購入の受注方式を本日確定させます。決済手段・実装方式・発送データの3点を確認します。」</p>
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ 決済確認</div>
+        <p>「まず決済ですが、Amazon Payは審査完了しています。SBペイメント（SBPS）の審査状況を教えていただけますか？」</p>
+      </div>
+
+      <div class="cue-hashimoto">
+        <div class="cue-label">→ 橋本に振る</div>
+        SBPSの結果が出ていた場合や技術的な補足が必要な場面で一言もらう。「実装方式についてecforce側と確認している点を補足してもらえますか」と振ればOK。
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ 実装方式確認</div>
+        <p>「定期購入は注文時一括決済、10月中旬以降に毎月お届け、という方式で進める認識ですが、この実装方式で確定でよいでしょうか？」</p>
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ 発送確認</div>
+        <p>「発送タイミングは第2・第3金曜日の想定でいますが、変更はありますか？また、発送データはどのように生成しますか？」</p>
+      </div>
+
+      <div class="want">
+        <div class="want-label">欲しい答え</div>
+        <ul>
+          <li>SBPSの審査結果（OK / NG / 待ち）</li>
+          <li>注文時一括決済の方式でFIX</li>
+          <li>発送タイミングの確定</li>
+        </ul>
+      </div>
+
+      <div class="caution">
+        <strong>脱線注意：</strong>ecforceの詳細設計や実装工数の話に入らせない。「細かい実装はAP側で進めます。今日は方式の合意だけ確認させてください」で切る。
+      </div>
+    </div>
+
+    <!-- 04-② -->
+    <div class="mtg-section" id="s2">
+      <div class="section-header">
+        <span class="time-badge">20:00〜25:00</span>
+        <h2>04② 7/1時点の商品構成</h2>
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ 方針確認</div>
+        <p>「商品構成を確認します。7/1公開時は予約販売を主役にするため、通常商品は最小構成で開始します。2025年産のはえぬき5kgのみを継続し、新米の発送開始後に通常商品を切り替える予定です。この方針で問題ありませんか？」</p>
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ 予約商品確認</div>
+        <p>「予約商品の構成はこちらです。はえぬき・つや姫・雪若丸・いのちの壱の4品種、単発と定期。それに玄米24kg予約。この9SKUで確定でよいですか？」</p>
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ パックご飯確認</div>
+        <p>「パックご飯は5種類、単品販売のみで7/1に掲載します。専用LPは公開後に整備します。この扱いで問題ありませんか？」</p>
+      </div>
+
+      <div class="want">
+        <div class="want-label">欲しい答え</div>
+        <ul>
+          <li>「通常商品は最小構成で開始」に合意</li>
+          <li>予約9SKUの確定</li>
+          <li>変更があればここで出してもらう（後出しNG）</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 04-③ -->
+    <div class="mtg-section" id="s3">
+      <div class="section-header">
+        <span class="time-badge">25:00〜33:00</span>
+        <h2>04③ 送料ルール</h2>
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ 方針確認</div>
+        <p>「送料です。本日は通常送料ルールをFIXし、定期便の送料優遇については可否判断と回答期限まで決めます。全品送料無料は採用しない、地域別送料を維持する、この方向で確認できていますか？」</p>
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ 通常送料FIX</div>
+        <p>「地域別送料・10kgごと加算・玄米24kgとパックご飯は別体系、この3点を今日FIXします。玄米とパックご飯の送料体系は笹木さん側で確認いただけますか？」</p>
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ 定期便優遇の期限だけ取る</div>
+        <p>「定期便の送料優遇については、3回に1回無料案が出ています。今日の時点での可否判断と、いつまでに回答いただけるかだけ確認させてください。」</p>
+      </div>
+
+      <div class="want">
+        <div class="want-label">欲しい答え</div>
+        <ul>
+          <li>地域別送料・加算ルールの合意</li>
+          <li>玄米・パックご飯の送料体系の回答期限</li>
+          <li>定期便優遇の可否判断 or 判断期限</li>
+        </ul>
+      </div>
+
+      <div class="caution">
+        <strong>脱線注意：</strong>送料の細かい地域区分や金額の議論は今日しない。「金額は別途お見積りします。今日は体系のFIXだけ」で切る。
+      </div>
+    </div>
+
+    <!-- 05-④ -->
+    <div class="mtg-section" id="s4">
+      <div class="section-header">
+        <span class="time-badge">33:00〜38:00</span>
+        <h2>05④ カテゴリ / ラベル</h2>
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ 方針共有</div>
+        <p>「カテゴリとラベルの方向性を共有します。サイト上の導線は、予約販売・定期便・通常購入・パックご飯の4軸で構成します。商品管理は品種・内容量・精米玄米で裏側で整理します。」</p>
+      </div>
+
+      <div class="cue-kubo">
+        <div class="cue-label">→ 久保に振る</div>
+        「実際のユーザーの見え方を久保から補足してもらいます」と振る。
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ 合意確認</div>
+        <p>「このカテゴリ設計の方向性でよいですか？細かいラベルの文言は今後詰めますが、軸の考え方として合意をとらせてください。」</p>
+      </div>
+
+      <div class="want">
+        <div class="want-label">欲しい答え</div>
+        <ul>
+          <li>4軸の導線設計に合意</li>
+          <li>用途ラベルの方向性に合意</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 05-⑤ -->
+    <div class="mtg-section" id="s5">
+      <div class="section-header">
+        <span class="time-badge">38:00〜41:00</span>
+        <h2>05⑤ ロゴ</h2>
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ 久保に渡す</div>
+        <p>「ロゴは久保が制作を進めています。現状と今日確認したいことを久保から話してもらいます。」</p>
+      </div>
+
+      <div class="cue-kubo">
+        <div class="cue-label">→ 久保に全て任せる</div>
+        状況説明・方向性確認・6月末FIX合意まで、このセクションは久保が主体で進める。新井は最後に「6月末FIXで合意ということでよいですか？」と締めだけ入れる。
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ 締め（久保の説明後）</div>
+        <p>「ありがとうございます。6月末FIXで進める、ということで合意いただけますか？」</p>
+      </div>
+
+      <div class="want">
+        <div class="want-label">欲しい答え</div>
+        <ul>
+          <li>「6月末FIXで進める」の明言</li>
+        </ul>
+      </div>
+
+      <div class="caution">
+        <strong>脱線注意：</strong>デザインの細部議論が始まったら「今日は期限の合意だけです。詳細は別途久保と進めます」で切る。
+      </div>
+    </div>
+
+    <!-- 05-⑨ -->
+    <div class="mtg-section" id="s9">
+      <div class="section-header">
+        <span class="time-badge">41:00〜47:00</span>
+        <h2>05⑨ 商品詳細・商品一覧 デザイン確認</h2>
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ 久保に渡す</div>
+        <p>「商品一覧と商品詳細のデザインについて、久保から現状と確認事項を話してもらいます。」</p>
+      </div>
+
+      <div class="cue-kubo">
+        <div class="cue-label">→ 久保に全て任せる</div>
+        現状共有・確認したいポイントの提示・HIRR側からの要望ヒアリングまで久保が主体で進める。新井は最後に「それでは久保の方向で進めます。修正があれば〇〇日までにご連絡ください」と締める。
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ 締め（久保の説明後）</div>
+        <p>「ありがとうございます。修正や追加のご要望があれば〔期限〕までにご連絡いただけますか？それ以降は制作を進めます。」</p>
+      </div>
+
+      <div class="want">
+        <div class="want-label">欲しい答え</div>
+        <ul>
+          <li>デザイン方向性への合意 or 修正要望の明確化</li>
+          <li>修正がある場合の回答期限</li>
+        </ul>
+      </div>
+
+      <div class="caution">
+        <strong>脱線注意：</strong>細部のデザイン議論が始まったら「今日は方向性の合意だけです。細かい修正は期限内にご連絡ください」で切る。
+      </div>
+    </div>
+
+    <!-- 05-⑥〜⑧ -->
+    <div class="mtg-section" id="s6">
+      <div class="section-header">
+        <span class="time-badge">47:00〜51:00</span>
+        <h2>05⑥-⑧ ドメイン・リーガル・メーラー</h2>
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ まとめて確認</div>
+        <p>「次に実務系の確認です。3点お願いがあります。橋本から順番に確認させます。」</p>
+      </div>
+
+      <div class="cue-hashimoto">
+        <div class="cue-label">→ 橋本に振る（ドメイン当日切替・Amazon Pay）</div>
+        「橋本、ドメインとAmazon Payの件をお願い」と振る。
+      </div>
+
+      <div class="internal">
+        <strong>【AP内部】弁護士リーガルチェックはAPボール。</strong>見積もり提出がAP側で止まっている。HIRR側には「現在AP側で弁護士への見積もり依頼を進めており、〇〇日までにご報告します」と伝える。謝罪不要、進捗報告のみ。
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ リーガル報告（APボールを正直に伝える）</div>
+        <p>「利用規約・プライバシーポリシーの弁護士チェックについては、AP側で見積もり依頼を進めています。〔期限〕までに進捗をご報告します。なお、暫定文言はすでにecforceに設定済みですので、公開自体には影響ありません。」</p>
+      </div>
+
+      <div class="want">
+        <div class="want-label">欲しい答え</div>
+        <ul>
+          <li>ドメイン：公開当日の切替確認・連絡体制の合意</li>
+          <li>Amazon Pay認証情報：共有期限</li>
+          <li>リーガル：AP側から期限を伝え、HIRR側の了承を取る</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 06 ブランド -->
+    <div class="mtg-section" id="s7">
+      <div class="section-header">
+        <span class="time-badge">46:00〜49:00</span>
+        <h2>06 ブランド・表現の確認</h2>
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ 確認だけ</div>
+        <p>「ブランドの表現ルールを改めて共有します。久保から確認してもらいます。」</p>
+      </div>
+
+      <div class="cue-kubo">
+        <div class="cue-label">→ 久保に振る</div>
+        「久保、ブランドのルール確認をお願い」と振る。さらっと1分で終わらせる。
+      </div>
+    </div>
+
+    <!-- 役割・着地 -->
+    <div class="mtg-section" id="s8">
+      <div class="section-header">
+        <span class="time-badge">49:00〜58:00</span>
+        <h2>09/10 役割分担・本日の着地</h2>
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ 判断ルール共有</div>
+        <p>「最後に、本日未決になったものの扱いを確認します。今日決まったものは進める。HIRR側からの回答が必要なものは、今日必ず期限をいただく。第2フェーズでいいものはスコープ外にする。この3つで仕分けます。」</p>
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ アクション確認（チェックリスト読み上げ）</div>
+        <p>「本日の着地点を確認させてください。順番に確認します。」</p>
+        <ul style="color:#edf0f6;margin-top:10px;padding-left:22px;">
+          <li>予約定期購入の仕様：本日FIX ✓</li>
+          <li>7/1商品構成：本日FIX ✓</li>
+          <li>送料ルール（通常分）：本日FIX ✓</li>
+          <li>定期便送料優遇：回答期限いつですか？</li>
+          <li>カテゴリ / ラベルの方向性：本日合意 ✓</li>
+          <li>ロゴ：6月末FIX 合意 ✓</li>
+          <li>ドメイン（お名前.com）：ログイン情報取得済み ✓ → 公開当日の切替段取りを橋本が確認</li>
+          <li>Amazon Pay認証情報：いつまでに共有いただけますか？</li>
+          <li>リーガルチェック：完了見込み or 暫定対応の判断</li>
+        </ul>
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ HIRR側の回答を引き出す</div>
+        <p>「笹木さん、桝尾さん、村山さん、それぞれ担当いただく項目について、いつまでに返答いただけるか一言ずつ確認させてください。」</p>
+      </div>
+
+      <div class="want">
+        <div class="want-label">欲しい答え</div>
+        <ul>
+          <li>全未決事項に対して「〇〇日までに返す」の明言</li>
+          <li>担当者名が明確になっている</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CLOSE -->
+    <div class="mtg-section" id="close">
+      <div class="section-header">
+        <span class="time-badge">58:00〜60:00</span>
+        <h2>クロージング</h2>
+      </div>
+
+      <div class="script">
+        <div class="speaker">新井 ▶ 締め</div>
+        <p>「本日はありがとうございました。本日決まった内容はAP側でまとめて共有します。次回アクションはそれぞれご確認ください。7/1まで残り2週間を切っていますので、引き続きよろしくお願いします。」</p>
+      </div>
+
+      <div class="internal">
+        <strong>【AP内部】MTG後にやること：</strong><br>
+        ・議事録を当日中に作成・送付<br>
+        ・未決事項の期限一覧をSlack共有（橋本・久保に確認）<br>
+        ・橋本：ドメイン・Amazon Pay情報を受け取ったら即設定開始
+      </div>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>ALOV — 診断</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-dim: #8a6e2f;
+      --bg: #080808;
+      --text: #ddd5c0;
+      --text-dim: #7a7060;
+      --text-mid: #a09070;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', Georgia, serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Logo ── */
+    #logo {
+      position: fixed;
+      top: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      letter-spacing: 0.6em;
+      color: var(--text-dim);
+      z-index: 100;
+      transition: opacity 0.6s;
+    }
+
+    /* ── Screens ── */
+    .screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 32px 48px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s ease;
+      text-align: center;
+    }
+    .screen.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* ── Type tokens ── */
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.45em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 52px;
+    }
+
+    .heading {
+      font-size: clamp(22px, 5vw, 32px);
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--text);
+      max-width: 440px;
+    }
+
+    .sub {
+      font-size: 13px;
+      line-height: 2;
+      color: var(--text-dim);
+      max-width: 340px;
+      margin-top: 20px;
+    }
+
+    /* ── Textarea ── */
+    .textarea-wrap {
+      width: 100%;
+      max-width: 460px;
+      margin-top: 52px;
+      position: relative;
+    }
+    textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #282828;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 1.9;
+      padding: 14px 0;
+      resize: none;
+      outline: none;
+      text-align: center;
+      min-height: 72px;
+      transition: border-color 0.4s;
+      caret-color: var(--gold);
+    }
+    textarea:focus { border-color: #444; }
+    textarea::placeholder { color: #333; }
+
+    /* ── Buttons ── */
+    .btn-ghost {
+      display: inline-block;
+      margin-top: 52px;
+      border: 1px solid var(--gold-dim);
+      color: var(--gold);
+      background: transparent;
+      font-family: inherit;
+      font-size: 11px;
+      letter-spacing: 0.35em;
+      padding: 15px 44px;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+    }
+    .btn-ghost:hover { background: var(--gold); color: var(--bg); }
+
+    .btn-solid {
+      display: inline-block;
+      margin-top: 44px;
+      background: var(--gold);
+      color: var(--bg);
+      border: none;
+      font-family: inherit;
+      font-size: 11px;
+      letter-spacing: 0.35em;
+      padding: 18px 52px;
+      cursor: pointer;
+      transition: opacity 0.3s;
+    }
+    .btn-solid:hover { opacity: 0.82; }
+
+    /* ── Divider ── */
+    .line {
+      width: 1px;
+      height: 56px;
+      background: linear-gradient(to bottom, transparent, #3a3020, transparent);
+      margin: 36px auto;
+    }
+
+    /* ── Screen 1: Entry ── */
+    #s-entry .heading { margin-bottom: 0; }
+
+    /* ── Screen 2: Receiving ── */
+    #s-receive .received-label {
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      color: var(--text-dim);
+      margin-bottom: 36px;
+    }
+    #s-receive .user-text {
+      font-size: clamp(18px, 4vw, 26px);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text);
+      max-width: 480px;
+      line-height: 1.9;
+    }
+
+    /* ── Screen 3: Follow-up ── */
+    #s-followup .question {
+      font-size: clamp(18px, 4vw, 26px);
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--text);
+      max-width: 420px;
+      white-space: pre-line;
+      margin-bottom: 0;
+    }
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 420px;
+      margin-top: 48px;
+    }
+    .choice {
+      background: transparent;
+      border: 1px solid #1e1e1e;
+      color: var(--text-mid);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.75;
+      padding: 22px 28px;
+      cursor: pointer;
+      white-space: pre-line;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .choice:hover { border-color: var(--gold-dim); color: var(--text); }
+
+    /* ── Screen 4: Reflection ── */
+    #s-reflection .reflect-pre {
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      color: var(--text-dim);
+      margin-bottom: 32px;
+    }
+    #s-reflection .reflect-body {
+      font-size: clamp(17px, 3.5vw, 22px);
+      font-weight: 300;
+      line-height: 2;
+      color: var(--text);
+      max-width: 460px;
+      white-space: pre-line;
+    }
+
+    /* ── Screen 5: Chapter ── */
+    #s-chapter .ch-num {
+      font-size: 10px;
+      letter-spacing: 0.5em;
+      color: var(--text-dim);
+      margin-bottom: 24px;
+    }
+    #s-chapter .ch-jp {
+      font-size: clamp(44px, 10vw, 80px);
+      font-weight: 300;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+      line-height: 1;
+    }
+    #s-chapter .ch-en {
+      font-size: 11px;
+      letter-spacing: 0.5em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-bottom: 48px;
+    }
+    #s-chapter .ch-msg {
+      font-size: clamp(14px, 2.8vw, 17px);
+      font-weight: 300;
+      line-height: 2.1;
+      color: var(--text-mid);
+      max-width: 380px;
+      white-space: pre-line;
+    }
+
+    /* ── Screen 6: Fragrance ── */
+    #s-frag .frag-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.45em;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+    #s-frag .frag-name {
+      font-size: clamp(28px, 6vw, 48px);
+      font-weight: 300;
+      color: var(--text);
+      letter-spacing: 0.05em;
+      margin-bottom: 20px;
+    }
+    #s-frag .frag-desc {
+      font-size: 14px;
+      line-height: 2;
+      color: var(--text-mid);
+      max-width: 340px;
+      margin-bottom: 0;
+    }
+    #s-frag .frag-note {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 32px;
+      line-height: 1.9;
+    }
+  </style>
+</head>
+<body>
+
+<div id="logo">ALOV</div>
+
+<!-- ─── S1: Entry ─────────────────────────── -->
+<div class="screen active" id="s-entry">
+  <div class="eyebrow">Fragrance Diagnosis</div>
+  <p class="heading">今夜、ひとことだけ<br>書いてください。</p>
+  <p class="sub">どんな言葉でも、かまいません。<br>答えは、ありません。</p>
+  <div class="textarea-wrap">
+    <textarea id="user-input" rows="3" placeholder="——"></textarea>
+  </div>
+  <button class="btn-ghost" onclick="handleEntry()">送る</button>
+</div>
+
+<!-- ─── S2: Receiving ─────────────────────── -->
+<div class="screen" id="s-receive">
+  <div class="eyebrow">Receiving</div>
+  <p class="received-label">受け取りました。</p>
+  <p class="user-text" id="display-words"></p>
+</div>
+
+<!-- ─── S3: Follow-up ─────────────────────── -->
+<div class="screen" id="s-followup">
+  <div class="eyebrow">もう、ひとつだけ</div>
+  <p class="question" id="followup-q"></p>
+  <div class="choices" id="followup-choices"></div>
+</div>
+
+<!-- ─── S4: Reflection ────────────────────── -->
+<div class="screen" id="s-reflection">
+  <div class="eyebrow">Reading</div>
+  <p class="reflect-pre">あなたの言葉から——</p>
+  <div class="line"></div>
+  <p class="reflect-body" id="reflect-text"></p>
+</div>
+
+<!-- ─── S5: Chapter reveal ────────────────── -->
+<div class="screen" id="s-chapter">
+  <div class="ch-num" id="ch-num"></div>
+  <div class="ch-jp" id="ch-jp"></div>
+  <div class="ch-en" id="ch-en"></div>
+  <p class="ch-msg" id="ch-msg"></p>
+  <div class="line"></div>
+  <button class="btn-ghost" onclick="go('s-frag')">あなたの香りを見る</button>
+</div>
+
+<!-- ─── S6: Fragrance ─────────────────────── -->
+<div class="screen" id="s-frag">
+  <div class="frag-eyebrow">Your Scent</div>
+  <div class="frag-name" id="frag-name"></div>
+  <p class="frag-desc" id="frag-desc"></p>
+  <button class="btn-solid">詳細をLINEで受け取る</button>
+  <p class="frag-note">購入しなくていい。<br>まず、あなたの香りを知るところから。</p>
+</div>
+
+<script>
+  /* ─── Data ──────────────────────────────── */
+  const CHAPTERS = {
+    passion: {
+      num: 'Chapter 1', jp: '情熱', en: 'PASSION',
+      msg: '今、あなたの中に火があります。\nそれを消さないでください。\n燃えていることが、あなたらしさです。',
+      q: 'その熱は——\nどちらに向いていますか？',
+      choices: [
+        { label: '誰かのために\n燃えている',  key: 'A' },
+        { label: '自分自身のために\n燃えている', key: 'B' }
+      ],
+      reflections: [
+        'その言葉の奥に、強い意志を感じました。',
+        '動きたいという衝動が、静かに滲んでいます。',
+        'あなたはまだ、諦めていません。'
+      ],
+      frags: {
+        A: { name: 'Ardente',  desc: '官能的なローズと黒胡椒。\n誰かのために燃える夜に似合う、深紅の香り。' },
+        B: { name: 'Vivace',   desc: '爽快なシトラスと温かいアンバー。\n自分のための朝に灯す、光の香り。' }
+      }
+    },
+    allure: {
+      num: 'Chapter 2', jp: '魅惑', en: 'ALLURE',
+      msg: 'あなたには、説明できない引力があります。\nまだ誰も気づいていないかもしれない。\nでも、あなたは知っています。',
+      q: '今夜、あなたは——\nどちらに近いですか？',
+      choices: [
+        { label: '静かに内側へ\n潜っていきたい',   key: 'A' },
+        { label: 'そっと誰かを\n惹きつけたい', key: 'B' }
+      ],
+      reflections: [
+        'その言葉には、人には見せない深さがあります。',
+        '表面の静けさの下に、豊かな世界があると感じます。',
+        'あなたの引力は、無意識のうちに人を引き寄せます。'
+      ],
+      frags: {
+        A: { name: 'Solitudine', desc: '黒系のムスクとパチョリ。\nひとりの夜に溶け込む、深淵の香り。' },
+        B: { name: 'Embrasser',  desc: '甘いバニラとサンダルウッド。\nいつの間にか記憶に残る、残像の香り。' }
+      }
+    },
+    grace: {
+      num: 'Chapter 3', jp: '品格', en: 'GRACE',
+      msg: '静かな強さを持つ人へ。\n揺れながらも、戻ってくる場所がある。\nそれがあなたの芯です。',
+      q: 'その静けさは——\nどこから来ていますか？',
+      choices: [
+        { label: '守りたいものが\nあるから',           key: 'A' },
+        { label: '揺れている自分を\n落ち着かせたいから', key: 'B' }
+      ],
+      reflections: [
+        'その言葉に、丁寧さを感じます。',
+        '軸を持っている人の言葉です。',
+        '誠実さが、言葉の選び方に出ています。'
+      ],
+      frags: {
+        A: { name: 'Dignité', desc: 'シダーウッドとホワイトティー。\n静かな誇りをまとう、知的な香り。' },
+        B: { name: 'Sincère', desc: 'すみれとサンダルウッド。\n揺れながら立っている、誠実さの香り。' }
+      }
+    },
+    serenity: {
+      num: 'Chapter 4', jp: '安寧', en: 'SERENITY',
+      msg: 'あなたはもう、戻っていい。\nやすらぎは権利です。\n急がなくていい。',
+      q: '手放したいのは——\nどちらですか？',
+      choices: [
+        { label: '誰かへの期待', key: 'A' },
+        { label: '自分への期待', key: 'B' }
+      ],
+      reflections: [
+        'その言葉から、本当に疲れていることが伝わります。',
+        'ゆっくりしたいという気持ちは、弱さではありません。',
+        '手放す準備ができているように感じます。'
+      ],
+      frags: {
+        A: { name: 'Harmonie', desc: 'ラベンダーとホワイトムスク。\n誰かへの手放しに寄り添う、穏やかな香り。' },
+        B: { name: 'Dévotion', desc: '温かいバニラとヒノキ。\n自分に戻る夜のための、静かな香り。' }
+      }
+    }
+  };
+
+  /* keyword → chapter */
+  const KW = {
+    passion:  ['燃える','燃えてる','熱い','欲しい','会いたい','好き','悔しい','走りたい','ときめく','ドキドキ','激しい','前に進','動きたい','頑張','負けたくない','エネルギー','興奮','胸が','やる気','挑戦'],
+    allure:   ['深い','深く','夜','ひとり','独り','孤独','謎','引き込まれ','こだわり','世界観','余韻','特別','雰囲気','惹かれ','美しい','ひっそり','誰にも','秘密','底'],
+    grace:    ['誠実','正直','信頼','芯','軸','ぶれない','誇り','丁寧','知的','誠意','静か','落ち着き','自分らしく','守りたい','大切に','凛','真面目'],
+    serenity: ['疲れ','疲れた','つかれ','帰りたい','休みたい','休憩','穏やか','やすらぎ','癒し','解放','ゆっくり','眠','そっとして','一人にして','楽になり','重い','もう','限界','消えたい','楽に']
+  };
+
+  let chapter = '';
+  let choiceKey = '';
+
+  /* ─── Helpers ───────────────────────────── */
+  function go(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function detect(text) {
+    const score = { passion: 0, allure: 0, grace: 0, serenity: 0 };
+    for (const [ch, words] of Object.entries(KW)) {
+      for (const w of words) { if (text.includes(w)) score[ch]++; }
+    }
+    const max = Math.max(...Object.values(score));
+    if (max === 0) {
+      const all = Object.keys(CHAPTERS);
+      return all[Math.floor(Math.random() * all.length)];
+    }
+    return Object.entries(score).sort((a, b) => b[1] - a[1])[0][0];
+  }
+
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  /* ─── Flow ──────────────────────────────── */
+  function handleEntry() {
+    const text = document.getElementById('user-input').value.trim();
+    if (!text) return;
+    chapter = detect(text);
+
+    document.getElementById('display-words').textContent = '「' + text + '」';
+    go('s-receive');
+
+    setTimeout(buildFollowup, 2600);
+  }
+
+  function buildFollowup() {
+    const ch = CHAPTERS[chapter];
+    document.getElementById('followup-q').textContent = ch.q;
+
+    const wrap = document.getElementById('followup-choices');
+    wrap.innerHTML = '';
+    ch.choices.forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = 'choice';
+      btn.textContent = c.label;
+      btn.onclick = () => handleChoice(c.key);
+      wrap.appendChild(btn);
+    });
+
+    go('s-followup');
+  }
+
+  function handleChoice(key) {
+    choiceKey = key;
+    const ch = CHAPTERS[chapter];
+    document.getElementById('reflect-text').textContent = pick(ch.reflections);
+    go('s-reflection');
+
+    setTimeout(showChapter, 3000);
+  }
+
+  function showChapter() {
+    const ch = CHAPTERS[chapter];
+    document.getElementById('ch-num').textContent = ch.num;
+    document.getElementById('ch-jp').textContent  = ch.jp;
+    document.getElementById('ch-en').textContent  = ch.en;
+    document.getElementById('ch-msg').textContent = ch.msg;
+    go('s-chapter');
+  }
+
+  /* called from chapter screen button */
+  function go(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const el = document.getElementById(id);
+    el.classList.add('active');
+
+    /* fragrance screen needs data injected first */
+    if (id === 's-frag') {
+      const f = CHAPTERS[chapter].frags[choiceKey] || CHAPTERS[chapter].frags['A'];
+      document.getElementById('frag-name').textContent = f.name;
+      document.getElementById('frag-desc').textContent = f.desc;
+    }
+  }
+</script>
+</body>
+</html>

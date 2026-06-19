@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>ALOV — 情景</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-dim: #7a6030;
+      --bg: #060606;
+      --text: #ddd5c0;
+      --text-dim: #6a6050;
+      --text-mid: #9a8870;
+    }
+
+    html, body {
+      height: 100%; width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', Georgia, serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Logo ── */
+    #logo {
+      position: fixed; top: 30px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px; letter-spacing: 0.6em;
+      color: var(--text-dim); z-index: 300;
+      pointer-events: none;
+    }
+
+    /* ── Screens ── */
+    .screen {
+      position: fixed; inset: 0;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.9s ease;
+    }
+    .screen.active { opacity: 1; pointer-events: all; }
+
+    .screen-center {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 88px 32px 56px; text-align: center;
+    }
+
+    /* ── Scene grid ── */
+    .scene-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      width: 100%; height: 100%;
+      gap: 3px;
+      background: #0a0a0a;
+      transition: opacity 0.4s ease;
+    }
+
+    .scene-cell {
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      transition: filter 0.35s ease;
+    }
+    .scene-cell::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0);
+      transition: background 0.35s;
+    }
+    .scene-cell:hover { filter: brightness(1.2); }
+    .scene-cell:active::after { background: rgba(255,255,255,0.06); }
+
+    .scene-label {
+      position: absolute;
+      bottom: 18px; left: 18px;
+      font-size: 11px; letter-spacing: 0.18em;
+      color: rgba(220, 210, 185, 0.5);
+      font-weight: 300; line-height: 1.6;
+      pointer-events: none;
+    }
+
+    /* ── Question overlay ── */
+    #q-overlay {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 200; pointer-events: none;
+      padding: 68px 32px 28px;
+      text-align: center;
+      background: linear-gradient(to bottom, rgba(6,6,6,0.9) 55%, rgba(6,6,6,0) 100%);
+    }
+    #q-num {
+      font-size: 10px; letter-spacing: 0.45em;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    #q-text {
+      font-size: clamp(16px, 3.5vw, 22px);
+      font-weight: 300; color: var(--text); line-height: 1.75;
+    }
+
+    /* ── Progress ── */
+    #progress {
+      position: fixed; bottom: 28px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; gap: 10px; z-index: 200;
+    }
+    .dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: #2a2a2a; transition: background 0.4s;
+    }
+    .dot.done { background: var(--gold-dim); }
+    .dot.active { background: var(--gold); }
+
+    /* ── Type tokens ── */
+    .eyebrow {
+      font-size: 10px; letter-spacing: 0.45em;
+      color: var(--gold); text-transform: uppercase;
+      margin-bottom: 44px;
+    }
+    .heading {
+      font-size: clamp(22px, 4.5vw, 30px);
+      font-weight: 300; line-height: 1.85; max-width: 420px;
+    }
+    .sub {
+      font-size: 13px; color: var(--text-dim);
+      line-height: 2.1; max-width: 300px; margin-top: 18px;
+    }
+    .line {
+      width: 1px; height: 52px;
+      background: linear-gradient(to bottom, transparent, #3a2e10, transparent);
+      margin: 32px auto;
+    }
+
+    /* ── Buttons ── */
+    .btn-ghost {
+      margin-top: 48px;
+      border: 1px solid var(--gold-dim); color: var(--gold);
+      background: transparent; font-family: inherit;
+      font-size: 11px; letter-spacing: 0.35em;
+      padding: 15px 44px; cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+    }
+    .btn-ghost:hover { background: var(--gold); color: var(--bg); }
+    .btn-solid {
+      display: block; margin-top: 40px;
+      background: var(--gold); color: var(--bg);
+      border: none; font-family: inherit;
+      font-size: 11px; letter-spacing: 0.3em;
+      padding: 18px 52px; cursor: pointer;
+      transition: opacity 0.3s;
+    }
+    .btn-solid:hover { opacity: 0.82; }
+
+    /* ── Chapter ── */
+    .ch-num { font-size: 10px; letter-spacing: 0.5em; color: var(--text-dim); margin-bottom: 20px; }
+    .ch-jp  { font-size: clamp(48px, 10vw, 80px); font-weight: 300; color: var(--gold); letter-spacing: 0.08em; line-height: 1; margin-bottom: 12px; }
+    .ch-en  { font-size: 11px; letter-spacing: 0.5em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 44px; }
+    .ch-msg { font-size: clamp(14px, 2.5vw, 16px); font-weight: 300; line-height: 2.2; color: var(--text-mid); max-width: 360px; white-space: pre-line; }
+
+    /* ── Fragrance ── */
+    .frag-eyebrow { font-size: 10px; letter-spacing: 0.45em; color: var(--gold); margin-bottom: 24px; }
+    .frag-name    { font-size: clamp(28px, 6vw, 46px); font-weight: 300; color: var(--text); margin-bottom: 18px; }
+    .frag-desc    { font-size: 14px; line-height: 2; color: var(--text-mid); max-width: 320px; white-space: pre-line; }
+    .frag-note    { font-size: 12px; color: var(--text-dim); margin-top: 28px; line-height: 1.9; }
+  </style>
+</head>
+<body>
+
+<div id="logo">ALOV</div>
+
+<!-- ─── Intro ─────────────────────────────── -->
+<div class="screen screen-center active" id="s-intro">
+  <div class="eyebrow">Fragrance Diagnosis</div>
+  <p class="heading">今夜の情景を、<br>直感で選んでください。</p>
+  <p class="sub">正解はありません。<br>考えずに、感じた方を選んでください。</p>
+  <button class="btn-ghost" onclick="start()">始める</button>
+</div>
+
+<!-- ─── Questions ─────────────────────────── -->
+<div class="screen" id="s-q">
+  <div id="q-overlay">
+    <div id="q-num"></div>
+    <div id="q-text"></div>
+  </div>
+  <div class="scene-grid" id="grid"></div>
+  <div id="progress">
+    <div class="dot" id="d0"></div>
+    <div class="dot" id="d1"></div>
+    <div class="dot" id="d2"></div>
+  </div>
+</div>
+
+<!-- ─── Chapter ───────────────────────────── -->
+<div class="screen screen-center" id="s-chapter">
+  <div class="ch-num" id="ch-num"></div>
+  <div class="ch-jp"  id="ch-jp"></div>
+  <div class="ch-en"  id="ch-en"></div>
+  <p class="ch-msg"   id="ch-msg"></p>
+  <div class="line"></div>
+  <button class="btn-ghost" onclick="showFrag()">あなたの香りを見る</button>
+</div>
+
+<!-- ─── Fragrance ─────────────────────────── -->
+<div class="screen screen-center" id="s-frag">
+  <div class="frag-eyebrow">Your Scent</div>
+  <div class="frag-name" id="frag-name"></div>
+  <p class="frag-desc"   id="frag-desc"></p>
+  <button class="btn-solid">詳細をLINEで受け取る</button>
+  <p class="frag-note">購入しなくていい。<br>まず、あなたの香りを知るところから。</p>
+</div>
+
+<script>
+/* ─── Data ──────────────────────────────── */
+const CHAPTERS = {
+  passion: {
+    num:'Chapter 1', jp:'情熱', en:'PASSION',
+    msg:'今、あなたの中に火があります。\nそれを消さないでください。\n燃えていることが、あなたらしさです。',
+    frag:{ name:'Ardente', desc:'官能的なローズと黒胡椒。\n熱を帯びた夜に似合う、深紅の香り。' }
+  },
+  allure: {
+    num:'Chapter 2', jp:'魅惑', en:'ALLURE',
+    msg:'あなたには、説明できない引力があります。\nまだ誰も気づいていないかもしれない。\nでも、あなたは知っています。',
+    frag:{ name:'Solitudine', desc:'黒系のムスクとパチョリ。\nひとりの夜に溶け込む、深淵の香り。' }
+  },
+  grace: {
+    num:'Chapter 3', jp:'品格', en:'GRACE',
+    msg:'静かな強さを持つ人へ。\n揺れながらも、戻ってくる場所がある。\nそれがあなたの芯です。',
+    frag:{ name:'Dignité', desc:'シダーウッドとホワイトティー。\n静かな誇りをまとう、知的な香り。' }
+  },
+  serenity: {
+    num:'Chapter 4', jp:'安寧', en:'SERENITY',
+    msg:'あなたはもう、戻っていい。\nやすらぎは権利です。\n急がなくていい。',
+    frag:{ name:'Harmonie', desc:'ラベンダーとホワイトムスク。\n穏やかに、自分に戻る夜の香り。' }
+  }
+};
+
+const QS = [
+  {
+    num: '01 / 03',
+    text: '深夜0時。あなたはどこにいますか？',
+    choices: [
+      { label: '自分の部屋', ch: 'serenity',
+        bg: 'linear-gradient(145deg,#0c1520 0%,#18253a 60%,#090f18 100%)' },
+      { label: '街の中', ch: 'passion',
+        bg: 'linear-gradient(145deg,#2a1200 0%,#4e2600 60%,#1c0c00 100%)' },
+      { label: 'ひとりのバー', ch: 'allure',
+        bg: 'linear-gradient(145deg,#140820 0%,#2c1240 60%,#0c0618 100%)' },
+      { label: '誰かのそばに', ch: 'grace',
+        bg: 'linear-gradient(145deg,#0a1408 0%,#182810 60%,#070e06 100%)' }
+    ]
+  },
+  {
+    num: '02 / 03',
+    text: '窓を開けた。何が来ますか？',
+    choices: [
+      { label: '夜の花の匂い', ch: 'allure',
+        bg: 'linear-gradient(145deg,#1a0c2c 0%,#340e52 60%,#100820 100%)' },
+      { label: '燃えるような熱気', ch: 'passion',
+        bg: 'linear-gradient(145deg,#2c0a00 0%,#520e00 60%,#1e0600 100%)' },
+      { label: '冷たい雨の匂い', ch: 'grace',
+        bg: 'linear-gradient(145deg,#081410 0%,#122820 60%,#050e0c 100%)' },
+      { label: '静かで澄んだ空気', ch: 'serenity',
+        bg: 'linear-gradient(145deg,#080c18 0%,#10182e 60%,#060a10 100%)' }
+    ]
+  },
+  {
+    num: '03 / 03',
+    text: '今夜のあなたに、似合う色は？',
+    choices: [
+      { label: '深紅', ch: 'passion',
+        bg: 'linear-gradient(145deg,#3a0808 0%,#6e1010 60%,#280606 100%)' },
+      { label: '夜の青', ch: 'allure',
+        bg: 'linear-gradient(145deg,#04071e 0%,#0c1240 60%,#030510 100%)' },
+      { label: '深緑', ch: 'grace',
+        bg: 'linear-gradient(145deg,#041008 0%,#082018 60%,#030a06 100%)' },
+      { label: '月の白', ch: 'serenity',
+        bg: 'linear-gradient(145deg,#101418 0%,#1c2230 60%,#0c1014 100%)' }
+    ]
+  }
+];
+
+/* ─── State ─────────────────────────────── */
+let qi = 0;
+const votes = { passion:0, allure:0, grace:0, serenity:0 };
+let winner = '';
+
+/* ─── Helpers ───────────────────────────── */
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* ─── Start ─────────────────────────────── */
+function start() {
+  show('s-q');
+  renderQ();
+}
+
+/* ─── Render question ───────────────────── */
+function renderQ() {
+  const q = QS[qi];
+  document.getElementById('q-num').textContent = q.num;
+  document.getElementById('q-text').textContent = q.text;
+
+  // dots
+  ['d0','d1','d2'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    el.className = 'dot' + (i < qi ? ' done' : i === qi ? ' active' : '');
+  });
+
+  // grid
+  const grid = document.getElementById('grid');
+  grid.style.opacity = '0';
+  grid.innerHTML = '';
+  q.choices.forEach(c => {
+    const cell = document.createElement('div');
+    cell.className = 'scene-cell';
+    cell.style.background = c.bg;
+    cell.innerHTML = `<span class="scene-label">${c.label}</span>`;
+    cell.onclick = () => pick(c.ch);
+    grid.appendChild(cell);
+  });
+
+  requestAnimationFrame(() => {
+    grid.style.transition = 'opacity 0.5s ease';
+    grid.style.opacity = '1';
+  });
+}
+
+/* ─── Pick ──────────────────────────────── */
+function pick(ch) {
+  votes[ch]++;
+  qi++;
+  if (qi < QS.length) {
+    const grid = document.getElementById('grid');
+    grid.style.opacity = '0';
+    setTimeout(renderQ, 420);
+  } else {
+    reveal();
+  }
+}
+
+/* ─── Reveal ────────────────────────────── */
+function reveal() {
+  winner = Object.entries(votes).sort((a,b) => b[1]-a[1])[0][0];
+  const ch = CHAPTERS[winner];
+  document.getElementById('ch-num').textContent = ch.num;
+  document.getElementById('ch-jp').textContent  = ch.jp;
+  document.getElementById('ch-en').textContent  = ch.en;
+  document.getElementById('ch-msg').textContent = ch.msg;
+  show('s-chapter');
+}
+
+function showFrag() {
+  const ch = CHAPTERS[winner];
+  document.getElementById('frag-name').textContent = ch.frag.name;
+  document.getElementById('frag-desc').textContent = ch.frag.desc;
+  show('s-frag');
+}
+</script>
+</body>
+</html>

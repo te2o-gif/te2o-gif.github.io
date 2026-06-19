@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>朝ブリーフィング 2026-06-18</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, 'Hiragino Sans', sans-serif; background: #f5f5f0; color: #2d2d2d; padding: 24px; }
+  h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; color: #1a1a1a; }
+  .date { font-size: 13px; color: #888; margin-bottom: 24px; }
+  .section { background: white; border-radius: 10px; padding: 20px 24px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.07); }
+  h2 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #888; margin-bottom: 14px; }
+  .focus-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+  .focus-badge { background: #e63946; color: white; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; white-space: nowrap; margin-top: 2px; }
+  .focus-badge.warn { background: #f4a261; }
+  .focus-badge.info { background: #457b9d; }
+  .focus-text { font-size: 15px; font-weight: 600; line-height: 1.4; }
+  .focus-sub { font-size: 13px; color: #666; margin-top: 3px; }
+
+  .msg-item { border-left: 3px solid #e63946; padding: 10px 14px; margin-bottom: 10px; background: #fff8f8; border-radius: 0 6px 6px 0; }
+  .msg-item.warn { border-left-color: #f4a261; background: #fffaf5; }
+  .msg-source { font-size: 11px; font-weight: 700; color: #888; margin-bottom: 4px; }
+  .msg-body { font-size: 14px; line-height: 1.5; }
+  .msg-action { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 700; color: #e63946; border: 1px solid #e63946; border-radius: 3px; padding: 1px 7px; }
+  .msg-action.warn { color: #f4a261; border-color: #f4a261; }
+
+  .client-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 700px) { .client-grid { grid-template-columns: 1fr; } }
+  .client-card { border: 1px solid #e8e8e8; border-radius: 8px; padding: 14px 16px; }
+  .client-card.urgent { border-color: #e63946; background: #fff8f8; }
+  .client-card.warn { border-color: #f4a261; background: #fffaf5; }
+  .client-name { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .client-status { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 3px; margin-bottom: 8px; }
+  .s-red { background: #e63946; color: white; }
+  .s-orange { background: #f4a261; color: white; }
+  .s-blue { background: #457b9d; color: white; }
+  .s-green { background: #2a9d8f; color: white; }
+  .s-gray { background: #aaa; color: white; }
+  .client-body { font-size: 13px; color: #555; line-height: 1.6; }
+  .client-body li { margin-left: 14px; margin-bottom: 2px; }
+  .tag-alert { color: #e63946; font-weight: 700; }
+  .tag-ok { color: #2a9d8f; font-weight: 700; }
+
+  .mgmt-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+  .mgmt-item:last-child { border-bottom: none; }
+  .mgmt-badge { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 3px; white-space: nowrap; margin-top: 2px; }
+  .b-red { background: #e63946; color: white; }
+  .b-orange { background: #f4a261; color: white; }
+  .b-blue { background: #457b9d; color: white; }
+  .mgmt-text { font-size: 14px; line-height: 1.5; }
+  .mgmt-sub { font-size: 12px; color: #888; margin-top: 2px; }
+
+  .milestone-list { display: flex; flex-direction: column; gap: 8px; }
+  .ms-item { display: flex; align-items: center; gap: 12px; }
+  .ms-date { font-size: 12px; font-weight: 700; color: #888; width: 80px; flex-shrink: 0; }
+  .ms-text { font-size: 14px; }
+  .ms-badge { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 3px; margin-left: 6px; }
+  .ms-today { color: #e63946; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<h1>おはようございます、新井さん</h1>
+<div class="date">2026年6月18日（水）</div>
+
+<!-- フォーカス -->
+<div class="section">
+  <h2>今日のフォーカス</h2>
+
+  <div class="focus-item">
+    <div class="focus-badge">最重要</div>
+    <div>
+      <div class="focus-text">ライクイット 2次商談 — 今日</div>
+      <div class="focus-sub">MakeShopで提案方向確定済み。月商300/400万コストシミュレーションを事前確認してから臨む。内川さとみ、猪又（広告）、横田（デザイン）3名参加。</div>
+    </div>
+  </div>
+
+  <div class="focus-item">
+    <div class="focus-badge warn">財務・緊急</div>
+    <div>
+      <div class="focus-text">年金事務所 換価猶予申請 ＆ 公庫 リスケジュール 着手</div>
+      <div class="focus-sub">昨日（6/17）財務MTGで決定。社会保険料月130万が資金繰りを圧迫。住民税差押でUFJ口座凍結リスクあり。今日中に動き出す。</div>
+    </div>
+  </div>
+</div>
+
+<!-- 要対応：Chatwork・Gmail -->
+<div class="section">
+  <h2>要対応：Chatwork・Gmail</h2>
+
+  <div class="msg-item">
+    <div class="msg-source">Gmail — HPお問い合わせ（本日 10:00受信）</div>
+    <div class="msg-body">
+      <strong>Compass Product / 岩本哲雄</strong>（08098989858、compass.product.tea@…）からWebサイト問い合わせフォーム経由で連絡あり。内容不明なため詳細確認が必要。
+    </div>
+    <span class="msg-action">要返信</span>
+  </div>
+
+  <div class="msg-item warn">
+    <div class="msg-source">Gmail — 未回答（持ち越し）</div>
+    <div class="msg-body">
+      Da Nang Creative Hub <strong>松村剛隆</strong>（080-5002-2490）からのHP問い合わせも未返信。至急対応。
+    </div>
+    <span class="msg-action warn">要返信</span>
+  </div>
+
+  <div class="msg-item warn">
+    <div class="msg-source">Chatwork — 【LIME・AP】ザッキャラ ECリニューアル</div>
+    <div class="msg-body">
+      新倉さんへのBacklog招待が期限切れ。<strong>光田さんへのリマインドが必要</strong>（本人は「CHATWORKで都度リマインドしたほうがいい」と認識済み）。社内定例の曜日変更（水→木18時）も確認中。
+    </div>
+    <span class="msg-action warn">光田さんへ確認</span>
+  </div>
+
+  <div class="msg-item warn">
+    <div class="msg-source">Chatwork — 【構築】HIRR様 ecforce</div>
+    <div class="msg-body">
+      <strong>SBペイメント追加資料（SBPS提出画像）は提出済み</strong>（村山さんより報告）。6/22 対面MTG 11:00〜13:00 確定。<br>
+      パックご飯：現在の在庫は単品販売のみに変更。新米パックご飯は11月頃再開予定。
+    </div>
+    <span class="msg-action warn">審査結果待ち・動向注視</span>
+  </div>
+</div>
+
+<!-- クライアント状況 -->
+<div class="section">
+  <h2>クライアント状況</h2>
+  <div class="client-grid">
+
+    <div class="client-card urgent">
+      <div class="client-name">HIRR（利休宝園）</div>
+      <span class="client-status s-red">受注 / 7/1公開</span>
+      <div class="client-body">
+        <ul>
+          <li><span class="tag-alert">ボトルネック</span> SBペイメント審査中（追加資料提出済み、結果待ち）</li>
+          <li>Amazon Pay連携不具合→ecforceサポートへ問い合わせ継続</li>
+          <li><span class="tag-alert">6/19（金）期限</span> 定期便運用方式最終判断</li>
+          <li>6/22（月）11:00〜 対面MTG（宮城担当、先方：桝尾・米利休）</li>
+          <li>6/29〜 顧客向けリニューアル予告メール送付予定</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="client-card urgent">
+      <div class="client-name">ヤクモ家具製作所</div>
+      <span class="client-status s-orange">提案準備</span>
+      <div class="client-body">
+        <ul>
+          <li><span class="tag-alert">6/24（水）13:00</span> Zoom提案（先方：寺本様）</li>
+          <li>上限予算 税抜300万、現行見積250万</li>
+          <li>撮影：ピクスタ経由 村本さん（島根）6時間 方針合意済み</li>
+          <li>石田さんアサイン確認・提案書着手を今週中に指示</li>
+          <li><span class="tag-alert">⚡</span> sales-prepは作成済み（6/12）</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="client-card urgent">
+      <div class="client-name">ライクイット</div>
+      <span class="client-status s-red">2次商談 今日</span>
+      <div class="client-body">
+        <ul>
+          <li>MakeShopで提案方向確定</li>
+          <li>担当：内川さとみ / 猪又（広告）/ 横田（デザイン）</li>
+          <li>月商300万・400万コストシミュレーション要確認</li>
+          <li>流入：Web幹事（競合多数）。差別化は一気通貫支援</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="client-card warn">
+      <div class="client-name">阪神宣伝（えなみ採用）</div>
+      <span class="client-status s-orange">初回商談済み / 提案準備</span>
+      <div class="client-body">
+        <ul>
+          <li>6/16 初回商談完了（荒川様、安田様経由）</li>
+          <li>依頼：看護師採用インフルエンサーマーケ。初回予算80万</li>
+          <li>提案書：6/23週目安で作成（SNS・コンテンツ主導型）</li>
+          <li>次回MTG：6/29（月）〜7/1（水）で調整中</li>
+          <li>6/22（月）14:30 須藤さん案件（別案件）社長オンラインMTG</li>
+          <li><span class="tag-alert">⚡ sales-prep未作成</span> → /sales-research で生成可</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="client-card warn">
+      <div class="client-name">VENEX（ベネックス）</div>
+      <span class="client-status s-orange">契約移行フェーズ</span>
+      <div class="client-body">
+        <ul>
+          <li>月額27万固定契約→8月からスポット移行で合意</li>
+          <li>残り7月末まで：AI解析テスト、チャットボット、LINE連携提案</li>
+          <li>チャットボット：岡村さんとのOEM・自社デモ設置を検討</li>
+          <li>新規ウェブ管理案件（100万規模）は受託辞退決定</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="client-card warn">
+      <div class="client-name">GALA JEWELRY</div>
+      <span class="client-status s-orange">受注 / 契約手続き中</span>
+      <div class="client-body">
+        <ul>
+          <li>基本契約書・個別契約書（デザイン先行フェーズ）未締結</li>
+          <li><span class="tag-alert">至急</span> データ送付と締結完了が必要</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="client-card">
+      <div class="client-name">ザッキャラ（CSD / THEキャラ）</div>
+      <span class="client-status s-blue">構築中 / 9/30リリース</span>
+      <div class="client-body">
+        <ul>
+          <li>6/20（金）コンテンツシードMTG（森さん・光田さん参加）</li>
+          <li>社内定例：木曜18時に変更調整中</li>
+          <li>新倉さんBacklog招待期限切れ→光田さんへ再招待依頼</li>
+          <li>リニューアル範囲（一迅社ショップ・アオペラ）を先方と協議中</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="client-card">
+      <div class="client-name">IPS（アイプラス）/ LVD（LOUVREDO）</div>
+      <span class="client-status s-green">稼働中</span>
+      <div class="client-body">
+        <ul>
+          <li>IPS：6/16 Webサイト制作・顧客選別設計MTG実施済み</li>
+          <li>LVD：外部CMO体制継続。要対応事項は議事録参照</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 経営・社内 -->
+<div class="section">
+  <h2>経営・社内</h2>
+
+  <div class="mgmt-item">
+    <span class="mgmt-badge b-red">緊急・財務</span>
+    <div>
+      <div class="mgmt-text"><strong>年金事務所 換価の猶予申請</strong>を速やかに開始</div>
+      <div class="mgmt-sub">月130万の社会保険料が資金繰りを圧迫。PL/BS・個人貸付の事実を提示し、半年程度の支払猶予を求める。</div>
+    </div>
+  </div>
+
+  <div class="mgmt-item">
+    <span class="mgmt-badge b-red">緊急・財務</span>
+    <div>
+      <div class="mgmt-text"><strong>日本政策金融公庫 リスケジュール相談</strong>を同時並行で開始</div>
+      <div class="mgmt-sub">追加融資は難しくなる可能性あり。しかし現在の資金繰り改善を最優先。</div>
+    </div>
+  </div>
+
+  <div class="mgmt-item">
+    <span class="mgmt-badge b-red">緊急・財務</span>
+    <div>
+      <div class="mgmt-text"><strong>住民税差押</strong>：UFJ口座凍結リスク。税理士へ確認が必要</div>
+      <div class="mgmt-sub">確認事項：①源泉所得税 納期の特例の適用状況、②L-Taxの利用者識別番号、③過去決算の注意点。産休社員2名の社会保険料免除手続きも社労士へ確認。</div>
+    </div>
+  </div>
+
+  <div class="mgmt-item">
+    <span class="mgmt-badge b-orange">財務</span>
+    <div>
+      <div class="mgmt-text">経理資料の共有フォルダ格納（ARTPEACE）</div>
+      <div class="mgmt-sub">個人カード立替明細、短期借入情報（消費者金融100万）、住民税督促状、入金予定表をGドライブへ。</div>
+    </div>
+  </div>
+
+  <div class="mgmt-item">
+    <span class="mgmt-badge b-blue">社内</span>
+    <div>
+      <div class="mgmt-text">チャットボット事業化検討（岡村さんとの連携）</div>
+      <div class="mgmt-sub">AP自社サイトへ試験導入→デモ化→再販スキーム設計。価格：岡村月額1万→AP再販2〜3万円想定。OEM化か前面に出すかは契約条件次第。</div>
+    </div>
+  </div>
+</div>
+
+<!-- 今週のマイルストーン -->
+<div class="section">
+  <h2>今週のマイルストーン</h2>
+  <div class="milestone-list">
+
+    <div class="ms-item">
+      <div class="ms-date ms-today">6/18（水）今日</div>
+      <div class="ms-text"><strong>ライクイット 2次商談</strong>（MakeShop提案）<br>
+      <span style="font-size:12px; color:#888">Compass Product 岩本哲雄からのHP問い合わせ返信</span></div>
+    </div>
+
+    <div class="ms-item">
+      <div class="ms-date">6/19（金）</div>
+      <div class="ms-text">
+        <strong>HIRR 定期便運用方式 最終判断</strong>（期限）<br>
+        <span style="font-size:12px; color:#888">コンテンツシード MTG（森さん・光田さん）</span>
+      </div>
+    </div>
+
+    <div class="ms-item">
+      <div class="ms-date">6/22（月）</div>
+      <div class="ms-text">
+        <strong>HIRR 対面MTG 11:00〜13:00</strong>（宮城、先方と東京）<br>
+        <span style="font-size:12px; color:#888">阪神宣伝 須藤さん案件 社長オンラインMTG 14:30</span>
+      </div>
+    </div>
+
+    <div class="ms-item">
+      <div class="ms-date">6/23（週）</div>
+      <div class="ms-text"><strong>阪神宣伝 提案書完成</strong>（インフルエンサー＋SNS戦略）</div>
+    </div>
+
+    <div class="ms-item">
+      <div class="ms-date">6/24（水）</div>
+      <div class="ms-text"><strong>ヤクモ家具製作所 Zoom提案 13:00</strong>（寺本様）</div>
+    </div>
+
+    <div class="ms-item">
+      <div class="ms-date">6/29〜7/1</div>
+      <div class="ms-text"><strong>阪神宣伝 次回MTG</strong>（荒川様、日程調整中）</div>
+    </div>
+
+    <div class="ms-item">
+      <div class="ms-date">7/1（水）</div>
+      <div class="ms-text"><strong>HIRR（利休宝園）ECサイト 公開目標</strong>（SBペイメント審査次第）</div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

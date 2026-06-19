@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HIRR / 利休宝園 プロジェクトコンテキスト</title>
+  <style>
+    :root {
+      --bg: #0e1117;
+      --surface: #161b25;
+      --border: #2a3040;
+      --gold: #c9a84c;
+      --gold-light: #e2c87a;
+      --text: #d6d9e0;
+      --muted: #7b8494;
+      --green: #3ecf6b;
+      --red: #f05c5c;
+      --yellow: #f0c040;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; font-size: 14px; line-height: 1.7; }
+    .topbar { background: var(--gold); color: #1a1200; text-align: center; padding: 8px 16px; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 40px; display: flex; align-items: center; gap: 24px; }
+    header h1 { font-size: 18px; color: var(--gold); font-weight: 700; }
+    header .meta { font-size: 12px; color: var(--muted); }
+    nav { display: flex; gap: 16px; margin-left: auto; font-size: 12px; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--gold); }
+    main { max-width: 1100px; margin: 0 auto; padding: 40px 24px 80px; }
+    section { margin-bottom: 56px; }
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--gold); border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 20px; }
+    h3 { font-size: 15px; color: #edf0f5; margin: 20px 0 10px; }
+    h4 { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin: 16px 0 8px; }
+    p { color: var(--text); margin-bottom: 10px; }
+    ul, ol { padding-left: 20px; margin-bottom: 10px; }
+    li { margin-bottom: 4px; color: var(--text); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 20px 24px; margin-bottom: 12px; }
+    .card.gold { border-color: var(--gold); }
+    .card.warn { border-color: var(--yellow); background: #1a1600; }
+    .card.danger { border-color: var(--red); background: #1a0a0a; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 3px; margin-right: 6px; letter-spacing: .04em; }
+    .badge.green { background: #0d3320; color: var(--green); }
+    .badge.red { background: #3a0a0a; color: var(--red); }
+    .badge.gold { background: #2a1e00; color: var(--gold); }
+    .badge.gray { background: #1e2330; color: var(--muted); }
+    .badge.yellow { background: #1a1400; color: var(--yellow); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 12px; }
+    th { background: #1e2330; color: var(--muted); text-transform: uppercase; font-size: 11px; letter-spacing: .06em; padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    .rule { background: #0a0e18; border-left: 3px solid var(--gold); padding: 12px 16px; margin: 12px 0; font-size: 14px; }
+    .rule strong { color: var(--gold-light); }
+    .ng { background: #0e0808; border-left: 3px solid var(--red); padding: 12px 16px; margin: 12px 0; }
+    .ok { background: #080e0a; border-left: 3px solid var(--green); padding: 12px 16px; margin: 12px 0; }
+    .timestamp { font-size: 11px; color: var(--muted); }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+    code { background: #1e2330; padding: 2px 6px; border-radius: 3px; font-size: 12px; color: #a8d8ff; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .status-row { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">HIRR / 利休宝園 ECリニューアル — プロジェクトコンテキスト（Claude引き継ぎ用）最終更新 2026-06-14</div>
+  <header>
+    <h1>HIRR / 利休宝園 プロジェクトコンテキスト</h1>
+    <div class="meta">株式会社HIRR（ブランド：利休宝園）｜Shopify → ecforce移行｜7/1公開死守</div>
+    <nav>
+      <a href="#overview">概要</a>
+      <a href="#brand">ブランド</a>
+      <a href="#rules">表現ルール</a>
+      <a href="#products">商品</a>
+      <a href="#system">システム</a>
+      <a href="#wireframes">ワイヤー</a>
+      <a href="#latest">直近MTG</a>
+      <a href="#tasks">残タスク</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 0. 一言サマリー -->
+    <section>
+      <div class="card gold">
+        <h3 style="margin-top:0;">この案件を一言で言うと</h3>
+        <p style="font-size:16px;color:#edf0f5;line-height:1.8;">「SNSで強いブランド熱量を持つ利休宝園が、<strong style="color:var(--gold);">7/1にecforceで予約販売を開始し</strong>、10月以降の新米発送に向けてキャッシュを確保できるようにするための、ブランド一体型EC再構築案件」</p>
+        <p style="margin-top:12px;color:var(--muted);">「米の通販サイト制作」ではない。「ブランドを壊さずに、予約販売でキャッシュを作り、ecforceで予約定期購入を回せるようにする案件」である。</p>
+      </div>
+    </section>
+
+    <!-- 1. 案件概要 -->
+    <section id="overview">
+      <h2>01 — 案件概要</h2>
+      <div class="grid2">
+        <div class="card">
+          <h4>基本情報</h4>
+          <table>
+            <tr><td>クライアント</td><td>株式会社HIRR（ブランド名：利休宝園）</td></tr>
+            <tr><td>現行URL</td><td><a href="https://rikyu-hoen.shop/">https://rikyu-hoen.shop/</a>（Shopify）</td></tr>
+            <tr><td>移行先</td><td>ecforce</td></tr>
+            <tr><td>契約日</td><td>2026-03-30</td></tr>
+            <tr><td>7/1公開</td><td><span class="badge red">死守</span> 既にSNSでアナウンス済み</td></tr>
+            <tr><td>プロジェクト種別</td><td>ブランド設計 + EC導線再設計 + 予約定期購入運用再構築</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h4>関係者</h4>
+          <table>
+            <tr><th>役割</th><th>氏名</th><th>備考</th></tr>
+            <tr><td>クライアント社長</td><td>笹木 廉（米利休）</td><td>Chatwork名：米利休。7/1絶対死守の意思</td></tr>
+            <tr><td>クライアント担当</td><td>桝尾様</td><td>090-2062-0711</td></tr>
+            <tr><td>クライアント担当</td><td>村山様</td><td></td></tr>
+            <tr><td>AP：上位設計</td><td>新井（自分）</td><td>ブランド・戦略</td></tr>
+            <tr><td>AP：ディレクション</td><td>松本</td><td>一時体調不良欠席あり</td></tr>
+            <tr><td>AP：実務調整</td><td>久保</td><td>対外連絡・提案</td></tr>
+            <tr><td>AP：実装</td><td>橋本</td><td>ecforce・Shopify確認</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h4>販売モデル（季節連動型EC）</h4>
+        <p>利休宝園ECは通年同じ商品を売るサイトではなく、<strong>予約販売期と通常販売期で主役が切り替わるサイト</strong>として設計する必要がある。</p>
+        <div class="grid2" style="margin-top:12px;">
+          <div class="card gold">
+            <strong style="color:var(--gold);">7月〜9月：予約販売期</strong>
+            <ul style="margin-top:8px;">
+              <li>新米の予約を取る時期</li>
+              <li>1年分を一括前払い決済（10月以降の発送に備え先にキャッシュを確保）</li>
+              <li>商品中心：予約単発便・予約定期便・玄米24kg予約</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong style="color:#aab;">10月中旬以降：新米通常販売期</strong>
+            <ul style="margin-top:8px;">
+              <li>新米発送開始</li>
+              <li>予約商品は終了</li>
+              <li>通常販売・通常定期・パックご飯が主役</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ブランド設計（確定） -->
+    <section id="brand">
+      <h2>02 — ブランド設計（確定事項）</h2>
+      <div class="card gold">
+        <h3 style="margin-top:0;">採用：C案-2（美意識強め）</h3>
+        <p>継承×変化×美意識。「温かみをどう高級に見せるか」が本質論点。</p>
+        <p style="margin-top:8px;"><strong style="color:var(--gold-light);">ブランドコア：「継承＋毎年の最善（更新・進化）」の二層構造</strong><br>
+        祖父から受け継いだ田んぼで、毎年更新し続ける姿勢。守るだけで終わらせない改良の哲学。価格1.3倍でも選ばれる理由をこの二層で語る。</p>
+      </div>
+      <div class="grid2" style="margin-top:16px;">
+        <div class="card">
+          <h4>確定したブランド方針</h4>
+          <ul>
+            <li>温かみを残す静かな高級感</li>
+            <li>世界観：和モダン・静けさ・余白・品格</li>
+            <li>ECサイト = <strong>「美意識と世界観を担保する器」</strong></li>
+            <li>SNS/各種メディア = 「人の気配や日々の背景が伝わる窓」</li>
+            <li>サイトの主語は<strong>利休宝園</strong>（個人名を主語にしない）</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>TOPデザイン判断基準（6軸）</h4>
+          <table>
+            <tr><td>黒基調（黒〜墨の階調）</td><td><span class="badge red">必須</span></td></tr>
+            <tr><td>温かみ残しつつ安っぽさ排除</td><td><span class="badge red">必須</span></td></tr>
+            <tr><td>人物ドンでなく「気配」を主軸</td><td><span class="badge gold">推奨</span></td></tr>
+            <tr><td>余白を強く使う（情報密度を抑える）</td><td><span class="badge gold">推奨</span></td></tr>
+            <tr><td>詩性7：説明3</td><td><span class="badge gray">目安</span></td></tr>
+            <tr><td>農家らしさ丸出しを避ける</td><td><span class="badge gold">推奨</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:16px;">
+        <div class="card">
+          <h4>残すもの</h4>
+          <ul>
+            <li>毎年更新し続ける姿勢（継承美学の軸）</li>
+            <li>継承の物語（祖父＝人物名は出さず「継承の物語」として）</li>
+            <li>利休思想、和モダン、美意識</li>
+            <li>人間味・温度感（ただしブランドの文脈で）</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>削るもの</h4>
+          <ul>
+            <li>SNS/EC/サイトの不一致表現</li>
+            <li>顔写真ドン型のよくある農家ブランディング</li>
+            <li>高級感っぽいだけの表面的な演出</li>
+            <li>温かさと品格が中途半端に混ざった表現</li>
+            <li>EC機能の便益訴求をTOP/FVに置く</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ブランド表現ルール -->
+    <section id="rules">
+      <h2>03 — ブランド表現ルール（AI向け厳守事項）</h2>
+
+      <h3>主語ルール</h3>
+      <div class="rule">
+        <strong>サイトの主語は「利休宝園」。個人名（笹木廉・米利休）を主語にしない。</strong><br>
+        「人の温度は背景に残す。ただし、語る主語は常にブランド（利休宝園）であること」
+      </div>
+
+      <h3>「こめじい（米利休の祖父）」の扱い</h3>
+      <div class="grid2">
+        <div class="ng">
+          <strong style="color:var(--red);">出さない場所</strong>
+          <ul style="margin-top:8px;">
+            <li>ファーストビュー（FV）</li>
+            <li>ブランド定義文（TOP）</li>
+            <li>商品一覧の主説明</li>
+          </ul>
+        </div>
+        <div class="ok">
+          <strong style="color:var(--green);">使う場所</strong>
+          <ul style="margin-top:8px;">
+            <li>ストーリーページ（詳細）</li>
+            <li>継承の背景・歴史的文脈</li>
+            <li>深いコラム・特集</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:8px;color:var(--muted);">代替表現：「僕のじいちゃん」→「祖父から受け継いだ田んぼ」「受け継がれてきた営み」／「米じい」→「先代の技と意思」「脈々と培われた土壌」</p>
+
+      <h3>松竹梅</h3>
+      <div class="card warn">
+        <p><span class="badge yellow">厳禁</span> 松竹梅は内部の商品設計・価格設計の概念。フロント画面に一切出さない。</p>
+        <ul style="margin-top:8px;">
+          <li>商品一覧 / 商品詳細 / パンくず / レコメンドに露出させない</li>
+          <li>「竹ライン」などの内部概念を画面上に出さない</li>
+        </ul>
+      </div>
+
+      <h3>商品の選ばせ方</h3>
+      <div class="rule">
+        <strong>「どれが高いか・安いか」という比較を排除。「私の暮らし・料理に合うか」で選ばせる。</strong>
+      </div>
+      <table style="margin-top:12px;">
+        <tr><th>カテゴリ軸（フロント）</th><th>説明</th></tr>
+        <tr><td>毎日のごはんに</td><td>日常づかい、定番としての気軽な選択</td></tr>
+        <tr><td>白ごはんを主役に</td><td>お米本来の艶・甘み・香りを堪能したい</td></tr>
+        <tr><td>おかずに合わせる</td><td>和食・洋食、味の引き立て役としての選択</td></tr>
+        <tr><td>特別な一袋・贈りもの</td><td>ハレの日、贈りもの、究極の贅沢としての選択</td></tr>
+        <tr><td>まとめて確保したい方へ</td><td>お米を切らさず、年間分の予約販売・大容量</td></tr>
+      </table>
+
+      <h3>購入方法の見せ方（TOPでの表現）</h3>
+      <div class="rule">
+        <strong>「定期便の3つのメリット」のような機能訴求はTOPに置かない。</strong>「このお米との付き合い方。」として暮らし軸で表現する。
+      </div>
+      <table style="margin-top:8px;">
+        <tr><th>購入形態</th><th>ブランドトーンでの表現</th></tr>
+        <tr><td>新米予約</td><td>今年収穫される新米を、収穫の前に確保する。</td></tr>
+        <tr><td>定期便</td><td>切らさない選択。毎月届く、暮らしの定番として。</td></tr>
+        <tr><td>単品購入</td><td>まず、一袋から。今必要な分だけ、その時々に。</td></tr>
+      </table>
+    </section>
+
+    <!-- 4. 商品設計 -->
+    <section id="products">
+      <h2>04 — 商品ラインナップ（確定）</h2>
+      <div class="grid3">
+        <div class="card">
+          <h4>予約商品（7〜9月受付）</h4>
+          <ul>
+            <li>はえぬき 新米予約</li>
+            <li>つや姫 新米予約</li>
+            <li>雪若丸 新米予約</li>
+            <li>いのちの壱 新米予約</li>
+            <li>玄米24kg予約</li>
+          </ul>
+          <p style="margin-top:8px;color:var(--muted);font-size:12px;">発送：10月中旬以降 / 一括前払い</p>
+        </div>
+        <div class="card">
+          <h4>通常商品（現在）</h4>
+          <ul>
+            <li>はえぬき 5kgのみ（2025年産）</li>
+          </ul>
+          <p style="margin-top:8px;color:var(--muted);font-size:12px;"><span class="badge yellow">在庫限り</span> 7/1時点では予約導線より弱く表示</p>
+        </div>
+        <div class="card">
+          <h4>パックご飯</h4>
+          <ul>
+            <li>5種類</li>
+            <li>単品販売のみ（定期便なし）</li>
+            <li>LPの優先度は低い（7/1リリースに間に合わない可能性あり）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card warn" style="margin-top:16px;">
+        <strong style="color:var(--yellow);">確定済み除外商品</strong>
+        <ul style="margin-top:8px;">
+          <li>ひとめぼれ → 確定ラインナップに含まれない（Chatworkで確認済み）</li>
+          <li>松竹梅ライン名 → フロントに出さない</li>
+          <li>「本」カテゴリ → フェーズ2以降</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. システム・決済 -->
+    <section id="system">
+      <h2>05 — システム・決済・特商法</h2>
+      <div class="grid2">
+        <div class="card">
+          <h4>決済（2026-06-03時点）</h4>
+          <table>
+            <tr><td>SDペイメント（旧SBPS）</td><td><span class="badge yellow">審査待ち</span></td></tr>
+            <tr><td>Amazon Pay</td><td><span class="badge green">審査完了</span> 認証情報共有が必要</td></tr>
+            <tr><td>クレジットカード</td><td>SBPS審査完了後に設定</td></tr>
+          </table>
+          <h4 style="margin-top:16px;">後払い方針</h4>
+          <ul>
+            <li>予約定期便には後払い入れない方向</li>
+            <li>単発購入・パックご飯・都度定期なら atone/NP後払い導入の余地あり</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>インフラ・ドメイン</h4>
+          <table>
+            <tr><td>ドメイン管理</td><td>お名前.com（自動更新設定要確認）</td></tr>
+            <tr><td>メールサーバー</td><td>お名前.com</td></tr>
+            <tr><td>Shopify→ecforce切替</td><td><span class="badge yellow">要対応</span></td></tr>
+          </table>
+          <h4 style="margin-top:16px;">顧客データ移行</h4>
+          <ul>
+            <li><span class="badge red">不可</span> クレジットカード情報・パスワード</li>
+            <li><span class="badge green">可能</span> 住所・氏名等の基本情報</li>
+            <li>顧客は新規会員登録が必要（移行施策要検討）</li>
+            <li>ポイント制はフェーズ1で見送り</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:16px;">
+        <div class="card">
+          <h4>予約販売・定期便の設定方針</h4>
+          <ul>
+            <li><strong>予約販売（7月〜）</strong>：1年分一括決済 / 月次配送 / 配送は第2・第3金曜日</li>
+            <li><strong>通常定期（10月以降）</strong>：都度決済（1ヶ月・2ヶ月ごと）</li>
+            <li>定期便は顧客が解約するまで継続設定可能</li>
+            <li>ecforceで実現可能か確認中</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>特商法・法的文書</h4>
+          <ul>
+            <li>「特定商取引法に基づく表記_定期便プラン_修正版0612-1739」がFIX前提</li>
+            <li>一括前払い・送料を回数分含める・最低継続3回・未発送分返金・事務手数料1,000円</li>
+            <li>利用規約・プライバシーポリシーは弁護士リーガルチェック必要（依頼予定）</li>
+            <li>ひな形を提供し会社内容に合わせて調整</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:16px;">
+        <div class="card">
+          <h4>送料設計方針</h4>
+          <ul>
+            <li>全品送料無料はやらない（収益上の判断）</li>
+            <li>地域別送料維持</li>
+            <li>5kgと10kgは同一送料区分・10kgごと加算</li>
+            <li>パックご飯・玄米大袋は別送料体系</li>
+            <li>定期3回に1回送料無料は実装可能（検討中）</li>
+            <li>送料は「行動設計」として活用（定期化・まとめ買い促進）</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>その他システム</h4>
+          <ul>
+            <li>チャット機能：シナリオ型2.9万/月 → リアルタイム対応でないため不採用方向</li>
+            <li>LINE連携：5万/月で検討中（よりリアルタイムに近い）</li>
+            <li>お問い合わせフォーム：ecforce標準（オリジナル項目管理は制限あり、オプションで対応）</li>
+            <li>レビュー機能：ecforce標準機能</li>
+            <li>カート・チェックアウト：ecforce標準UI（カスタマイズ限定）</li>
+            <li>領収書：ecforce標準機能で可能</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <h4>ロゴ（重要：6月中にFIX必要）</h4>
+        <div class="card warn">
+          <ul>
+            <li>パッケージ発注のリードタイムが長い（1ヶ月3,000枚）</li>
+            <li>新米発送に間に合わせるには<strong>6月末までにFIX</strong>（6/15 MTGで合意）</li>
+            <li>第1フェーズの並走タスク（後回し不可）</li>
+            <li>データを確認してHIRR様に方向性検討依頼済み（5/28方針）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ワイヤーフレーム現状 -->
+    <section id="wireframes">
+      <h2>06 — ワイヤーフレーム現状</h2>
+      <p style="color:var(--muted);margin-bottom:16px;">ローカルパス：<code>~/Library/CloudStorage/GoogleDrive-te2o@artpeace.jp/マイドライブ/artpeace/clients/ec-web/HIRR/creative/</code></p>
+      <table>
+        <tr>
+          <th>ファイル</th>
+          <th>CSSスタイル</th>
+          <th>状態</th>
+          <th>備考</th>
+        </tr>
+        <tr>
+          <td>wireframe_index.html</td>
+          <td><span class="badge yellow">旧style</span></td>
+          <td>未修正</td>
+          <td>Codex生成。submitted styleへの変換未実施</td>
+        </tr>
+        <tr>
+          <td>hirr_テキスト/index_wireframe.html</td>
+          <td><span class="badge yellow">旧style</span></td>
+          <td>未修正</td>
+          <td>同上</td>
+        </tr>
+        <tr>
+          <td>TOP/トップ_wireframe.html</td>
+          <td><span class="badge green">submitted</span></td>
+          <td>最新</td>
+          <td>「定期便3つのメリット」削除済み。「このお米との付き合い方。」にリフレーム</td>
+        </tr>
+        <tr>
+          <td>予約販売とは/予約販売とは_wireframe.html</td>
+          <td><span class="badge green">submitted</span></td>
+          <td>Claude新規作成</td>
+          <td>topbar警告・4ポイント・3カード・4ステップフロー・送料・キャンセル・強CTA</td>
+        </tr>
+        <tr>
+          <td>商品一覧/商品一覧_wireframe.html</td>
+          <td><span class="badge green">submitted</span></td>
+          <td>最新</td>
+          <td>4タブ（予約・定期・通常・パック）。ひとめぼれ・本タブ除外済み</td>
+        </tr>
+        <tr>
+          <td>商品詳細/商品詳細_wireframe.html</td>
+          <td><span class="badge green">submitted</span></td>
+          <td>最新</td>
+          <td>予約商品PDP。黄色警告バナー・タブ切替（予約定期/予約単発）・アコーディオン</td>
+        </tr>
+        <tr>
+          <td>お米の選び方/お米の選び方_wireframe.html</td>
+          <td><span class="badge green">submitted</span></td>
+          <td>Claude新規作成</td>
+          <td>5選択軸 + 食卓別 + 品種比較表</td>
+        </tr>
+        <tr>
+          <td>FAQ_送料_解約_会員移行/サポート_wireframe.html</td>
+          <td><span class="badge green">submitted</span></td>
+          <td>Claude新規作成</td>
+          <td>FAQ accordion + 送料表 + 解約3カード + 会員移行</td>
+        </tr>
+        <tr>
+          <td>ストーリー（米じい）/ストーリー_wireframe.html</td>
+          <td><span class="badge green">submitted</span></td>
+          <td>最新</td>
+          <td>4split section + 強CTA</td>
+        </tr>
+        <tr>
+          <td>生産者ページ/生産者_wireframe.html</td>
+          <td><span class="badge green">submitted</span></td>
+          <td>最新</td>
+          <td>split hero + 3section + 強CTA</td>
+        </tr>
+        <tr>
+          <td>利休宝園について/利休宝園について_wireframe.html</td>
+          <td><span class="badge green">submitted</span></td>
+          <td>最新</td>
+          <td>wire-dark-heading + split + 自然3カード + 強CTA</td>
+        </tr>
+      </table>
+      <div class="card warn" style="margin-top:16px;">
+        <strong>wireframe.css のスタイル区別（重要）</strong>
+        <div class="grid2" style="margin-top:12px;">
+          <div>
+            <strong style="color:var(--green);">submitted style（承認済み・使用すること）</strong>
+            <p style="font-size:12px;margin-top:4px;"><code>body.submitted</code> / <code>.submitted-header</code> / <code>.wire-container</code> / <code>.wire-section</code> / <code>.wire-btn</code> / <code>.wire-card</code> / <code>.wire-panel</code> / <code>.wire-split</code> / <code>.wire-dark-heading</code> etc.</p>
+          </div>
+          <div>
+            <strong style="color:var(--red);">旧style（非推奨・使わないこと）</strong>
+            <p style="font-size:12px;margin-top:4px;"><code>.site-header</code> / <code>.page</code> / <code>.brand</code> / <code>.nav</code> / <code>.button</code> / <code>.card</code> / <code>.grid</code> / <code>.hero</code> / <code>.hero-copy</code></p>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px;">
+        <h4>デザイン承認リファレンス</h4>
+        <p>承認されたデザイン方向性：Vercel <code>https://hirr-lilac.vercel.app/</code>（ダーク・ミニマル・静かな高級感）</p>
+        <p style="color:var(--muted);font-size:12px;margin-top:4px;">ワイヤーと比較する際はこのデザインを基準にする。松竹梅がフッターに残っているが除外が決定済み。</p>
+      </div>
+    </section>
+
+    <!-- 7. 直近MTG要点 -->
+    <section id="latest">
+      <h2>07 — 直近MTG要点</h2>
+      <div class="card">
+        <h3 style="margin-top:0;">2026.6.3 MTG（最新）</h3>
+        <div class="grid2">
+          <div>
+            <h4>アクションアイテム（未完了）</h4>
+            <ul>
+              <li>お名前.comのログイン情報共有 → ドメイン設定確認</li>
+              <li>ドメイン自動更新設定の確認</li>
+              <li>SDペイメントの審査状況確認</li>
+              <li>Amazon Payの認証情報共有</li>
+              <li>利用規約・プライバシーポリシーのリーガルチェック（弁護士依頼）</li>
+              <li>定期便の決済方法についてecforceに確認</li>
+              <li>LINE連携の詳細機能とオプション費用を調査</li>
+              <li>商品詳細ページのカテゴリー分けと表示方法を再検討</li>
+              <li>ecforceの各種設定を順次実施</li>
+            </ul>
+          </div>
+          <div>
+            <h4>確認済み事項</h4>
+            <ul>
+              <li>Amazon Pay審査完了（認証情報共有が必要）</li>
+              <li>SDペイメント申込済み・審査待ち</li>
+              <li>顧客データ移行：CC・PW不可 / 住所等は可能</li>
+              <li>商品登録：手入力推奨（CSV一括はエラー煩雑）</li>
+              <li>ポイント制：P1見送り</li>
+              <li>パックご飯：5種類・単品のみ（定期なし）</li>
+              <li>配送タイミング：第2・第3金曜日</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px;">
+        <h3 style="margin-top:0;">2026.5.28 今後の方針</h3>
+        <ul>
+          <li>定期便：送料無料全品はNG / 3回に1回無料は実装可能（APで設計検討）</li>
+          <li>デザイン全体の方向性はOK / テキストはブランディング指針をもとに改めて検討（HIRR要望）</li>
+          <li>ロゴ：データをHIRR様に確認依頼済み</li>
+          <li>商品カテゴリ・タグ設計：APでたたきを作成 → HIRR様に検討依頼</li>
+          <li>FAQ：サブカテゴリはコード実装で対応</li>
+          <li>お問い合わせフォーム：説明文・完了メッセージ含めて実装（AP）</li>
+        </ul>
+      </div>
+
+      <h3>MTG履歴（Notion）</h3>
+      <table>
+        <tr><th>日付</th><th>内容</th><th>Notion</th></tr>
+        <tr><td>2026-01-29</td><td>初回打ち合わせ（Shopify検討・運用サポート説明）</td><td></td></tr>
+        <tr><td>2026-02-19</td><td>ecforce提案</td><td><a href="https://app.notion.com/p/30c7c10bdbfe80eb9603c387baebf649">リンク</a></td></tr>
+        <tr><td>2026-03-25</td><td>プロジェクトスケジュール</td><td><a href="https://app.notion.com/p/32e7c10bdbfe80729e9bc613040d229c">リンク</a></td></tr>
+        <tr><td>2026-04-10</td><td>キックオフ</td><td><a href="https://app.notion.com/p/3367c10bdbfe8062a6cefe33315de78c">リンク</a></td></tr>
+        <tr><td>2026-04-14</td><td>ブランド設計ヒアリング</td><td><a href="https://app.notion.com/p/3417c10bdbfe807aa8e7d9be5ab19a3e">リンク</a></td></tr>
+        <tr><td>2026-04-15</td><td>ecforceキックオフ</td><td><a href="https://app.notion.com/p/3427c10bdbfe800e9d74cdb3fcac312d">リンク</a></td></tr>
+        <tr><td>2026-04-21</td><td>DAY2ブランディング</td><td><a href="https://app.notion.com/p/3487c10bdbfe809f826cef731db8025b">リンク</a></td></tr>
+        <tr><td>2026-05-01</td><td>MTG</td><td><a href="https://app.notion.com/p/3527c10bdbfe80d6baf5e82626328fe8">リンク</a></td></tr>
+        <tr><td>2026-05-11</td><td>価格設計相談</td><td><a href="https://app.notion.com/p/35a7c10bdbfe80f1b02bc48f22079385">リンク</a></td></tr>
+        <tr><td>2026-05-18</td><td>MTG</td><td><a href="https://app.notion.com/p/3617c10bdbfe80bd809fdcff18698686">リンク</a></td></tr>
+        <tr><td>2026-05-28</td><td>今後の方針</td><td><a href="https://app.notion.com/p/36d7c10bdbfe80ff97f2e7cd1bd4999e">リンク</a></td></tr>
+        <tr><td>2026-06-03</td><td>ECサイト移行プロジェクト（最新）</td><td><a href="https://app.notion.com/p/3747c10bdbfe8043aa05d2142ef2e857">リンク</a></td></tr>
+      </table>
+    </section>
+
+    <!-- 8. 残タスク -->
+    <section id="tasks">
+      <h2>08 — 残タスク・優先順位</h2>
+      <div class="card danger">
+        <h4>7/1公開までの最優先タスク</h4>
+        <ol style="margin-top:8px;">
+          <li>SDペイメント審査完了 → ecforce決済設定</li>
+          <li>Amazon Pay認証情報共有 → 連携設定</li>
+          <li>ドメイン切替手続き（Shopify → ecforce）</li>
+          <li>商品登録（予約商品・通常商品・パックご飯）</li>
+          <li>特商法・利用規約・プライバシーポリシー弁護士チェック後FIX</li>
+          <li>ロゴFIX → パッケージ発注（6月末！）</li>
+          <li>ワイヤーフレームHIRR様確認 → デザイン着手</li>
+          <li>ecforce本番設定（定期便・予約販売・送料・解約導線）</li>
+        </ol>
+      </div>
+      <div class="grid2" style="margin-top:16px;">
+        <div class="card">
+          <h4>ワイヤー残作業</h4>
+          <ul>
+            <li>wireframe_index.html → submitted styleへの変換</li>
+            <li>index_wireframe.html → 同上</li>
+            <li>通常商品PDP（予約商品とは別ファイル）の作成</li>
+            <li>商品一覧・詳細のカテゴリー分け表示方法の再検討</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>フェーズ2以降（7/1後）</h4>
+          <ul>
+            <li>ギフト機能拡張</li>
+            <li>ポイント機能</li>
+            <li>深いコラム・特集</li>
+            <li>グッズ導線</li>
+            <li>高度なレコメンド</li>
+            <li>CRM拡張</li>
+            <li>LINE連携（検討中）</li>
+            <li>「本」カテゴリ</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. AI向け禁止事項 -->
+    <section>
+      <h2>09 — AI向け絶対前提（次のClaude・次のAIへ）</h2>
+      <div class="card danger">
+        <h3 style="margin-top:0;color:var(--red);">以下を絶対に守ること</h3>
+        <div class="grid2">
+          <ul>
+            <li>7/1公開をずらさない</li>
+            <li>ecforceで予約定期購入を成立させる</li>
+            <li>Shopify暫定運用に逃げない</li>
+            <li>松竹梅を画面（フロント）に出さない</li>
+            <li>ブランド主語は利休宝園（個人名を主語にしない）</li>
+          </ul>
+          <ul>
+            <li>こめじいはストーリー・継承文脈でのみ使う</li>
+            <li>予約販売を季節カテゴリとして扱う</li>
+            <li>予約商品と通常商品を絶対に混同させない</li>
+            <li>完成度より公開優先で考える</li>
+            <li>「定期便のメリット」をTOP/FVに置かない</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px;">
+        <h4>参照すべきローカルリソース</h4>
+        <table>
+          <tr><th>内容</th><th>パス</th></tr>
+          <tr><td>ブランディングDAY2</td><td><code>HIRR/strategy/利休宝園ブランディングサポートDAY2.pdf</code></td></tr>
+          <tr><td>7月公開論点整理</td><td><code>HIRR/strategy/利休宝園7月公開に向けた論点整理と実装判断のご提案.pdf</code></td></tr>
+          <tr><td>価格設計</td><td><code>HIRR/strategy/利休宝園価格設計.pdf</code></td></tr>
+          <tr><td>価格選択導線</td><td><code>HIRR/strategy/【利休宝園】価格選択導線の整理.pdf</code></td></tr>
+          <tr><td>ワイヤーCSS</td><td><code>HIRR/creative/wireframe.css</code></td></tr>
+          <tr><td>ワイヤー一覧</td><td><code>HIRR/creative/wireframe_index.html</code></td></tr>
+          <tr><td>Notion HIRR</td><td><a href="https://app.notion.com/p/3367c10bdbfe8039ae45d1bb0f91f2d7">案件ページ</a></td></tr>
+          <tr><td>Gドライブ（共有）</td><td><a href="https://drive.google.com/drive/folders/16m6f4bmkv0zYn3y0qqZEzbHYpp-Ypvyo">共有フォルダ</a></td></tr>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

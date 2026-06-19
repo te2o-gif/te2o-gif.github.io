@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THEキャラ EC 運用移管 進め方のご説明 | LIME 新井</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif; background: #F0F4FA; color: #1a1a2e; font-size: 15px; line-height: 1.7; }
+  .container { max-width: 860px; margin: 0 auto; padding: 32px 20px; }
+
+  /* 確認メモ（光田・森向け） */
+  .review-note { background: #FFFDE7; border: 2px dashed #F9A825; border-radius: 10px; padding: 18px 22px; margin-bottom: 28px; font-size: 13px; }
+  .review-note strong { color: #E65100; }
+
+  /* スライド共通 */
+  .slide { background: white; border-radius: 12px; padding: 40px 44px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); position: relative; }
+  .slide-num { position: absolute; top: 16px; right: 20px; font-size: 11px; color: #bbb; }
+  .slide-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #2E74B5; margin-bottom: 10px; }
+  .slide h2 { font-size: 24px; font-weight: 700; color: #1F3864; line-height: 1.4; margin-bottom: 8px; }
+  .slide h3 { font-size: 18px; font-weight: 700; color: #1F3864; margin-bottom: 16px; }
+  .slide .sub { font-size: 14px; color: #666; margin-bottom: 20px; }
+
+  /* 表紙 */
+  .cover { background: linear-gradient(135deg, #1F3864 0%, #2E74B5 100%); color: white; text-align: center; padding: 60px 44px; }
+  .cover h1 { font-size: 26px; font-weight: 700; line-height: 1.4; margin-bottom: 16px; }
+  .cover .presenter { font-size: 14px; opacity: 0.85; margin-top: 10px; }
+  .cover .date { font-size: 13px; opacity: 0.7; margin-top: 6px; }
+  .cover .badge-row { display: flex; justify-content: center; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+  .cover .badge { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35); border-radius: 20px; padding: 5px 16px; font-size: 12px; }
+
+  /* アジェンダ */
+  .agenda-item { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid #EEF2FA; }
+  .agenda-item:last-child { border-bottom: none; }
+  .agenda-num { width: 34px; height: 34px; border-radius: 50%; background: #2E74B5; color: white; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .agenda-text { font-size: 16px; font-weight: 600; }
+  .agenda-min { margin-left: auto; font-size: 12px; color: #999; }
+
+  /* メッセージボックス */
+  .message-box { background: #EEF4FF; border-left: 5px solid #2E74B5; border-radius: 0 8px 8px 0; padding: 18px 22px; margin-bottom: 20px; }
+  .message-box .title { font-weight: 700; color: #1F3864; margin-bottom: 6px; font-size: 15px; }
+  .message-box p { font-size: 14px; color: #333; }
+
+  .message-box-green { background: #F0FFF4; border-left: 5px solid #2E7D32; }
+  .message-box-green .title { color: #1B5E20; }
+
+  /* 業務リスト */
+  .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  @media (max-width: 600px) { .work-grid { grid-template-columns: 1fr; } }
+  .work-card { background: #F8FAFF; border: 1px solid #D0DDF0; border-radius: 8px; padding: 14px 18px; }
+  .work-card .icon { font-size: 18px; margin-bottom: 6px; }
+  .work-card .title { font-weight: 700; font-size: 13px; color: #1F3864; margin-bottom: 6px; }
+  .work-card ul { padding-left: 16px; }
+  .work-card ul li { font-size: 12.5px; color: #555; margin-bottom: 3px; }
+
+  .keep-card { background: #FFF8E1; border: 1px solid #FFD54F; }
+  .keep-card .title { color: #7f4f00; }
+
+  /* ステップ */
+  .step-row { display: flex; gap: 0; margin: 20px 0; }
+  .step { flex: 1; text-align: center; position: relative; }
+  .step:not(:last-child)::after { content: '▶'; position: absolute; right: -10px; top: 28px; font-size: 18px; color: #B0C4DE; z-index: 1; }
+  .step-circle { width: 56px; height: 56px; border-radius: 50%; background: #2E74B5; color: white; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; line-height: 1.3; text-align: center; }
+  .step-month { font-size: 11px; color: #888; margin-bottom: 4px; }
+  .step-title { font-size: 13px; font-weight: 700; color: #1F3864; margin-bottom: 4px; }
+  .step-desc { font-size: 11.5px; color: #666; }
+  .step.current .step-circle { background: #D32F2F; }
+  .step.current .step-title { color: #D32F2F; }
+
+  /* ヒアリングシート説明 */
+  .sheet-section { background: #F8FAFF; border: 1px solid #D0DDF0; border-radius: 8px; padding: 18px 22px; margin-bottom: 14px; }
+  .sheet-section .label { font-size: 11px; font-weight: 700; color: #2E74B5; margin-bottom: 6px; }
+  .sheet-section .content { font-size: 13.5px; }
+
+  .category-list { list-style: none; padding: 0; }
+  .category-list li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #EEF2FA; font-size: 14px; }
+  .category-list li:last-child { border-bottom: none; }
+  .cat-badge { display: inline-block; background: #2E74B5; color: white; border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 700; min-width: 70px; text-align: center; }
+
+  /* アクション */
+  .action-item { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid #EEF2FA; align-items: flex-start; }
+  .action-item:last-child { border-bottom: none; }
+  .action-who { font-size: 11px; font-weight: 700; background: #1F3864; color: white; border-radius: 4px; padding: 2px 8px; white-space: nowrap; margin-top: 3px; }
+  .action-who.lime { background: #2E74B5; }
+  .action-body { font-size: 14px; }
+  .action-date { font-size: 12px; color: #888; margin-top: 3px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #1F3864; color: white; padding: 9px 12px; text-align: left; }
+  td { padding: 9px 12px; border-bottom: 1px solid #E8EDF5; }
+</style>
+</head>
+<body>
+<div class="container">
+
+
+<!-- スライド1：表紙 -->
+<div class="slide cover">
+  <div class="slide-num">1 / 6</div>
+  <h1>EC運用　引き継ぎの進め方<br>ご説明</h1>
+  <div class="presenter">LIME　新井</div>
+  <div class="date">2026年6月19日</div>
+  <div class="badge-row">
+    <span class="badge">THEキャラ EC</span>
+    <span class="badge">片桐さん・関口さんへ</span>
+  </div>
+</div>
+
+<!-- スライド2：本日お伝えすること -->
+<div class="slide">
+  <div class="slide-num">2 / 6</div>
+  <div class="slide-label">AGENDA</div>
+  <h3>本日お伝えすること</h3>
+
+  <div class="agenda-item">
+    <div class="agenda-num">1</div>
+    <div class="agenda-text">新井の役割 ─ 何を担当するか</div>
+    <div class="agenda-min">約5分</div>
+  </div>
+  <div class="agenda-item">
+    <div class="agenda-num">2</div>
+    <div class="agenda-text">引き継ぎの進め方 ─ どういう順番で進めるか</div>
+    <div class="agenda-min">約10分</div>
+  </div>
+  <div class="agenda-item">
+    <div class="agenda-num">3</div>
+    <div class="agenda-text">まずお願いしたいこと ─ ヒアリングシートについて</div>
+    <div class="agenda-min">約10分</div>
+  </div>
+  <div class="agenda-item">
+    <div class="agenda-num">4</div>
+    <div class="agenda-text">次のアクション確認</div>
+    <div class="agenda-min">約5分</div>
+  </div>
+</div>
+
+<!-- スライド3：新井の役割 -->
+<div class="slide">
+  <div class="slide-num">3 / 6</div>
+  <div class="slide-label">01　新井の役割</div>
+  <h3>私が担当すること</h3>
+
+  <div class="message-box" style="margin-bottom:22px;">
+    <div class="title">私の役割を一言で言うと</div>
+    <p>お二人が今担当している日常業務を段階的に引き取り、<strong>片桐さん・関口さんがもっと大事な仕事に集中できる環境をつくること</strong>です。</p>
+  </div>
+
+  <div class="work-grid">
+    <div class="work-card">
+      <div class="icon">📦</div>
+      <div class="title">受注・出荷まわり</div>
+      <ul>
+        <li>受注〆・販売報告リスト作成</li>
+        <li>ピッキング依頼・出荷指示ファイル</li>
+        <li>GoQロジ取込・キャンセル処理</li>
+        <li>滝山倉庫との連携</li>
+      </ul>
+    </div>
+    <div class="work-card">
+      <div class="icon">🗂️</div>
+      <div class="title">在庫管理</div>
+      <ul>
+        <li>在庫台帳の更新・管理</li>
+        <li>棚卸し反映</li>
+        <li>不足リスト・事後通販リスト</li>
+        <li>GoQステータス整理</li>
+      </ul>
+    </div>
+    <div class="work-card">
+      <div class="icon">💬</div>
+      <div class="title">カスタマー対応（CS）</div>
+      <ul>
+        <li>Re:lation メール対応</li>
+        <li>スマイルフォン 電話対応</li>
+        <li>不良品・返品の一次対応</li>
+      </ul>
+    </div>
+    <div class="work-card">
+      <div class="icon">🖼️</div>
+      <div class="title">商品登録・コンテンツ</div>
+      <ul>
+        <li>商品登録（CSV・個別）</li>
+        <li>商品画像・バナー・LP作成</li>
+        <li>WordPressページ更新</li>
+        <li>X・LINE・メルマガ運用</li>
+      </ul>
+    </div>
+    <div class="work-card">
+      <div class="icon">📊</div>
+      <div class="title">広告・集客</div>
+      <ul>
+        <li>Google広告・X広告</li>
+        <li>Criteo 配信管理</li>
+        <li>広告費請求管理</li>
+      </ul>
+    </div>
+    <div class="work-card keep-card">
+      <div class="icon">⭐</div>
+      <div class="title">お二人に残っていただく業務</div>
+      <ul>
+        <li>商品企画・MD判断</li>
+        <li>在庫・価格の意思決定</li>
+        <li>ライセンス元・取引先との折衝</li>
+        <li>不良品交換の最終判断</li>
+      </ul>
+    </div>
+  </div>
+
+  <p style="font-size:12px;color:#888;margin-top:12px;">※ 一度に全部引き取るのではなく、業務ごとに段階的に移行します。引き継ぎ中は必ず並行で確認しながら進めます。</p>
+</div>
+
+<!-- スライド4：引き継ぎの進め方 -->
+<div class="slide">
+  <div class="slide-num">4 / 6</div>
+  <div class="slide-label">02　引き継ぎの進め方</div>
+  <h3>3つのステップで進めます</h3>
+
+  <div class="step-row">
+    <div class="step current">
+      <div class="step-circle">STEP<br>1</div>
+      <div class="step-month">6月（今ここ）</div>
+      <div class="step-title">現状を理解する</div>
+      <div class="step-desc">業務フローをヒアリングして、私が理解する期間</div>
+    </div>
+    <div class="step">
+      <div class="step-circle">STEP<br>2</div>
+      <div class="step-month">7〜9月</div>
+      <div class="step-title">手順書を作り<br>並行稼働</div>
+      <div class="step-desc">私が手順書を作成し、お二人と並行しながら動く</div>
+    </div>
+    <div class="step">
+      <div class="step-circle">STEP<br>3</div>
+      <div class="step-month">10月〜（新サイト後）</div>
+      <div class="step-title">本格的に引き取る</div>
+      <div class="step-desc">新ECサイト稼働と同時に、日常業務を本格的に移管</div>
+    </div>
+  </div>
+
+  <div class="message-box-green message-box" style="margin-top:8px;">
+    <div class="title">お二人にお願いしたいこと（STEP1）</div>
+    <p>「今どんな業務を・どうやってやっているか」を教えてください。いきなり引き取るのではなく、<strong>まず私がしっかり理解することを最優先</strong>にします。分からないことは何度でも聞きます。</p>
+  </div>
+</div>
+
+<!-- スライド5：ヒアリングシートのお願い -->
+<div class="slide">
+  <div class="slide-num">5 / 6</div>
+  <div class="slide-label">03　まずお願いしたいこと</div>
+  <h3>ヒアリングシートへのご記入をお願いします</h3>
+
+  <div class="sheet-section">
+    <div class="label">シートの目的</div>
+    <div class="content">私が業務を引き取る前に、「今どうやっているか」を把握するためのシートです。記入いただいた内容を元に、私が手順書を作成します。お二人に何度も説明いただく手間を最小限にするために作っています。</div>
+  </div>
+
+  <div class="sheet-section">
+    <div class="label">ヒアリング内容（10カテゴリ）</div>
+    <ul class="category-list">
+      <li><span class="cat-badge">受注・出荷</span>受注〆のタイミング・GoQ連携・出荷ファイルの種類</li>
+      <li><span class="cat-badge">在庫管理</span>在庫台帳の更新方法・棚卸し・売り越し防止策</li>
+      <li><span class="cat-badge">商品登録</span>登録フロー・使用ツール・画像加工のルール</li>
+      <li><span class="cat-badge">CS対応</span>Re:lation運用・電話対応・よくある問い合わせ</li>
+      <li><span class="cat-badge">コンテンツ</span>LP作成・バナー・商品画像の制作フロー</li>
+      <li><span class="cat-badge">マーケ</span>広告アカウント・LINE・メルマガの現状</li>
+      <li><span class="cat-badge">ツール</span>現在使用中のツール・アクセス権限</li>
+    </ul>
+  </div>
+
+  <div class="sheet-section">
+    <div class="label">業務量の把握（週次・月次）</div>
+    <div class="content" style="margin-bottom:12px;">引き継ぎ後のリソース設計に必要なため、各業務の「量」も教えてください。</div>
+    <table>
+      <tr>
+        <th>業務</th>
+        <th>1日あたり</th>
+        <th>1週間あたり</th>
+        <th>1ヶ月あたり</th>
+        <th>ピーク時期・備考</th>
+      </tr>
+      <tr><td>受注処理・出荷指示</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
+      <tr><td>商品登録（件数）</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
+      <tr><td>在庫確認・更新</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
+      <tr><td>CS対応（メール・電話）</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
+      <tr><td>コンテンツ・LP制作</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
+      <tr><td>SNS・メルマガ配信</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
+      <tr><td>資料・レポート作成</td><td>　</td><td>　</td><td>　</td><td>　</td></tr>
+    </table>
+    <p style="font-size:12px;color:#888;margin-top:8px;">※ 正確でなくて構いません。「だいたい〇件」「繁忙期は倍くらい」など感覚値で大丈夫です。</p>
+  </div>
+
+  <div class="sheet-section">
+    <div class="label">記入についての補足</div>
+    <div class="content">
+      ・<strong>分からない項目・書けない項目は空欄で構いません</strong>。後日口頭でお聞きします。<br>
+      ・マニュアルや手順書がある場合は、ファイルのリンクを貼付いただくだけで大丈夫です。<br>
+      ・記入の目安：項目ごとに2〜3行程度で構いません。
+    </div>
+  </div>
+
+  <table>
+    <tr><th>送付方法</th><td>Chatwork または Backlog でシートをお送りします</td></tr>
+    <tr><th>記入期限（目安）</th><td>6月26日（木）まで ─ 難しければご相談ください</td></tr>
+    <tr><th>記入後の流れ</th><td>内容を確認の上、不明点のみ個別にご確認します</td></tr>
+  </table>
+</div>
+
+<!-- スライド6：次のアクション -->
+<div class="slide">
+  <div class="slide-num">6 / 6</div>
+  <div class="slide-label">04　次のアクション</div>
+  <h3>本日のまとめと次のアクション</h3>
+
+  <div class="action-item">
+    <div class="action-who lime">LIME 新井</div>
+    <div class="action-body">
+      ヒアリングシートをChatwork / Backlogでお送りする
+      <div class="action-date">本日〜6月19日（金）中</div>
+    </div>
+  </div>
+  <div class="action-item">
+    <div class="action-who" style="background:#5C6BC0;">片桐さん<br>関口さん</div>
+    <div class="action-body">
+      ヒアリングシートにご記入いただく（分かる範囲で）
+      <div class="action-date">6月26日（金）目安</div>
+    </div>
+  </div>
+  <div class="action-item">
+    <div class="action-who lime">LIME 新井</div>
+    <div class="action-body">
+      記入内容を確認・不明点を個別にご確認する
+      <div class="action-date">6月27日（土）〜7月上旬</div>
+    </div>
+  </div>
+  <div class="action-item">
+    <div class="action-who lime">LIME 新井</div>
+    <div class="action-body">
+      業務手順書（SOP）を作成し、移管準備を開始する
+      <div class="action-date">7月〜（本格始動）</div>
+    </div>
+  </div>
+
+  <div class="message-box" style="margin-top:22px;">
+    <div class="title">お二人へのお願い</div>
+    <p>分からないこと・不安なことがあれば、いつでも Chatwork でご連絡ください。急ぎの確認も歓迎です。<br>まずは「現状を教えていただくこと」から一緒に進めましょう。よろしくお願いいたします。</p>
+  </div>
+</div>
+
+<p style="text-align:center;font-size:11px;color:#aaa;margin-top:20px;">LIME 新井　｜　2026.06.19　｜　THEキャラ EC 運用引き継ぎ説明資料</p>
+
+</div>
+</body>
+</html>

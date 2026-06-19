@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>商品詳細 | 利休宝園</title>
+  <link rel="stylesheet" href="../../wireframe.css">
+</head>
+<body class="submitted">
+  <header class="submitted-header">
+    <a class="submitted-logo" href="../../wireframe_index.html">ロゴ</a>
+    <nav class="submitted-nav" aria-label="グローバルナビ">
+      <a href="../商品一覧/商品一覧_wireframe.html">商品一覧</a>
+      <a href="../商品一覧/商品一覧_wireframe.html#subscription">定期便</a>
+      <a href="../利休宝園について/利休宝園について_wireframe.html">About</a>
+      <a href="../FAQ_送料_解約_会員移行/サポート_wireframe.html">FAQ</a>
+      <a href="../FAQ_送料_解約_会員移行/サポート_wireframe.html#contact">お問い合わせ</a>
+    </nav>
+    <div class="submitted-icons">♡ 🛒</div>
+  </header>
+
+  <main class="wire-container">
+    <p style="color:#7b8494;margin-bottom:28px;">
+      <a href="../../wireframe_index.html">トップ</a> ＞
+      <a href="../商品一覧/商品一覧_wireframe.html">商品一覧</a> ＞
+      はえぬき 新米予約
+    </p>
+
+    <!-- 予約商品 警告バナー -->
+    <div class="wire-panel" style="background:#fffbe8;border-color:#dec476;border-width:2px;padding:20px 28px;margin-bottom:40px;">
+      <strong>⚠ これは予約商品です</strong>
+      <p style="margin:8px 0 0;color:#596272;">
+        発送は2026年10月中旬以降 ／ 注文時一括決済 ／ 地域別送料あり<br>
+        詳しくは <a href="../予約販売とは/予約販売とは_wireframe.html" style="text-decoration:underline;">予約販売とは</a> をご確認ください。
+      </p>
+    </div>
+
+    <!-- PDP メインレイアウト -->
+    <section class="pdp-layout">
+      <!-- 左：画像 -->
+      <div>
+        <div class="wire-placeholder large">Image Placeholder</div>
+        <div class="pdp-thumbs">
+          <div class="pdp-thumb"></div>
+          <div class="pdp-thumb"></div>
+          <div class="pdp-thumb"></div>
+        </div>
+      </div>
+
+      <!-- 右：購入エリア -->
+      <div>
+        <p class="wire-eyebrow">毎日のごはんに</p>
+        <h1 style="font-size:34px;margin-bottom:8px;">はえぬき 新米予約</h1>
+        <div style="margin-bottom:12px;">
+          <span class="wire-tag">予約商品</span>
+          <span class="wire-tag">2026年産</span>
+          <span class="wire-tag">特別栽培米</span>
+        </div>
+        <p style="margin:14px 0;">★★★★ 4.7（3件）　<a href="#review" style="text-decoration:underline;">レビューを見る</a></p>
+
+        <!-- 購入ボックス -->
+        <div class="purchase-box">
+          <div class="purchase-tabs">
+            <div class="purchase-tab active">
+              <span class="radio-dot"></span>予約定期便
+            </div>
+            <div class="purchase-tab">
+              <span class="radio-dot"></span>予約単発便
+            </div>
+          </div>
+          <div class="purchase-body">
+            <p style="color:#596272;font-size:13px;margin-bottom:20px;">
+              注文時一括決済。10月中旬以降に毎月お届け。
+            </p>
+
+            <p><strong>コースを選ぶ</strong></p>
+            <div class="size-options" style="margin-top:10px;margin-bottom:20px;">
+              <button class="active">6か月</button>
+              <button>12か月</button>
+            </div>
+
+            <p><strong>袋数を選ぶ（1袋 = 5kg）</strong></p>
+            <div class="size-options" style="margin-top:10px;margin-bottom:20px;align-items:center;gap:12px;">
+              <button style="min-width:40px;">−</button>
+              <span style="font-size:20px;font-weight:700;min-width:48px;text-align:center;">2 袋</span>
+              <button style="min-width:40px;">＋</button>
+              <span style="color:#596272;font-size:13px;">= 10kg</span>
+            </div>
+
+            <p style="font-size:28px;font-weight:800;margin:28px 0 0;">¥XX,XXX（税込・一括）</p>
+            <p style="font-size:13px;color:#596272;margin:4px 0 20px;">6か月分 / 毎月1回お届け</p>
+          </div>
+        </div>
+
+        <div class="wire-actions" style="justify-content:stretch;margin-top:16px;">
+          <a class="wire-btn primary-blue" style="flex:1;" href="#">予約注文する</a>
+          <a class="wire-btn secondary" style="flex:0 0 48px;min-width:0;padding:0;" href="#">♡</a>
+        </div>
+
+        <p style="font-size:12px;color:#596272;margin-top:12px;">
+          ※ご注文後のキャンセル・変更については <a href="../FAQ_送料_解約_会員移行/サポート_wireframe.html#cancel" style="text-decoration:underline;">解約・キャンセルについて</a> をご確認ください。
+        </p>
+
+        <!-- アコーディオン情報 -->
+        <div class="wire-accordion">
+          <strong>■ 発送・配送について</strong>
+          <span style="float:right;">−</span>
+          <p style="margin-top:12px;color:#596272;">
+            予約商品：2026年10月中旬以降、順次発送<br>
+            送料：地域別送料（送料無料ではありません）<br>
+            <a href="../FAQ_送料_解約_会員移行/サポート_wireframe.html#shipping" style="text-decoration:underline;">送料詳細 →</a>
+          </p>
+        </div>
+
+        <div class="wire-accordion">
+          <strong>■ 商品情報</strong>
+          <span style="float:right;">−</span>
+          <table class="wire-table" style="margin-top:14px;">
+            <tr><th>品種</th><td>はえぬき</td></tr>
+            <tr><th>産地</th><td>山形県東置賜郡川西町</td></tr>
+            <tr><th>収穫年</th><td>2026年産（新米）</td></tr>
+            <tr><th>栽培方法</th><td>特別栽培米（農薬・化学肥料50%削減）</td></tr>
+          </table>
+        </div>
+
+        <div class="wire-accordion">
+          <strong>■ 味の特徴・向いている食卓</strong>
+          <span style="float:right;">−</span>
+          <p style="margin-top:12px;color:#596272;">
+            もっちり：◎◎◎　甘味：◎◎◎　しっかり：◎◎　あっさり：◎<br><br>
+            毎日のごはんにおすすめの品種です。バランスのよさと食べやすさが特徴で、おにぎりや弁当にも向いています。<br><br>
+            <em>米利休コメント：シンプルに炊いて、そのまま食べるのが一番おすすめです。</em>
+          </p>
+        </div>
+
+        <div class="wire-accordion">
+          <strong>■ 栽培・生産者について</strong>
+          <span style="float:right;">＋</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- レビューエリア -->
+  <section id="review" style="background:#f3f4f6;padding:80px 24px;text-align:center;">
+    <h2>REVIEW</h2>
+    <p style="color:#596272;">（会員の方はログインをお願いします）</p>
+    <p><a style="text-decoration:underline;" href="#">この商品のレビューを投稿する</a></p>
+  </section>
+
+  <!-- 関連商品 -->
+  <div class="wire-container">
+    <section class="wire-section">
+      <h2>こちらもおすすめ</h2>
+      <div class="wire-product-grid">
+        <article class="wire-product">
+          <span class="wire-badge">予約</span>
+          <div class="wire-placeholder square">Image Placeholder</div>
+          <span class="wire-tag" style="margin-top:10px;display:inline-block;">白ごはんを主役に</span>
+          <h3>つや姫 新米予約</h3>
+          <p class="price">¥X,XXX〜</p>
+          <a href="商品詳細_wireframe.html">詳細を見る</a>
+        </article>
+        <article class="wire-product">
+          <span class="wire-badge">予約</span>
+          <div class="wire-placeholder square">Image Placeholder</div>
+          <span class="wire-tag" style="margin-top:10px;display:inline-block;">おかずに合わせる</span>
+          <h3>雪若丸 新米予約</h3>
+          <p class="price">¥X,XXX〜</p>
+          <a href="商品詳細_wireframe.html">詳細を見る</a>
+        </article>
+        <article class="wire-product">
+          <span class="wire-badge">予約</span>
+          <div class="wire-placeholder square">Image Placeholder</div>
+          <span class="wire-tag" style="margin-top:10px;display:inline-block;">まとめて確保したい方へ</span>
+          <h3>玄米24kg予約</h3>
+          <p class="price">¥XX,XXX</p>
+          <a href="商品詳細_wireframe.html">詳細を見る</a>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <footer class="submitted-footer">
+    <div class="submitted-footer-grid">
+      <div>
+        <div class="submitted-logo">ロゴ</div>
+        <p>〒999-0121<br>山形県東置賜郡川西町大字上小松932番地</p>
+      </div>
+      <div>
+        <h3>MENU</h3>
+        <p><a href="../商品一覧/商品一覧_wireframe.html">商品一覧</a></p>
+        <p><a href="../商品一覧/商品一覧_wireframe.html#subscription">定期便</a></p>
+        <p><a href="../利休宝園について/利休宝園について_wireframe.html">About</a></p>
+        <p><a href="../FAQ_送料_解約_会員移行/サポート_wireframe.html">FAQ</a></p>
+      </div>
+      <div>
+        <h3>SUPPORT</h3>
+        <p><a href="../FAQ_送料_解約_会員移行/サポート_wireframe.html#contact">お問い合わせ</a></p>
+        <p><a href="../FAQ_送料_解約_会員移行/サポート_wireframe.html#law">特定商取引法に基づく表記</a></p>
+        <p><a href="../予約販売とは/予約販売とは_wireframe.html">予約販売とは</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

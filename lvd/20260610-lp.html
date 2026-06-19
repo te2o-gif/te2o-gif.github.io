@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>復元ドライヤー LP初期案 骨子 | 2026-06-10</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Hiragino Sans', 'Meiryo', sans-serif; background: #f5f4f0; color: #1a1a1a; font-size: 14px; line-height: 1.7; }
+
+  .page-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff;
+    padding: 40px 48px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::before {
+    content: 'FUKUGEN';
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    letter-spacing: 8px;
+  }
+  .badge {
+    display: inline-block;
+    background: #e85d26;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .page-header h1 { font-size: 28px; font-weight: 900; letter-spacing: 1px; margin-bottom: 6px; }
+  .page-header .subtitle { color: rgba(255,255,255,0.6); font-size: 13px; }
+  .page-header .note {
+    margin-top: 16px;
+    background: rgba(232,93,38,0.2);
+    border-left: 3px solid #e85d26;
+    padding: 8px 14px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.85);
+    border-radius: 0 4px 4px 0;
+    display: inline-block;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 32px 24px 60px; }
+
+  .section {
+    background: #fff;
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    border: 1px solid #e8e6e0;
+  }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .section-num {
+    background: #1a1a2e;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .section-title { font-size: 18px; font-weight: 800; color: #1a1a2e; }
+  .section-sub { font-size: 13px; color: #666; margin-left: 36px; margin-top: -10px; margin-bottom: 18px; }
+
+  /* コンセプトカード */
+  .concept-box {
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+    color: #fff;
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+  .concept-box .label { font-size: 11px; color: rgba(255,255,255,0.6); letter-spacing: 2px; margin-bottom: 6px; }
+  .concept-box .main { font-size: 20px; font-weight: 900; line-height: 1.4; }
+  .concept-box .sub { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 8px; }
+
+  /* 3カラム */
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 16px; }
+  .info-card {
+    background: #f8f7f4;
+    border-radius: 6px;
+    padding: 16px;
+    border-top: 3px solid #1a1a2e;
+  }
+  .info-card .card-label { font-size: 10px; color: #888; letter-spacing: 1px; margin-bottom: 6px; text-transform: uppercase; }
+  .info-card .card-title { font-size: 14px; font-weight: 800; color: #1a1a2e; margin-bottom: 6px; }
+  .info-card .card-body { font-size: 12px; color: #555; line-height: 1.6; }
+
+  /* テーブル */
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
+  th { background: #1a1a2e; color: #fff; padding: 10px 14px; text-align: left; font-weight: 700; }
+  td { padding: 10px 14px; border-bottom: 1px solid #eee; }
+  tr:nth-child(even) td { background: #f8f7f4; }
+  .highlight-row td { background: #fff8f0 !important; font-weight: 700; color: #e85d26; }
+
+  /* 差別化テーブル */
+  .diff-table th:first-child { width: 40%; }
+  .good { color: #16a34a; font-weight: 700; }
+  .bad { color: #dc2626; font-weight: 700; }
+
+  /* コピー候補 */
+  .copy-list { margin-top: 16px; }
+  .copy-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    border: 1px solid #e8e6e0;
+  }
+  .copy-item.recommended {
+    background: #fff8f0;
+    border-color: #e85d26;
+  }
+  .copy-num { font-size: 11px; font-weight: 700; color: #888; min-width: 20px; padding-top: 2px; }
+  .copy-text { font-size: 16px; font-weight: 800; color: #1a1a2e; flex: 1; }
+  .copy-badge {
+    background: #e85d26;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+    align-self: center;
+  }
+
+  /* セクション構成カード */
+  .lp-section-card {
+    border: 1px solid #e8e6e0;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .lp-section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    background: #f8f7f4;
+    border-bottom: 1px solid #e8e6e0;
+  }
+  .sec-num {
+    background: #1a1a2e;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+  .sec-name { font-size: 14px; font-weight: 800; color: #1a1a2e; }
+  .lp-section-body { padding: 14px 18px; font-size: 13px; color: #444; line-height: 1.7; }
+  .lp-section-body strong { color: #1a1a2e; }
+  .lp-section-body .cta-btn {
+    display: inline-block;
+    background: #e85d26;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 4px;
+    margin: 4px 4px 4px 0;
+  }
+  .lp-section-body .data-highlight {
+    font-size: 22px;
+    font-weight: 900;
+    color: #1a1a2e;
+  }
+  .lp-section-body .data-unit { font-size: 13px; color: #666; }
+  .em-data { display: flex; gap: 16px; flex-wrap: wrap; margin: 10px 0; }
+  .em-item { text-align: center; background: #f0f0f5; border-radius: 6px; padding: 10px 16px; }
+  .em-item.fukugen { background: #1a1a2e; color: #fff; }
+  .em-item .em-label { font-size: 10px; color: #888; margin-bottom: 4px; }
+  .em-item.fukugen .em-label { color: rgba(255,255,255,0.6); }
+  .em-item .em-val { font-size: 20px; font-weight: 900; }
+
+  /* 確認事項テーブル */
+  .check-table th { background: #dc2626; }
+  .check-num { font-weight: 700; color: #dc2626; }
+
+  /* スケジュール */
+  .schedule-row {
+    display: flex;
+    gap: 0;
+    margin-top: 16px;
+  }
+  .sch-item {
+    flex: 1;
+    text-align: center;
+    padding: 14px 8px;
+    position: relative;
+  }
+  .sch-item:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #ccc;
+  }
+  .sch-date { font-size: 11px; font-weight: 700; color: #e85d26; margin-bottom: 4px; }
+  .sch-content { font-size: 12px; color: #444; line-height: 1.5; }
+  .sch-item.today { background: #fff8f0; border-radius: 6px; border: 1px solid #e85d26; }
+
+  /* 着地提案ボックス */
+  .landing-box {
+    background: linear-gradient(135deg, #16213e 0%, #1a1a2e 100%);
+    border-radius: 8px;
+    padding: 24px 28px;
+    color: #fff;
+    position: relative;
+  }
+  .landing-box .lbox-label { font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 2px; margin-bottom: 10px; }
+  .landing-box .lbox-quote {
+    font-size: 15px;
+    line-height: 1.8;
+    border-left: 3px solid #e85d26;
+    padding-left: 16px;
+    color: rgba(255,255,255,0.9);
+  }
+
+  /* エビデンスグリッド */
+  .evidence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .ev-card { background: #f8f7f4; border-radius: 6px; padding: 14px; }
+  .ev-card .ev-title { font-size: 12px; font-weight: 700; color: #666; margin-bottom: 6px; }
+  .ev-card .ev-body { font-size: 13px; color: #1a1a2e; }
+
+  /* 口コミ */
+  .review-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .review-card { background: #f8f7f4; border-radius: 6px; padding: 14px; }
+  .review-salon { font-size: 11px; font-weight: 700; color: #888; margin-bottom: 6px; }
+  .review-text { font-size: 13px; color: #333; line-height: 1.6; }
+  .review-text strong { color: #1a1a2e; }
+
+  hr.divider { border: none; border-top: 1px solid #e8e6e0; margin: 20px 0; }
+
+  .footer { text-align: center; color: #aaa; font-size: 12px; padding: 20px 0 40px; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="badge">LOUVREDO / 外部CMO資料</div>
+  <h1>復元ドライヤー LP初期案 骨子</h1>
+  <div class="subtitle">作成：Artpeace 新井哲雄　｜　2026-06-10　｜　B2B成長定例MTG配布資料</div>
+  <div class="note">※ LOUVREDOブランドとしての仕様確認（7項目）回答前の初期骨子です。<strong>太字・赤字箇所は要確認</strong></div>
+</div>
+
+<div class="container">
+
+  <!-- 1. 基本設計方針 -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">1</div>
+      <div class="section-title">LP基本設計方針</div>
+    </div>
+
+    <div class="three-col">
+      <div class="info-card">
+        <div class="card-label">ターゲット</div>
+        <div class="card-title">B2B（美容サロン向け）LP</div>
+        <div class="card-body">
+          <strong>プライマリ：</strong>独立・個人サロンオーナー（スタッフ3名以下）<br>
+          <strong>セカンダリ：</strong>中規模チェーン店長・仕入担当
+        </div>
+      </div>
+      <div class="info-card" style="border-top-color:#e85d26;">
+        <div class="card-label">ターゲットの本質的な課題</div>
+        <div class="card-title">施術効果が翌朝消える問題</div>
+        <div class="card-body">サロンでキレイにしても、自宅ドライヤーで毎日ダメージ蓄積 → 来店周期の長期化 / リピート率低下</div>
+      </div>
+      <div class="info-card" style="border-top-color:#16a34a;">
+        <div class="card-label">LP一本の主張</div>
+        <div class="card-title">「施術効果を、自宅でも持続させる」</div>
+        <div class="card-body">美容師の努力を、自宅で壊しているのはドライヤーだった、という逆説的切り口で訴求</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 差別化メッセージ -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">2</div>
+      <div class="section-title">差別化メッセージ整理</div>
+    </div>
+    <div class="section-sub">コアコンセプト：「傷める要素に、参加しない」設計思想</div>
+
+    <table class="diff-table">
+      <tr>
+        <th>一般ドライヤーが髪を傷める原因</th>
+        <th>復元ドライヤーの設計</th>
+      </tr>
+      <tr>
+        <td><span class="bad">高温（80〜100℃）</span>でキューティクルを変性</td>
+        <td><span class="good">65℃以下</span>の低温設計</td>
+      </tr>
+      <tr>
+        <td><span class="bad">電磁波（32〜83μT）</span>が細胞にダメージ</td>
+        <td><span class="good">6.12μT</span>（他社比最大1/13）</td>
+      </tr>
+      <tr>
+        <td><span class="bad">酸化を促進</span>（バナナ実験で実証）</td>
+        <td><span class="good">酸化抑制</span>（特許取得・エビデンスあり）</td>
+      </tr>
+      <tr>
+        <td><span class="bad">水分を奪いすぎ</span>て乾燥</td>
+        <td><span class="good">湿度コントロール</span>で適正水分保持</td>
+      </tr>
+      <tr>
+        <td><span class="bad">強風摩擦</span>でキューティクルが開く</td>
+        <td><span class="good">振動気化乾燥</span>（風に頼らない）</td>
+      </tr>
+    </table>
+
+    <hr class="divider">
+
+    <div style="font-size:13px; font-weight:700; color:#1a1a2e; margin-bottom:10px;">ヘッドコピー候補</div>
+    <div class="copy-list">
+      <div class="copy-item recommended">
+        <div class="copy-num">1</div>
+        <div class="copy-text">「美容室の仕上がりが、翌朝も続く。」</div>
+        <div class="copy-badge">B2B推奨</div>
+      </div>
+      <div class="copy-item">
+        <div class="copy-num">2</div>
+        <div class="copy-text">「低温なのに、速乾。艶髪に、補修しながら。」</div>
+      </div>
+      <div class="copy-item">
+        <div class="copy-num">3</div>
+        <div class="copy-text">「ドライヤーで、髪を傷める時代は終わった。」</div>
+      </div>
+      <div class="copy-item">
+        <div class="copy-num">4</div>
+        <div class="copy-text">「この風は事件だ。」（既存コピー流用）</div>
+      </div>
+    </div>
+    <div style="background:#f0f8f0; border-radius:6px; padding:12px 16px; font-size:13px; margin-top:12px; border-left:3px solid #16a34a;">
+      <strong>推奨構成：</strong>B2B LPには「1」をヒーローに、「2」をサブコピーに。「4」は技術説明セクションで使用。
+    </div>
+  </div>
+
+  <!-- 3. LP構成 -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">3</div>
+      <div class="section-title">LP構成（セクション別）</div>
+    </div>
+
+    <div class="lp-section-card">
+      <div class="lp-section-header">
+        <span class="sec-num">SEC 01</span>
+        <span class="sec-name">ファーストビュー（ヒーロー）</span>
+      </div>
+      <div class="lp-section-body">
+        <strong>ヘッドコピー：</strong>美容室の仕上がりが、翌朝も続く。<br>
+        <strong>サブコピー：</strong>低温なのに速乾。傷んだキューティクルを補修しながら乾かす、唯一無二のプロ仕様ドライヤー。<br>
+        <strong>CTA：</strong>
+        <span class="cta-btn">▶ 資料をダウンロードする</span>
+        <span class="cta-btn">▶ 導入相談を予約する</span><br>
+        <strong>ビジュアル：</strong>Pro8本体カット（ダークネイビー）+ 施術後の艶髪写真
+      </div>
+    </div>
+
+    <div class="lp-section-card">
+      <div class="lp-section-header">
+        <span class="sec-num">SEC 02</span>
+        <span class="sec-name">問題提起（共感フェーズ）</span>
+      </div>
+      <div class="lp-section-body">
+        <strong>タイトル：</strong>「サロンでキレイにしても、翌朝元に戻る理由」<br><br>
+        ・パーマ・カラー施術後、お客様が1週間で「バサバサになった」と来店<br>
+        ・原因は自宅でのドライヤー（高温80〜100℃）による毎日のダメージ蓄積<br>
+        ・<strong>美容師の努力を、自宅で壊しているのはドライヤーだった</strong>
+      </div>
+    </div>
+
+    <div class="lp-section-card">
+      <div class="lp-section-header">
+        <span class="sec-num">SEC 03</span>
+        <span class="sec-name">解決策提示（5つの相乗効果）</span>
+      </div>
+      <div class="lp-section-body">
+        <strong>タイトル：</strong>「復元ドライヤーの秘密 ── 5つの相乗効果」<br>
+        <table style="margin-top:10px;">
+          <tr><th style="width:6%;">#</th><th style="width:20%;">効果</th><th style="width:30%;">技術</th><th>体感</th></tr>
+          <tr><td style="font-weight:700; color:#e85d26;">01</td><td>髪が速く乾く</td><td>育成光線×振動気化乾燥</td><td>今までの約半分の時間</td></tr>
+          <tr><td style="font-weight:700; color:#e85d26;">02</td><td>艶髪・艶肌</td><td>マイナス電子でキューティクルを整える</td><td>サロン帰りの艶が続く</td></tr>
+          <tr><td style="font-weight:700; color:#e85d26;">03</td><td>補修・復元</td><td>低温+マイナス電子+磁力で微小電流</td><td>傷んだ髪が整っていく</td></tr>
+          <tr><td style="font-weight:700; color:#e85d26;">04</td><td>全身に使える</td><td>省エネ・低電磁波・低温</td><td>顔・頭皮・ボディも1台で</td></tr>
+          <tr><td style="font-weight:700; color:#e85d26;">05</td><td>酸化を抑える</td><td>特許取得の酸化抑制設計</td><td>パーマ・カラーの持ちが良くなる</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="lp-section-card">
+      <div class="lp-section-header">
+        <span class="sec-num">SEC 04</span>
+        <span class="sec-name">エビデンス（信頼フェーズ）</span>
+      </div>
+      <div class="lp-section-body">
+        <strong>タイトル：</strong>「数字が証明する、圧倒的な差」<br><br>
+        <div class="em-data">
+          <div class="em-item fukugen">
+            <div class="em-label">復元ドライヤーPro8</div>
+            <div class="em-val">6.12<span style="font-size:12px;">μT</span></div>
+          </div>
+          <div class="em-item">
+            <div class="em-label">他社A</div>
+            <div class="em-val" style="color:#dc2626;">83.05<span style="font-size:12px;">μT</span></div>
+          </div>
+          <div class="em-item">
+            <div class="em-label">他社B</div>
+            <div class="em-val" style="color:#dc2626;">52.55<span style="font-size:12px;">μT</span></div>
+          </div>
+          <div class="em-item">
+            <div class="em-label">他社C</div>
+            <div class="em-val" style="color:#dc2626;">32.28<span style="font-size:12px;">μT</span></div>
+          </div>
+        </div>
+        <strong>酸化実験：</strong>他社（30分）→ バナナが真っ黒 ／ 復元ドライヤー（30分）→ 変化なし<br>
+        <strong>特許番号：</strong>特許第6053906号
+      </div>
+    </div>
+
+    <div class="lp-section-card">
+      <div class="lp-section-header">
+        <span class="sec-num">SEC 05</span>
+        <span class="sec-name">導入サロン事例（社会的証明）</span>
+      </div>
+      <div class="lp-section-body">
+        <div class="review-grid">
+          <div class="review-card">
+            <div class="review-salon">Hair salon Link（美容室）</div>
+            <div class="review-text">「アウトバストリートメントなしで乾かしても、ツヤツヤにまとまる。<strong>お客様から"艶がすごい"と言われるように</strong>なった」</div>
+          </div>
+          <div class="review-card">
+            <div class="review-salon">ヘアステージ オネスト（美容室）</div>
+            <div class="review-text">「<strong>パーマの変化に一番驚きました</strong>。ツヤが出てカールが綺麗に出る。サロン（プロ）仕立てと呼んでいます」</div>
+          </div>
+          <div class="review-card">
+            <div class="review-salon">self care salon CARM（リラクゼーション）</div>
+            <div class="review-text">「体だけでなく全身のケアに使える。<strong>電磁波が少ないことを伝えると、お客様がとても興味を持つ</strong>」</div>
+          </div>
+          <div class="review-card">
+            <div class="review-salon">hair make Olive（美容室）</div>
+            <div class="review-text">「くせ毛の変化に一番驚きました。<strong>ツルツルになったり、まとまりが出る</strong>。乾かしても頭皮が熱くならないのも特徴」</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lp-section-card">
+      <div class="lp-section-header">
+        <span class="sec-num">SEC 06</span>
+        <span class="sec-name">商品ラインナップ</span>
+      </div>
+      <div class="lp-section-body">
+        <table>
+          <tr><th>製品名</th><th>希望小売価格</th><th>特徴</th><th>向いている用途</th></tr>
+          <tr class="highlight-row"><td><strong>Pro8</strong></td><td>36,900円</td><td>最強スペック・800時間耐久</td><td>メインスタイリングチェアへの常設</td></tr>
+          <tr><td>Styler8</td><td>30,800円</td><td>スタイリング特化</td><td>ブロー・スタイリング専用台</td></tr>
+          <tr><td>mini-α</td><td>19,800円</td><td>コンパクト・420g</td><td>回転席・出張サロン</td></tr>
+          <tr><td>PET</td><td>67,500円</td><td>ペット特化・4機能</td><td>トリミングサロン・ペット可サロン</td></tr>
+        </table>
+        <div style="background:#fff8f0; border-radius:6px; padding:10px 14px; font-size:12px; margin-top:10px; border-left:3px solid #e85d26;">
+          <strong>LP設計方針：</strong>Pro8をメインに訴求し、比較表でmini-αを次点で提示する構成が自然
+        </div>
+      </div>
+    </div>
+
+    <div class="lp-section-card">
+      <div class="lp-section-header">
+        <span class="sec-num">SEC 07</span>
+        <span class="sec-name">使い方（ハードル除去）</span>
+      </div>
+      <div class="lp-section-body">
+        <strong>タイトル：</strong>「今のドライヤーと"逆の使い方"が正解」<br><br>
+        <table>
+          <tr><th style="width:50%;">❌ 間違い（従来の常識）</th><th>✅ 正しい使い方</th></tr>
+          <tr><td>離して振りながら乾かす</td><td>近づけて（10cm）振らずにゆっくり</td></tr>
+          <tr><td>HIGHモード中心で使う</td><td>仕上げはLOWモードを使う</td></tr>
+          <tr><td>斜めから当てる</td><td>垂直に当てる</td></tr>
+        </table>
+        <div style="background:#f0f5f0; border-radius:6px; padding:10px 14px; font-size:12px; margin-top:10px; border-left:3px solid #16a34a;">
+          使い方が通常と異なるため、<strong>導入時スタッフへの使い方レクチャーが必要</strong>（→ Artpeaceでサポートツール提供可能）
+        </div>
+      </div>
+    </div>
+
+    <div class="lp-section-card">
+      <div class="lp-section-header">
+        <span class="sec-num">SEC 08</span>
+        <span class="sec-name">FAQ（不安除去）</span>
+      </div>
+      <div class="lp-section-body">
+        <strong>Q. 低温なのに本当に乾きますか？</strong><br>
+        A. 振動気化乾燥の原理で水分子を粒子化して吹き飛ばすため、高温ドライヤーと同等以上の速乾を実現。<br><br>
+        <strong>Q. お客様への説明はどうすれば？</strong><br>
+        A. 「電気代が安く、電磁波が少なく、髪が傷まない唯一のドライヤー」の3点が伝わりやすい。冊子・動画をご用意。<br><br>
+        <strong>Q. 耐久時間は？</strong><br>
+        A. Pro8は約800時間が目安。<span style="color:#dc2626;">（業務使用での換算年数 → 要確認）</span>
+      </div>
+    </div>
+
+    <div class="lp-section-card">
+      <div class="lp-section-header">
+        <span class="sec-num">SEC 09</span>
+        <span class="sec-name">CTA（クロージング）</span>
+      </div>
+      <div class="lp-section-body">
+        <strong>ヘッドコピー：</strong>まず、資料を見てください。<br>
+        <strong>本文：</strong>導入費用・使い方・導入事例をまとめた資料を無料でお送りします。「うちのサロンに合うか？」気になることは、そのままご相談ください。<br><br>
+        <span class="cta-btn">▶ 無料資料をダウンロードする</span>
+        <span class="cta-btn">▶ 30分オンライン相談を予約する（無料）</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 確認事項 -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">4</div>
+      <div class="section-title" style="color:#dc2626;">LOUVREDOブランドとして確認すべき仕様事項（7項目）</div>
+    </div>
+    <div style="font-size:12px; color:#888; margin-bottom:12px;">LP制作を本格開始する前に回答が必要。本日会議で確認 or 持ち帰り依頼。</div>
+
+    <table class="check-table">
+      <tr><th style="width:6%;">#</th><th>確認事項</th><th>影響するセクション</th></tr>
+      <tr>
+        <td class="check-num">1</td>
+        <td>LPのターゲットはBtoB（サロン向け）のみ？BtoC（一般向け）も同一LP？</td>
+        <td>全体設計</td>
+      </tr>
+      <tr>
+        <td class="check-num">2</td>
+        <td>希望小売価格の記載可否（LP上での価格表示ルール）</td>
+        <td>SEC06 商品ラインナップ</td>
+      </tr>
+      <tr>
+        <td class="check-num">3</td>
+        <td>「導入相談CTA」の受け口はどこ？（Googleフォーム / 電話 / Liny？）</td>
+        <td>SEC01 / SEC09 CTA</td>
+      </tr>
+      <tr>
+        <td class="check-num">4</td>
+        <td>既存louvredo.comとは別LPとして作る？既存サイトに統合？</td>
+        <td>全体設計</td>
+      </tr>
+      <tr>
+        <td class="check-num">5</td>
+        <td>使用可能な画像素材の範囲（冊子の写真流用可否、撮り下ろし予算の有無）</td>
+        <td>全セクション</td>
+      </tr>
+      <tr>
+        <td class="check-num">6</td>
+        <td>競合名（Dyson等）の直接比較グラフをLPに掲載する許可</td>
+        <td>SEC04 エビデンス</td>
+      </tr>
+      <tr>
+        <td class="check-num">7</td>
+        <td>導入サロン名・写真の掲載許可は取得済みか</td>
+        <td>SEC05 社会的証明</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 5. 着地点 -->
+  <div class="section">
+    <div class="section-label">
+      <div class="section-num">5</div>
+      <div class="section-title">本日会議での着地点（新井側の提案）</div>
+    </div>
+
+    <div class="landing-box">
+      <div class="lbox-label">本日の会議で伝えること</div>
+      <div class="lbox-quote">
+        「復元ドライヤーLPは、LOUVREDOブランドとしての7点の仕様確認回答を受けて<br>
+        来週初までに初稿を提出します。<br>
+        本日は<strong>構成と差別化メッセージの方向性について合意</strong>をとらせてください。」
+      </div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <div style="font-size:13px; font-weight:700; color:#1a1a2e; margin-bottom:12px;">最短スケジュール（想定）</div>
+      <div class="schedule-row">
+        <div class="sch-item today">
+          <div class="sch-date">6/10（本日）</div>
+          <div class="sch-content">骨子共有<br>仕様7項目をLOUVREDOへ問い合わせ</div>
+        </div>
+        <div class="sch-item">
+          <div class="sch-date">6/13〜14</div>
+          <div class="sch-content">回答受領<br>LP初稿（ワイヤー）提出</div>
+        </div>
+        <div class="sch-item">
+          <div class="sch-date">6/17週〜</div>
+          <div class="sch-content">FB反映<br>開発着手</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Artpeace 新井哲雄　｜　LOUVREDO 外部CMO資料　｜　2026-06-10<br>
+  ※本資料はLOUVREDOブランドとしての仕様確認前の初期骨子です。確認事項回答後に更新します。
+</div>
+
+</body>
+</html>

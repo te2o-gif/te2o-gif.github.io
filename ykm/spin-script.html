@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPIN台本 — ヤクモ家具製作所 初回商談 2026-06-15</title>
+<style>
+  :root {
+    --s: #1565C0;
+    --p: #6A1B9A;
+    --i: #E65100;
+    --n: #2E7D32;
+    --bg: #F7F6F3;
+    --card: #FFFFFF;
+    --border: #E0D9CF;
+    --text: #1E1E1E;
+    --muted: #666;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Hiragino Sans", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    padding: 1.5rem;
+    max-width: 860px;
+    margin: 0 auto;
+    font-size: 15px;
+  }
+  .page-header {
+    background: #1A2A1A;
+    color: white;
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+  }
+  .page-header h1 { font-size: 1.4rem; }
+  .page-header .sub { font-size: 0.85rem; opacity: 0.75; margin-top: 0.4rem; }
+  .spin-legend {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .dot {
+    width: 14px; height: 14px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .dot-s { background: var(--s); }
+  .dot-p { background: var(--p); }
+  .dot-i { background: var(--i); }
+  .dot-n { background: var(--n); }
+
+  .phase {
+    margin-bottom: 2.5rem;
+  }
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 10px;
+    color: white;
+  }
+  .phase-header.s { background: var(--s); }
+  .phase-header.p { background: var(--p); }
+  .phase-header.i { background: var(--i); }
+  .phase-header.n { background: var(--n); }
+
+  .phase-header .tag {
+    font-size: 1.5rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .phase-header .title {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .phase-header .goal {
+    font-size: 0.8rem;
+    opacity: 0.85;
+    margin-top: 0.1rem;
+  }
+
+  .q-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+  }
+  .q-main {
+    padding: 0.9rem 1.25rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .q-intent {
+    background: #F5F4F1;
+    border-top: 1px solid var(--border);
+    padding: 0.55rem 1.25rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .q-intent strong { color: var(--text); }
+  .q-listen {
+    padding: 0.55rem 1.25rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    border-top: 1px dashed var(--border);
+  }
+  .q-listen strong { color: #C0392B; }
+
+  .border-s { border-left: 4px solid var(--s); }
+  .border-p { border-left: 4px solid var(--p); }
+  .border-i { border-left: 4px solid var(--i); }
+  .border-n { border-left: 4px solid var(--n); }
+
+  .section-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    margin: 1rem 0 0.5rem;
+  }
+
+  .bridge {
+    background: #FFF8E1;
+    border: 1px solid #F0C040;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+  }
+  .bridge h3 { font-size: 0.9rem; margin-bottom: 0.5rem; }
+
+  .opening, .closing {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+  }
+  .opening h2, .closing h2 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    border-left: 4px solid #888;
+    padding-left: 0.75rem;
+  }
+  .script {
+    background: #F0F4FF;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    font-style: italic;
+    color: #1A237E;
+    margin-top: 0.5rem;
+    line-height: 1.7;
+    font-size: 0.9rem;
+  }
+  .note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+  .red { color: #C0392B; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>SPIN ヒアリング台本 — ヤクモ家具製作所 初回商談</h1>
+  <div class="sub">2026-06-15（月）｜ 担当：寺本様｜ 流入元：futureshop紹介</div>
+</div>
+
+<div class="spin-legend">
+  <div class="legend-item"><div class="dot dot-s"></div>S：Situation（状況）</div>
+  <div class="legend-item"><div class="dot dot-p"></div>P：Problem（問題）</div>
+  <div class="legend-item"><div class="dot dot-i"></div>I：Implication（示唆）</div>
+  <div class="legend-item"><div class="dot dot-n"></div>N：Need-Payoff（解決）</div>
+</div>
+
+<!-- オープニング -->
+<div class="opening">
+  <h2>オープニング（最初の2〜3分）</h2>
+  <div class="script">
+    「本日はお時間いただきありがとうございます。<br>
+    futureshopさんのご紹介でご連絡いただいたとのことで、<br>
+    まず現状の状況をしっかり聞かせていただきたいと思います。<br>
+    お話を伺いながら、私たちが何かお役に立てるかを一緒に考えさせてください。<br>
+    最初に、今どんな状況にあるかをざっくり教えていただけますか？」
+  </div>
+  <p class="note">⚠ 最初から提案・自社紹介を始めない。「聴く側」として入る。</p>
+</div>
+
+<!-- S -->
+<div class="phase">
+  <div class="phase-header s">
+    <div class="tag">S</div>
+    <div>
+      <div class="title">Situation — 現状把握</div>
+      <div class="goal">数字と構造を把握する。事実確認なので会話しやすい。</div>
+    </div>
+  </div>
+
+  <div class="section-label">チャネル・規模</div>
+
+  <div class="q-block border-s">
+    <div class="q-main">現在のECチャネルは自社サイト（futureshop）と楽天市場が主軸ですか？法人向けも別途あるとお聞きしましたが、この3つの割合はどのくらいですか？</div>
+    <div class="q-intent"><strong>意図：</strong>楽天依存度の確認。自社EC比率が低いほど「D2C強化」の提案が刺さる。</div>
+    <div class="q-listen"><strong>聴くポイント：</strong>自社EC比率が20〜40%未満なら問題を引き出すチャンス。「法人が多い」なら単価・リピート構造が変わる。</div>
+  </div>
+
+  <div class="q-block border-s">
+    <div class="q-main">自社ECの月商のボリューム感と、月間のアクセス数はざっくりどのくらいかご存知ですか？</div>
+    <div class="q-intent"><strong>意図：</strong>CVRの推定と改善インパクトの試算材料を得る。</div>
+    <div class="q-listen"><strong>聴くポイント：</strong>「把握していない」なら計測・分析の提案への接点が生まれる。</div>
+  </div>
+
+  <div class="section-label">現状の運用</div>
+
+  <div class="q-block border-s">
+    <div class="q-main">今のfutureshop2はどのくらいの期間使っていますか？サイトの更新や商品登録は社内でされていますか？</div>
+    <div class="q-intent"><strong>意図：</strong>運用負荷の確認。社内リソースの限界が「外注依存」の根拠になる。</div>
+    <div class="q-listen"><strong>聴くポイント：</strong>「担当者1人でやってる」「更新が追いつかない」なら運用負荷を問題として引き出せる。</div>
+  </div>
+
+  <div class="q-block border-s">
+    <div class="q-main">今回、コマクリ（Commerce Creator）への移行をお考えになったのは、どのあたりがきっかけでしたか？</div>
+    <div class="q-intent"><strong>意図：</strong>移行動機の深堀り。「FSさんに勧められた」だけか、自分事として課題を感じているか。</div>
+    <div class="q-listen"><strong>聴くポイント：</strong>「デザインの自由度が上げたい」「checkout改善したい」など、自発的な課題意識があるかどうか。</div>
+  </div>
+</div>
+
+<!-- P -->
+<div class="phase">
+  <div class="phase-header p">
+    <div class="tag">P</div>
+    <div>
+      <div class="title">Problem — 問題を引き出す</div>
+      <div class="goal">顕在・潜在の不満を先方の言葉で語らせる。こちらから「問題ですよね」と言わない。</div>
+    </div>
+  </div>
+
+  <div class="section-label">サイト・ブランドの課題</div>
+
+  <div class="q-block border-p">
+    <div class="q-main">「お問い合わせのメモ」に「メーカーなのにただの販売ショップに見える」とありましたが、これはどういう場面でそう感じられましたか？</div>
+    <div class="q-intent"><strong>意図：</strong>コアの不満を先方の言葉で語らせる。こちらが決めた言葉でなく、先方の文脈を引き出す。</div>
+    <div class="q-listen"><strong>聴くポイント：</strong>「お客様から言われた」「他社サイトを見て気づいた」「担当者が言い出した」など、問題の発生源が分かる。masterwallを見た経緯も自然に出てくる。</div>
+  </div>
+
+  <div class="q-block border-p">
+    <div class="q-main">実際に今のサイトを見ていて、「ここが一番もったいないな」と感じる部分はどこですか？</div>
+    <div class="q-intent"><strong>意図：</strong>問題を具体的に言語化させる。「デザインが古い」「商品ページが弱い」「ブランドが伝わらない」などの粒度に落とす。</div>
+  </div>
+
+  <div class="section-label">楽天・チャネル構造の課題</div>
+
+  <div class="q-block border-p">
+    <div class="q-main">楽天と自社ECをご覧になって、お客様の違いを感じることはありますか？たとえば、楽天のお客様は価格で来る方が多いとか。</div>
+    <div class="q-intent"><strong>意図：</strong>楽天依存の「質的なコスト」に気づかせる。「楽天は値引き要求が多い」「レビューへの対応が大変」などが出れば次のIで深堀れる。</div>
+    <div class="q-listen"><strong>聴くポイント：</strong>楽天に不満がある発言が出たらメモしておく。Iフェーズで「楽天依存が続くとどうなるか」に繋げる。</div>
+  </div>
+
+  <div class="q-block border-p">
+    <div class="q-main">今の自社ECで、「ここが改善できたら」という不満はありますか？操作性とか、機能面とか。</div>
+    <div class="q-intent"><strong>意図：</strong>futureshop2への具体的な不満を引き出す。移行の「内発的動機」の確認。</div>
+  </div>
+</div>
+
+<!-- I -->
+<div class="phase">
+  <div class="phase-header i">
+    <div class="tag">I</div>
+    <div>
+      <div class="title">Implication — 問題の影響を深堀る</div>
+      <div class="goal">「そのままだとどうなるか」を考えさせる。痛みを大きくする。でも責めない。</div>
+    </div>
+  </div>
+
+  <div class="section-label">ブランド・価値訴求の影響</div>
+
+  <div class="q-block border-i">
+    <div class="q-main">「販売ショップに見える」状態が続くと、ヤクモさんのこだわり——無垢材・職人・島根の工房——をご存知ない新規のお客様が来た場合、どうなると思いますか？</div>
+    <div class="q-intent"><strong>意図：</strong>「価値が伝わらない = 価格競争に巻き込まれる」という影響を先方に語らせる。</div>
+    <div class="q-listen"><strong>聴くポイント：</strong>「安い家具と同じように比べられてしまう」「単価が上げにくい」などが出れば、提案の核心と合う。</div>
+  </div>
+
+  <div class="q-block border-i">
+    <div class="q-main">素材や職人へのこだわりが伝わっていないことで、価格交渉を受けたり、「もう少し安くなりませんか」と言われることはありますか？</div>
+    <div class="q-intent"><strong>意図：</strong>ブランド力の欠如が「値引き圧力」として顕在化しているかを確認。利益率の問題として直結させる。</div>
+  </div>
+
+  <div class="section-label">楽天依存・D2Cリスクの影響</div>
+
+  <div class="q-block border-i">
+    <div class="q-main">仮に楽天の手数料が上がったり、アルゴリズムが変わって売上が下がった場合、自社ECだけで補えそうですか？</div>
+    <div class="q-intent"><strong>意図：</strong>楽天依存リスクを「自分事」として考えさせる。自社ECが弱い状態の怖さを認識させる。</div>
+    <div class="q-listen"><strong>聴くポイント：</strong>「それは怖い」「正直難しい」なら、D2C強化の必要性の認識が高まっている。</div>
+  </div>
+
+  <div class="q-block border-i">
+    <div class="q-main">今のサイトのままでいくと、masterwalのような「世界観が伝わるブランドEC」との差は広がっていくと思いますか？</div>
+    <div class="q-intent"><strong>意図：</strong>先方が参考サイトとして挙げたmasterwalを使い、「差が広がる」という将来への危機感を引き出す。</div>
+    <div class="q-listen"><strong>聴くポイント：</strong>「そうなんですよね」なら、解決策への準備が整った合図。</div>
+  </div>
+</div>
+
+<!-- N -->
+<div class="phase">
+  <div class="phase-header n">
+    <div class="tag">N</div>
+    <div>
+      <div class="title">Need-Payoff — 解決の価値を先方に語らせる</div>
+      <div class="goal">「解決したらどうなるか」を先方の言葉で引き出す。こちらが「こんなに良くなります」と言わない。</div>
+    </div>
+  </div>
+
+  <div class="q-block border-n">
+    <div class="q-main">もし職人さんのストーリーや素材へのこだわりが、サイトを見るだけでちゃんと伝わるようになったら、どんな変化を期待されますか？</div>
+    <div class="q-intent"><strong>意図：</strong>「ブランドが伝わる = 何が変わるか」を先方の言葉で語らせる。</div>
+    <div class="q-listen"><strong>聴くポイント：</strong>「値引き交渉が減る」「自社ECの比率が上がる」「お客様の満足度が上がる」など、具体的な期待が出れば提案のゴールが明確になる。</div>
+  </div>
+
+  <div class="q-block border-n">
+    <div class="q-main">masterwalさんのような、ブランドサイトとECが一体になったサイトになったとしたら、事業としてどんな可能性が広がると思いますか？</div>
+    <div class="q-intent"><strong>意図：</strong>先方自身に「成功したらどうなるか」を語らせる。これが提案のベースラインになる。</div>
+  </div>
+
+  <div class="q-block border-n">
+    <div class="q-main">今回の取り組みが成功して、1〜2年後にどんな状態になっていれば「やってよかった」と思えますか？</div>
+    <div class="q-intent"><strong>意図：</strong>成功の定義を先方の言葉で定義させる。KPIの合意形成の起点。</div>
+    <div class="q-listen"><strong>聴くポイント：</strong>「自社ECの売上比率が楽天を超えたい」「全国に名前を知ってほしい」「単価を上げたい」などの具体的な野望が出れば、提案の軸が定まる。</div>
+  </div>
+
+  <div class="q-block border-n">
+    <div class="q-main">もし今回のリニューアルで、撮影——工房の空気感や職人の手、素材のテクスチャを写した写真——も一緒に整えられるとしたら、それはブランド表現として重要ですか？</div>
+    <div class="q-intent"><strong>意図：</strong>撮影提案へのアレルギーがないか確認しつつ、撮影の必要性を先方に認識させる。</div>
+    <div class="q-listen"><strong>聴くポイント：</strong>「それは絶対必要です」なら撮影込みのプランBを提示しやすくなる。「島根まで来てもらえるんですか？」なら差別化成立。</div>
+  </div>
+</div>
+
+<!-- ブリッジ -->
+<div class="bridge">
+  <h3>🔀 ヒアリングから提案へのブリッジ（SPINの後）</h3>
+  <p>ヒアリングが一通り終わったら、以下の流れで提案へ移行する：</p>
+  <br>
+  <p><strong>要約して確認する：</strong><br>
+  「整理させてください。今は ____（課題）があって、それによって ____（影響）が起きている。理想的には ____（なりたい状態）になりたい、という理解で合っていますか？」</p>
+  <br>
+  <p><strong>提案の許可を取る：</strong><br>
+  「実は私たちは同じような課題を抱えていたメーカーさんのサイト統合をやったことがあって、少し事例をご紹介してもよいですか？」</p>
+  <br>
+  <p class="red">⚠ 「最初に会社紹介をしてもいいですか」は NG。ニーズが確認できた後に、ソリューションとして話す。</p>
+</div>
+
+<!-- クロージング -->
+<div class="closing" style="margin-top: 2rem;">
+  <h2>商談クロージング（最後5分）</h2>
+  <div class="script">
+    「本日お話を聞いていて、今ヤクモさんが持っているブランドの資産——職人・素材・工房——は、<br>
+    正直まだサイトに全然出せていない状態だと思いました。<br>
+    それを出せるようにする、というのが私たちが一番得意なことなので、<br>
+    一度提案書を作って持ってきてもいいですか？<br>
+    費用感も含めていくつかパターンを出しますので、その上でご判断いただければと思います。」
+  </div>
+  <br>
+  <p><strong>確認事項（忘れずに）</strong></p>
+  <ul style="margin-top: 0.5rem; font-size: 0.9rem;">
+    <li>意思決定のプロセス：寺本様が最終承認者か、社内稟議が必要かを確認する</li>
+    <li>競合状況：「他社にも声をかけていますか？」と直接聞く</li>
+    <li>希望のスケジュール：「もしやるとしたらいつ頃のリリースを考えていますか？」</li>
+    <li>次のアクション：「提案書を○日にお送りして、○日以降にまたご説明できますか？」で日程を押さえる</li>
+  </ul>
+</div>
+
+<div style="text-align:center; margin-top: 2.5rem; color: var(--muted); font-size: 0.8rem;">
+  Artpeace Internal Use Only — 2026-06-15
+</div>
+</body>
+</html>

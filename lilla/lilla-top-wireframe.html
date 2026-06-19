@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lilla - 心と魂のセレクトストア（リニューアル案）</title>
+  <style>
+    /* ───────────────────────────────
+       リセット & 基本設定
+    ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* ── ゴールド（ロゴ・区切り・ラベル） ── */
+      --gold:          #C9A96E;
+      --gold-light:    #E8D5B0;
+      --gold-pale:     #F7F1E8;
+
+      /* ── ソフトローズ（メインCTA・バッジ） ── */
+      --rose:          #DDB8BC;   /* 少し淡く調整 */
+      --rose-light:    #EDCDD0;
+      --rose-pale:     #FBF3F3;   /* セクション背景用 */
+      --rose-deep:     #C49A9E;   /* ホバー */
+
+      /* ── スモーキーブルー（サブアクセント・差し色） ── */
+      --blue:          #9BBCD0;
+      --blue-light:    #BDD4E2;
+      --blue-pale:     #EDF5FA;   /* セクション背景用 */
+      --blue-deep:     #7299B0;   /* ホバー */
+
+      /* ── ベース ── */
+      --white:         #FDFCFB;   /* ほんのり温かみのある白 */
+      --ivory:         #F7F3EE;   /* アイボリー（サブ背景） */
+
+      /* ── テキスト（コントラスト重視・元と同じ）── */
+      --text-dark:     #2C2C2C;
+      --text-mid:      #5A5A5A;
+      --text-light:    #8A8A8A;
+
+      /* ── ボーダー ── */
+      --border:        #E8E0D8;
+
+      /* ── 共通 ── */
+      --radius-sm:   8px;
+      --radius-md:   16px;
+      --radius-lg:   24px;
+      --shadow-sm:   0 2px 12px rgba(0,0,0,0.06);
+      --shadow-md:   0 6px 28px rgba(0,0,0,0.10);
+      --transition:  0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Georgia', serif;
+      background: var(--white);
+      color: var(--text-dark);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      font-size: clamp(22px, 3.5vw, 30px);
+      font-weight: 400;
+      text-align: center;
+      letter-spacing: 0.12em;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--text-mid);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      margin-bottom: 48px;
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      margin: 16px auto 40px;
+    }
+
+    /* ───────────────────────────────
+       ボタン
+    ─────────────────────────────── */
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid transparent;
+      font-family: inherit;
+    }
+
+    /* スクショのソフトローズボタンを再現 */
+    .btn-primary {
+      background: var(--rose);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 20px rgba(212,164,168,0.40);
+      border-radius: 40px;
+    }
+    .btn-primary:hover {
+      background: var(--rose-deep);
+      box-shadow: 0 6px 24px rgba(212,164,168,0.50);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-mid);
+      border-color: var(--border);
+      border-radius: 40px;
+    }
+    .btn-outline:hover { border-color: var(--rose-light); color: var(--rose); }
+
+    .btn-white {
+      background: rgba(255,255,255,0.90);
+      color: var(--text-dark);
+      border-color: rgba(255,255,255,0.7);
+      backdrop-filter: blur(4px);
+    }
+    .btn-white:hover { background: #fff; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-mid);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--rose-light); color: var(--rose); }
+
+    /* ───────────────────────────────
+       ヘッダー / ナビ
+    ─────────────────────────────── */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(253,251,249,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .logo {
+      font-size: 22px;
+      letter-spacing: 0.3em;
+      color: var(--text-dark);
+    }
+
+    .logo span {
+      display: block;
+      font-size: 8px;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--text-mid);
+      transition: var(--transition);
+    }
+    .nav-links a:hover { color: var(--rose); }
+
+    .header-icons {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .header-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--ivory);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 14px;
+    }
+    .header-icon:hover { background: var(--rose-pale); }
+
+    .nav-badge {
+      background: var(--gold);
+      color: #fff;
+      font-size: 9px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    /* モバイルメニュー */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--text-dark);
+      border-radius: 2px;
+    }
+
+    /* ───────────────────────────────
+       Section 1: ファーストビュー
+    ─────────────────────────────── */
+    /* FV：白ベース + ごく淡いローズ＆ブルーの光 */
+    .fv {
+      min-height: 92vh;
+      background: linear-gradient(160deg, #FBF6F4 0%, #F8FBFD 50%, #FDF8F6 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fv::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(155,188,208,0.18) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 55% at 12% 78%, rgba(212,164,168,0.14) 0%, transparent 65%);
+    }
+
+    /* 装飾円：白い光感 */
+    .fv-circle { position: absolute; border-radius: 50%; }
+    .fv-circle-1 {
+      width: 560px; height: 560px;
+      top: -130px; right: -110px;
+      background: radial-gradient(circle, rgba(155,188,208,0.16) 0%, transparent 68%);
+    }
+    .fv-circle-2 {
+      width: 380px; height: 380px;
+      bottom: -80px; left: -80px;
+      background: radial-gradient(circle, rgba(212,164,168,0.14) 0%, transparent 68%);
+    }
+    .fv-circle-3 {
+      width: 280px; height: 280px;
+      top: 30%; right: 18%;
+      background: radial-gradient(circle, rgba(255,255,255,0.55) 0%, transparent 70%);
+    }
+
+    .fv-content {
+      position: relative;
+      z-index: 2;
+      padding: 60px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .fv-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .fv-title {
+      font-size: clamp(42px, 7vw, 80px);
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      line-height: 1.15;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+
+    .fv-tagline {
+      font-size: clamp(14px, 2vw, 18px);
+      color: var(--text-mid);
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+      font-weight: 400;
+    }
+
+    .fv-lead {
+      font-size: 13px;
+      color: var(--text-light);
+      line-height: 2;
+      max-width: 480px;
+      margin-bottom: 44px;
+    }
+
+    .fv-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .fv-scroll {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--text-light);
+      z-index: 2;
+    }
+    .fv-scroll::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold-light), transparent);
+      margin: 8px auto 0;
+      animation: scrollLine 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%   { transform: scaleY(0); transform-origin: top; opacity: 0; }
+      40%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      80%  { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+      100% { transform: scaleY(0); opacity: 0; }
+    }
+
+    /* FV 右側の装飾テキスト */
+    .fv-decoration {
+      position: absolute;
+      right: 48px;
+      top: 50%;
+      transform: translateY(-50%);
+      text-align: right;
+      z-index: 2;
+      display: none;
+    }
+
+    .fv-quote {
+      font-size: 13px;
+      color: var(--text-light);
+      line-height: 2.2;
+      letter-spacing: 0.05em;
+      border-left: 2px solid var(--gold-light);
+      padding-left: 20px;
+      text-align: left;
+    }
+
+    /* ───────────────────────────────
+       Section 2: Lillaとは
+    ─────────────────────────────── */
+    .about {
+      background: var(--ivory);
+      text-align: center;
+    }
+
+    .about-text {
+      max-width: 580px;
+      margin: 0 auto 24px;
+      color: var(--text-mid);
+      font-size: 15px;
+      line-height: 2;
+    }
+
+    .about-notice {
+      display: inline-block;
+      background: var(--rose-pale);
+      border: 1px solid var(--rose-light);
+      border-radius: var(--radius-md);
+      padding: 16px 32px;
+      font-size: 13px;
+      color: var(--text-mid);
+      letter-spacing: 0.06em;
+    }
+
+    /* ───────────────────────────────
+       Section 3: あなたに合う入口
+    ─────────────────────────────── */
+    .entrance { background: var(--white); }
+
+    .entrance-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .entrance-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      background: var(--white);
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .entrance-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--rose-light), var(--gold-light), var(--blue-light));
+      transform: scaleX(0);
+      transition: var(--transition);
+    }
+
+    .entrance-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+    .entrance-card:hover::before { transform: scaleX(1); }
+
+    .entrance-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+
+    .entrance-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .entrance-heading {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .entrance-products {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    .entrance-link {
+      font-size: 12px;
+      color: var(--rose);
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .entrance-link::after { content: '→'; transition: var(--transition); }
+    .entrance-card:hover .entrance-link::after { transform: translateX(4px); }
+
+    /* ───────────────────────────────
+       Section 4: 今月のおすすめ
+    ─────────────────────────────── */
+    /* 今月のおすすめ：ごく淡いローズ背景でメリハリ */
+    .featured {
+      background: var(--rose-pale);
+    }
+
+    .featured-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .featured-img {
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, var(--blue-light), var(--rose-light));
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      box-shadow: var(--shadow-md);
+    }
+
+    .featured-badge {
+      display: inline-block;
+      background: var(--rose);
+      color: #fff;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .featured-title {
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 400;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .featured-desc {
+      color: var(--text-mid);
+      font-size: 14px;
+      line-height: 2;
+      margin-bottom: 28px;
+    }
+
+    .featured-meta {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 28px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .featured-meta-item { font-size: 13px; color: var(--text-mid); }
+    .featured-meta-item strong { display: block; font-size: 18px; color: var(--text-dark); font-weight: 400; }
+
+    .featured-btns { display: flex; gap: 12px; }
+
+    /* ───────────────────────────────
+       Section 5: 商品カテゴリ
+    ─────────────────────────────── */
+    .products { background: var(--white); }
+
+    .category-section { margin-bottom: 56px; }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .category-icon { font-size: 18px; }
+
+    .category-name {
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      color: var(--text-mid);
+    }
+
+    .category-name-ja {
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--text-dark);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--white);
+      transition: var(--transition);
+    }
+    .product-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .product-img {
+      aspect-ratio: 4/3;
+      background: var(--ivory);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-light);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      position: relative;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--rose);
+      color: #fff;
+      font-size: 9px;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .product-badge-member {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .product-body {
+      padding: 18px 16px;
+    }
+
+    .product-cat {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .product-name {
+      font-size: 14px;
+      font-weight: 400;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .product-copy {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-bottom: 12px;
+      line-height: 1.7;
+    }
+
+    .product-price {
+      font-size: 16px;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+
+    .product-price small {
+      font-size: 11px;
+      color: var(--text-light);
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .product-btn {
+      flex: 1;
+      padding: 9px 0;
+      border-radius: 6px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-family: inherit;
+    }
+    .product-btn:hover { border-color: var(--rose-light); color: var(--rose); }
+    .product-btn.primary {
+      background: var(--rose);
+      color: #fff;
+      border-color: transparent;
+    }
+    .product-btn.primary:hover { background: var(--rose-deep); }
+
+    /* ───────────────────────────────
+       Section 6: 本の導線
+    ─────────────────────────────── */
+    .book-section {
+      background: var(--greige);
+    }
+
+    .book-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .book-img {
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, var(--blue-light), var(--rose-light));
+      border-radius: var(--radius-md);
+      box-shadow: 8px 8px 40px rgba(0,0,0,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: #fff;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      gap: 8px;
+    }
+
+    .book-img-title {
+      font-size: 13px;
+      text-align: center;
+      padding: 0 20px;
+      line-height: 1.8;
+    }
+
+    .book-label {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .book-title {
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 400;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .book-desc {
+      color: var(--text-mid);
+      font-size: 14px;
+      line-height: 2;
+      margin-bottom: 32px;
+    }
+
+    .book-quote {
+      border-left: 2px solid var(--rose-light);
+      padding-left: 20px;
+      color: var(--text-mid);
+      font-size: 14px;
+      font-style: italic;
+      margin-bottom: 32px;
+      line-height: 2;
+    }
+
+    .book-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* ───────────────────────────────
+       Section 7: 羅針盤
+    ─────────────────────────────── */
+    .compass-section {
+      background: linear-gradient(135deg, #1E3048 0%, #283C52 50%, #281E40 100%);
+      color: #fff;
+    }
+
+    .compass-section .section-title { color: #fff; }
+    .compass-section .divider { background: var(--gold-light); }
+
+    .compass-inner {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .compass-label {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .compass-title {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 300;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      letter-spacing: 0.05em;
+    }
+
+    .compass-desc {
+      color: rgba(255,255,255,0.6);
+      font-size: 13px;
+      line-height: 2.2;
+      margin-bottom: 32px;
+    }
+
+    .compass-elements {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .compass-tag {
+      padding: 6px 16px;
+      border: 1px solid rgba(155,188,208,0.30);
+      border-radius: 20px;
+      font-size: 11px;
+      color: rgba(189,212,226,0.90);
+      letter-spacing: 0.1em;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .compass-meta {
+      padding: 24px 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      gap: 32px;
+      margin-bottom: 28px;
+    }
+
+    .compass-meta-item small {
+      display: block;
+      font-size: 10px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .compass-meta-item strong {
+      font-size: 18px;
+      font-weight: 300;
+      color: #fff;
+    }
+
+    .compass-btns { display: flex; gap: 12px; }
+
+    .btn-gold {
+      background: var(--rose);
+      color: #fff;
+      border: 1px solid transparent;
+      box-shadow: 0 4px 20px rgba(212,164,168,0.45);
+    }
+    .btn-gold:hover { background: var(--rose-deep); }
+
+    .btn-outline-white {
+      background: transparent;
+      color: rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .btn-outline-white:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* 羅針盤 ビジュアル */
+    .compass-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .compass-circle {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 1px solid rgba(174,202,219,0.30);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .compass-circle::before {
+      content: '';
+      position: absolute;
+      inset: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(206,195,227,0.22);
+    }
+
+    .compass-circle::after {
+      content: '';
+      position: absolute;
+      inset: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(221,187,206,0.18);
+    }
+
+    .compass-center {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(163,148,192,0.30), rgba(174,202,219,0.10), rgba(163,148,192,0) 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      z-index: 1;
+    }
+
+    /* ───────────────────────────────
+       Section 8: オンラインサロン
+    ─────────────────────────────── */
+    .salon-section { background: var(--greige); }
+
+    .salon-inner {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 60px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .salon-label {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .salon-title {
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 400;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .salon-desc {
+      color: var(--text-mid);
+      font-size: 13px;
+      line-height: 2;
+      margin-bottom: 24px;
+    }
+
+    .salon-checklist {
+      list-style: none;
+      margin-bottom: 28px;
+    }
+
+    .salon-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-mid);
+      margin-bottom: 10px;
+    }
+
+    .salon-checklist li::before {
+      content: '✓';
+      color: var(--rose);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .salon-price-block {
+      background: var(--rose-pale);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      text-align: center;
+    }
+
+    .salon-price-label {
+      font-size: 11px;
+      color: var(--text-light);
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+
+    .salon-price {
+      font-size: 36px;
+      font-weight: 300;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .salon-price small {
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    .salon-period {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-bottom: 24px;
+    }
+
+    .salon-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .salon-btn-full {
+      display: block;
+      padding: 14px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 13px;
+      font-family: inherit;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    /* ───────────────────────────────
+       Section 9: 千晴について
+    ─────────────────────────────── */
+    .profile-section { background: var(--white); }
+
+    .profile-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .profile-img {
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, var(--blue-bg), var(--rose-pale), var(--accent-pale));
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-light);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      box-shadow: var(--shadow-md);
+    }
+
+    .profile-label {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .profile-name {
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .profile-kana {
+      font-size: 12px;
+      color: var(--text-light);
+      letter-spacing: 0.15em;
+      margin-bottom: 24px;
+    }
+
+    .profile-desc {
+      color: var(--text-mid);
+      font-size: 14px;
+      line-height: 2;
+      margin-bottom: 20px;
+    }
+
+    .profile-skills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .profile-skill-tag {
+      padding: 5px 14px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 11px;
+      color: var(--text-mid);
+    }
+
+    /* ───────────────────────────────
+       Section 10: お客様の声
+    ─────────────────────────────── */
+    /* 声セクション：スモーキーブルーで差し色・メリハリ */
+    .voices { background: var(--blue-pale); }
+
+    .voices-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .voice-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .voice-stars {
+      color: var(--rose);
+      font-size: 13px;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+
+    .voice-text {
+      font-size: 13px;
+      color: var(--text-mid);
+      line-height: 2;
+      margin-bottom: 16px;
+    }
+
+    .voice-product {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .voice-author {
+      font-size: 11px;
+      color: var(--text-light);
+    }
+
+    /* ───────────────────────────────
+       Section 11: FAQ
+    ─────────────────────────────── */
+    .faq-section { background: var(--ivory); }
+
+    .faq-list { max-width: 720px; margin: 0 auto; }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-q {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      font-size: 14px;
+      color: var(--text-dark);
+      cursor: pointer;
+      text-align: left;
+      background: none;
+      border: none;
+      font-family: inherit;
+      letter-spacing: 0.04em;
+      gap: 16px;
+    }
+
+    .faq-q-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--rose-pale);
+      color: var(--rose);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .faq-item.open .faq-q-icon {
+      background: var(--rose);
+      color: #fff;
+      transform: rotate(45deg);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      font-size: 13px;
+      color: var(--text-mid);
+      line-height: 2;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding-bottom: 20px;
+    }
+
+    /* ───────────────────────────────
+       Section 12: 最後のCTA
+    ─────────────────────────────── */
+    .final-cta {
+      background: linear-gradient(160deg, #1E3048 0%, #281E3E 50%, #1E2C42 100%);
+      text-align: center;
+      color: #fff;
+      padding: 100px 24px;
+    }
+
+    .final-cta-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .final-cta-title {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+
+    .final-cta-sub {
+      color: rgba(255,255,255,0.5);
+      font-size: 14px;
+      margin-bottom: 44px;
+    }
+
+    .final-cta-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ───────────────────────────────
+       フッター
+    ─────────────────────────────── */
+    .footer {
+      background: var(--ivory);
+      color: var(--text-light);
+      border-top: 1px solid var(--border);
+      padding: 48px 24px 32px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-size: 20px;
+      letter-spacing: 0.3em;
+      color: var(--text-mid);
+      margin-bottom: 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .footer-links a {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--text-light);
+      transition: var(--transition);
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-copy {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 8px;
+    }
+
+    /* ───────────────────────────────
+       ページラベル（ワイヤーフレーム用注釈）
+    ─────────────────────────────── */
+    .section-label {
+      position: relative;
+    }
+    .section-label::before {
+      content: attr(data-label);
+      position: absolute;
+      top: 8px;
+      right: 16px;
+      font-size: 10px;
+      font-family: 'Courier New', monospace;
+      color: rgba(201,169,110,0.4);
+      letter-spacing: 0.1em;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* ───────────────────────────────
+       レスポンシブ
+    ─────────────────────────────── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .fv-decoration { display: none; }
+
+      .entrance-grid { grid-template-columns: 1fr 1fr; }
+      .featured-inner { grid-template-columns: 1fr; gap: 32px; }
+      .featured-img { aspect-ratio: 16/9; }
+      .book-inner { grid-template-columns: 1fr; gap: 40px; }
+      .book-img { aspect-ratio: 4/3; }
+      .compass-inner { grid-template-columns: 1fr; gap: 48px; }
+      .compass-visual { display: none; }
+      .salon-inner { grid-template-columns: 1fr; padding: 40px 28px; }
+      .profile-inner { grid-template-columns: 1fr; gap: 40px; }
+      .profile-img { aspect-ratio: 4/3; }
+      .voices-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .section { padding: 56px 0; }
+      .entrance-grid { grid-template-columns: 1fr; }
+      .fv-buttons { flex-direction: column; }
+      .fv-buttons .btn { text-align: center; }
+      .compass-btns { flex-direction: column; }
+      .book-btns { flex-direction: column; }
+      .featured-btns { flex-direction: column; }
+      .final-cta-btns { flex-direction: column; align-items: center; }
+      .product-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* スムーズ表示のアニメーション */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.8s ease both; }
+  </style>
+</head>
+<body>
+
+<!-- ===========================
+     ヘッダー / ナビゲーション
+=========================== -->
+<header class="header">
+  <div class="header-inner">
+    <a href="/" class="logo">
+      Lilla
+      <span>心と魂のセレクトストア</span>
+    </a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#entrance">はじめての方へ</a></li>
+        <li><a href="#products">商品一覧</a></li>
+        <li><a href="#salon">オンラインサロン</a></li>
+        <li><a href="#profile">千晴について</a></li>
+        <li><a href="#faq">ご利用ガイド</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+      </ul>
+    </nav>
+
+    <div style="display:flex;align-items:center;gap:16px;">
+      <div class="header-icons">
+        <div class="header-icon" title="アカウント">👤</div>
+        <div class="header-icon" title="カート">🛒</div>
+      </div>
+      <div class="hamburger" title="メニュー">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<!-- ===========================
+     Section 1: ファーストビュー
+=========================== -->
+<section class="fv section-label" data-label="Section 01 — FIRST VIEW">
+  <div class="fv-circle fv-circle-1"></div>
+  <div class="fv-circle fv-circle-2"></div>
+  <div class="fv-circle fv-circle-3"></div>
+
+  <div class="fv-content container">
+    <div style="max-width:600px;">
+      <p class="fv-eyebrow">心と魂のセレクトストア</p>
+      <h1 class="fv-title">Lilla</h1>
+      <p class="fv-tagline">本来の自分に戻るための、心と魂のセレクトストア</p>
+      <p class="fv-lead">
+        "整う"は、外から足すことじゃなくて、内側に戻ること。<br>
+        本・レポート・講座・セッション・サロンを通して、<br>
+        あなたのCOREMINDへ戻る入口をお届けします。
+      </p>
+      <div class="fv-buttons">
+        <a href="#products" class="btn btn-primary">商品を見る</a>
+        <a href="#salon" class="btn btn-outline">オンラインサロン</a>
+        <a href="#entrance" class="btn btn-ghost">はじめての方へ</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="fv-scroll">SCROLL</div>
+</section>
+
+
+<!-- ===========================
+     Section 2: Lillaとは
+=========================== -->
+<section class="section about section-label" data-label="Section 02 — ABOUT">
+  <div class="container">
+    <h2 class="section-title">Lilla とは</h2>
+    <div class="divider"></div>
+
+    <p class="about-text">
+      Lillaは、千晴が大切にしている<br>
+      「COREMIND＝魂の本音」に戻るための場所です。<br><br>
+      読む、受け取る、学ぶ、整える、つながる。<br>
+      その時のあなたに必要な入口から、無理なく選んでください。
+    </p>
+
+    <div style="text-align:center;">
+      <div class="about-notice">
+        ✦ &ensp;オンラインサロンだけでなく、どなたでもご購入いただける商品・サービスがあります&ensp; ✦
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================
+     Section 3: あなたに合う入口
+=========================== -->
+<section class="section entrance section-label" id="entrance" data-label="Section 03 — ENTRANCE">
+  <div class="container">
+    <p class="section-sub" style="font-size:11px;letter-spacing:0.2em;">FOR FIRST TIME VISITORS</p>
+    <h2 class="section-title">今のあなたには、どの入口が必要ですか？</h2>
+    <div class="divider"></div>
+
+    <div class="entrance-grid">
+
+      <div class="entrance-card">
+        <div class="entrance-icon">📖</div>
+        <div class="entrance-label">READ</div>
+        <h3 class="entrance-heading">まずは自分に戻る<br>きっかけが欲しい</h3>
+        <p class="entrance-products">本・ミニPDF・ワーク</p>
+        <span class="entrance-link">詳しく見る</span>
+      </div>
+
+      <div class="entrance-card">
+        <div class="entrance-icon">🗺️</div>
+        <div class="entrance-label">KNOW</div>
+        <h3 class="entrance-heading">今の自分の流れや<br>人生の現在地を知りたい</h3>
+        <p class="entrance-products">人生の統合羅針盤</p>
+        <span class="entrance-link">詳しく見る</span>
+      </div>
+
+      <div class="entrance-card">
+        <div class="entrance-icon">💬</div>
+        <div class="entrance-label">SUPPORT</div>
+        <h3 class="entrance-heading">すぐに相談したい<br>整えたい</h3>
+        <p class="entrance-products">特急サポート／単発セッション</p>
+        <span class="entrance-link">詳しく見る</span>
+      </div>
+
+      <div class="entrance-card">
+        <div class="entrance-icon">🌱</div>
+        <div class="entrance-label">LEARN</div>
+        <h3 class="entrance-heading">自分でも読める<br>扱えるようになりたい</h3>
+        <p class="entrance-products">マヤ暦講座 / カード×ペンデュラム講座<br>インマインド講座</p>
+        <span class="entrance-link">詳しく見る</span>
+      </div>
+
+      <div class="entrance-card">
+        <div class="entrance-icon">🕊️</div>
+        <div class="entrance-label">CONNECT</div>
+        <h3 class="entrance-heading">継続的に千晴の<br>世界観に触れたい</h3>
+        <p class="entrance-products">オンラインサロン Lilla<br>月額 ¥3,000</p>
+        <span class="entrance-link">詳しく見る</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================
+     Section 4: 今月のおすすめ
+=========================== -->
+<section class="section featured section-label" data-label="Section 04 — FEATURED">
+  <div class="container">
+    <div class="featured-inner">
+      <div class="featured-img">
+        <span style="font-size:11px;letter-spacing:0.1em;color:#8A7050;">商品画像</span>
+      </div>
+      <div>
+        <span class="featured-badge">🌙 今月のおすすめ</span>
+        <h2 class="featured-title">人生の統合羅針盤</h2>
+        <p class="featured-desc">
+          今のあなたの現在地を知りたい方へ。<br>
+          未来を当てる占いではなく、人生の流れと構造を整えるための<br>
+          個人専用レポートです。
+        </p>
+        <div class="featured-meta">
+          <div class="featured-meta-item">
+            <small>価格</small>
+            <strong>¥15,000<span style="font-size:13px;font-weight:300;">（税込）</span></strong>
+          </div>
+          <div class="featured-meta-item">
+            <small>納期</small>
+            <strong>約3日</strong>
+          </div>
+          <div class="featured-meta-item">
+            <small>形式</small>
+            <strong>PDF納品</strong>
+          </div>
+        </div>
+        <div class="featured-btns">
+          <a href="#" class="btn btn-primary">申し込む</a>
+          <a href="#" class="btn btn-outline">詳しく見る</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================
+     Section 5: 商品カテゴリ一覧
+=========================== -->
+<section class="section products section-label" id="products" data-label="Section 05 — PRODUCTS">
+  <div class="container">
+    <p class="section-sub" style="font-size:11px;letter-spacing:0.2em;">SHOP ALL</p>
+    <h2 class="section-title">商品・サービスを選ぶ</h2>
+    <div class="divider"></div>
+
+    <!-- 読む -->
+    <div class="category-section">
+      <div class="category-header">
+        <span class="category-icon">📖</span>
+        <div>
+          <span class="category-name">READ &nbsp;/&nbsp;</span>
+          <span class="category-name-ja">読む</span>
+        </div>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-img">
+            <span class="product-badge">本</span>
+            商品画像
+          </div>
+          <div class="product-body">
+            <div class="product-cat">READ / 本</div>
+            <div class="product-name">猫が教えてくれた、<br>人生の戻り方</div>
+            <div class="product-copy">変わるための本ではなく、<br>"もう戻っていいんだ"と気づく物語</div>
+            <div class="product-price">¥1,650 <small>（税込）</small></div>
+            <div class="product-actions">
+              <button class="product-btn">詳しく見る</button>
+              <button class="product-btn primary">Amazonへ</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">
+            <span class="product-badge">PDF</span>
+            商品画像
+          </div>
+          <div class="product-body">
+            <div class="product-cat">READ / PDF教材</div>
+            <div class="product-name">PDF教材・ワークシート</div>
+            <div class="product-copy">自分のペースで読んで、<br>内側を整えるためのワーク</div>
+            <div class="product-price">¥○,○○○ <small>（税込）</small></div>
+            <div class="product-actions">
+              <button class="product-btn">詳しく見る</button>
+              <button class="product-btn primary">購入する</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 整える -->
+    <div class="category-section">
+      <div class="category-header">
+        <span class="category-icon">🌀</span>
+        <div>
+          <span class="category-name">ALIGN &nbsp;/&nbsp;</span>
+          <span class="category-name-ja">整える</span>
+        </div>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-img">
+            <span class="product-badge">人気</span>
+            商品画像
+          </div>
+          <div class="product-body">
+            <div class="product-cat">ALIGN / レポート</div>
+            <div class="product-name">人生の統合羅針盤</div>
+            <div class="product-copy">ガイアコード・九気・千晴リーディングによる個人専用レポート</div>
+            <div class="product-price">¥15,000 <small>（税込）</small></div>
+            <div class="product-actions">
+              <button class="product-btn">詳しく見る</button>
+              <button class="product-btn primary">申し込む</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">
+            商品画像
+          </div>
+          <div class="product-body">
+            <div class="product-cat">ALIGN / サポート</div>
+            <div class="product-name">特急サポート</div>
+            <div class="product-copy">優先的に個別対応。急ぎで整えたい方へ</div>
+            <div class="product-price">¥5,000 <small>（税込）</small></div>
+            <div class="product-actions">
+              <button class="product-btn">詳しく見る</button>
+              <button class="product-btn primary">申し込む</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">
+            商品画像
+          </div>
+          <div class="product-body">
+            <div class="product-cat">ALIGN / セッション</div>
+            <div class="product-name">単発セッション</div>
+            <div class="product-copy">千晴と直接話して、今の自分を整える</div>
+            <div class="product-price">¥○○,○○○ <small>（税込）</small></div>
+            <div class="product-actions">
+              <button class="product-btn">詳しく見る</button>
+              <button class="product-btn primary">申し込む</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 学ぶ -->
+    <div class="category-section">
+      <div class="category-header">
+        <span class="category-icon">🌱</span>
+        <div>
+          <span class="category-name">LEARN &nbsp;/&nbsp;</span>
+          <span class="category-name-ja">学ぶ</span>
+        </div>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-img">商品画像</div>
+          <div class="product-body">
+            <div class="product-cat">LEARN / 講座</div>
+            <div class="product-name">マヤ暦講座</div>
+            <div class="product-copy">マヤ暦を自分で読めるようになる</div>
+            <div class="product-price">¥○○,○○○ <small>（税込）</small></div>
+            <div class="product-actions">
+              <button class="product-btn">詳しく見る</button>
+              <button class="product-btn primary">申し込む</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">商品画像</div>
+          <div class="product-body">
+            <div class="product-cat">LEARN / 講座</div>
+            <div class="product-name">カード×ペンデュラム講座</div>
+            <div class="product-copy">カードとペンデュラムを使いこなす</div>
+            <div class="product-price">¥○○,○○○ <small>（税込）</small></div>
+            <div class="product-actions">
+              <button class="product-btn">詳しく見る</button>
+              <button class="product-btn primary">申し込む</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">商品画像</div>
+          <div class="product-body">
+            <div class="product-cat">LEARN / 講座</div>
+            <div class="product-name">インマインド講座</div>
+            <div class="product-copy">潜在意識と向き合うための実践講座</div>
+            <div class="product-price">¥○○,○○○ <small>（税込）</small></div>
+            <div class="product-actions">
+              <button class="product-btn">詳しく見る</button>
+              <button class="product-btn primary">申し込む</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 身につける -->
+    <div class="category-section">
+      <div class="category-header">
+        <span class="category-icon">💎</span>
+        <div>
+          <span class="category-name">WEAR &nbsp;/&nbsp;</span>
+          <span class="category-name-ja">身につける・取り入れる</span>
+        </div>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-img">
+            <span class="product-badge product-badge-member">会員特典あり</span>
+            商品画像
+          </div>
+          <div class="product-body">
+            <div class="product-cat">WEAR / 健康</div>
+            <div class="product-name">フルボ酸</div>
+            <div class="product-copy">日々の暮らしに取り入れる<br>天然由来の栄養成分</div>
+            <div class="product-price">¥○,○○○ <small>（税込）</small></div>
+            <div class="product-actions">
+              <button class="product-btn">詳しく見る</button>
+              <button class="product-btn primary">購入する</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">商品画像</div>
+          <div class="product-body">
+            <div class="product-cat">WEAR / アクセサリー</div>
+            <div class="product-name">完全オーダー<br>エネルギーブレス</div>
+            <div class="product-copy">カウンセリング後に個別制作。<br>あなただけの一点もの</div>
+            <div class="product-price">要お見積り</div>
+            <div class="product-actions">
+              <button class="product-btn">詳しく見る</button>
+              <button class="product-btn primary">相談する</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===========================
+     Section 6: 本の導線
+=========================== -->
+<section class="section book-section section-label" data-label="Section 06 — BOOK">
+  <div class="container">
+    <div class="book-inner">
+      <div class="book-img">
+        <div class="book-img-title">
+          猫が教えてくれた、<br>人生の戻り方
+        </div>
+        <div style="font-size:10px;color:#A09080;letter-spacing:0.1em;">千晴 著</div>
+      </div>
+      <div>
+        <p class="book-label">BOOK</p>
+        <h2 class="book-title">まずは物語から、<br>本来の自分に戻る。</h2>
+        <blockquote class="book-quote">
+          変わるための本ではなく、<br>
+          "もう戻っていいんだ"と思い出すための物語です。
+        </blockquote>
+        <p class="book-desc">
+          難しいことは何もない。<br>
+          一匹の猫が教えてくれる、心がふっと軽くなる物語。<br>
+          千晴の世界観に触れる、最初の一冊です。
+        </p>
+        <div class="book-btns">
+          <a href="#" class="btn btn-primary">Amazonで購入する</a>
+          <a href="#" class="btn btn-outline">本の詳細を見る</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================
+     Section 7: 人生の統合羅針盤
+=========================== -->
+<section class="section compass-section section-label" data-label="Section 07 — COMPASS REPORT">
+  <div class="container">
+    <div class="compass-inner">
+      <div>
+        <p class="compass-label">SIGNATURE REPORT</p>
+        <h2 class="compass-title">今のあなたの現在地を、<br>人生の地図で確認する。</h2>
+        <p class="compass-desc">
+          人生の統合羅針盤は、ガイアコード・九気・十干・十二支・9年サイクルに、<br>
+          千晴のリーディングを重ねて作る個人専用のレポートです。<br><br>
+          未来を当てるためではなく、今のあなたがどこにいて、<br>
+          何を整えると流れが変わるのかを確認するための地図です。
+        </p>
+        <div class="compass-elements">
+          <span class="compass-tag">ガイアコード</span>
+          <span class="compass-tag">九気</span>
+          <span class="compass-tag">十干・十二支</span>
+          <span class="compass-tag">9年サイクル</span>
+          <span class="compass-tag">千晴リーディング</span>
+        </div>
+        <div class="compass-meta">
+          <div class="compass-meta-item">
+            <small>価格</small>
+            <strong>¥15,000 <span style="font-size:13px;font-weight:300;">（税込）</span></strong>
+          </div>
+          <div class="compass-meta-item">
+            <small>納期</small>
+            <strong>約3日</strong>
+          </div>
+          <div class="compass-meta-item">
+            <small>形式</small>
+            <strong>PDF</strong>
+          </div>
+        </div>
+        <div class="compass-btns">
+          <a href="#" class="btn btn-gold">申し込む</a>
+          <a href="#" class="btn btn-outline-white">詳しく見る</a>
+        </div>
+      </div>
+      <div class="compass-visual">
+        <div class="compass-circle">
+          <div class="compass-center">🧭</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================
+     Section 8: オンラインサロン
+=========================== -->
+<section class="section salon-section section-label" id="salon" data-label="Section 08 — SALON">
+  <div class="container">
+    <div class="salon-inner">
+      <div>
+        <p class="salon-label">ONLINE SALON</p>
+        <h2 class="salon-title">日々、心を整えたい方へ。<br>オンラインサロン Lilla</h2>
+        <p class="salon-desc">
+          Lillaは、千晴のメッセージや学びを通して、<br>
+          日常の中で自分の本音に戻るためのオンラインサロンです。
+        </p>
+        <ul class="salon-checklist">
+          <li>毎日の意識を整えたい</li>
+          <li>千晴のメッセージを継続的に受け取りたい</li>
+          <li>心と魂の学びを日常に取り入れたい</li>
+          <li>一人で頑張りすぎず、安心できる場所がほしい</li>
+          <li>商品・サービスのサロン会員特典を受けたい</li>
+        </ul>
+      </div>
+      <div>
+        <div class="salon-price-block">
+          <div class="salon-price-label">月額料金</div>
+          <div class="salon-price">¥3,000<small>（税込）</small></div>
+          <div class="salon-period">毎月1日に自動更新</div>
+          <div class="salon-btns">
+            <a href="#" class="salon-btn-full btn-primary btn" style="width:100%;">入会する</a>
+            <a href="#" class="salon-btn-full btn-ghost btn" style="width:100%;">サロン詳細を見る</a>
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--text-light);text-align:center;margin-top:12px;">
+          ※ 入会にはFacebookアカウントが必要です
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================
+     Section 9: 千晴について
+=========================== -->
+<section class="section profile-section section-label" id="profile" data-label="Section 09 — PROFILE">
+  <div class="container">
+    <div class="profile-inner">
+      <div class="profile-img">プロフィール写真</div>
+      <div>
+        <p class="profile-label">ABOUT CHIHARU</p>
+        <h2 class="profile-name">千晴</h2>
+        <p class="profile-kana">ちはる</p>
+        <p class="profile-desc">
+          心と魂の統合をサポートする意識の先生。<br>
+          マヤ暦・カード・リーディング・ガイアコードなどを通して、<br>
+          その人が本来の自分に戻り、現実の中で自分らしく生きるための<br>
+          サポートを行っています。<br><br>
+          Lillaでは、セッションだけでは届ききらない日常の整え方を、<br>
+          本・レポート・講座・アイテムとしてお届けしています。
+        </p>
+        <div class="profile-skills">
+          <span class="profile-skill-tag">マヤ暦</span>
+          <span class="profile-skill-tag">ガイアコード</span>
+          <span class="profile-skill-tag">カードリーディング</span>
+          <span class="profile-skill-tag">ペンデュラム</span>
+          <span class="profile-skill-tag">潜在意識</span>
+          <span class="profile-skill-tag">COREMIND</span>
+        </div>
+        <a href="#" class="btn btn-outline">プロフィールを見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================
+     Section 10: お客様の声
+=========================== -->
+<section class="section voices section-label" data-label="Section 10 — VOICES">
+  <div class="container">
+    <p class="section-sub" style="font-size:11px;letter-spacing:0.2em;">CUSTOMER VOICES</p>
+    <h2 class="section-title">受け取った方の声</h2>
+    <div class="divider"></div>
+
+    <div class="voices-grid">
+      <div class="voice-card">
+        <div class="voice-stars">★★★★★</div>
+        <div class="voice-product">人生の統合羅針盤</div>
+        <p class="voice-text">
+          レポートを読んで、自分の流れが腑に落ちました。
+          なんとなく感じていたことが言語化されて、次にやることが明確になりました。
+        </p>
+        <div class="voice-author">Aさん・30代女性</div>
+      </div>
+      <div class="voice-card">
+        <div class="voice-stars">★★★★★</div>
+        <div class="voice-product">オンラインサロン</div>
+        <p class="voice-text">
+          今まで責めていた自分のパターンが、優しく理解できました。
+          サロンのメッセージで毎日整えられています。
+        </p>
+        <div class="voice-author">Bさん・40代女性</div>
+      </div>
+      <div class="voice-card">
+        <div class="voice-stars">★★★★★</div>
+        <div class="voice-product">特急サポート</div>
+        <p class="voice-text">
+          セッションで次にやることが明確になりました。
+          すぐに対応してもらえて、気持ちが楽になりました。
+        </p>
+        <div class="voice-author">Cさん・30代女性</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================
+     Section 11: FAQ
+=========================== -->
+<section class="section faq-section section-label" id="faq" data-label="Section 11 — FAQ">
+  <div class="container">
+    <p class="section-sub" style="font-size:11px;letter-spacing:0.2em;">GUIDE & FAQ</p>
+    <h2 class="section-title">よくある質問</h2>
+    <div class="divider"></div>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>サロン会員でなくても商品を購入できますか？</span>
+          <span class="faq-q-icon">+</span>
+        </button>
+        <div class="faq-a">
+          はい、どなたでもご購入いただけます。本・PDF・羅針盤レポート・特急サポート・単発セッション・講座・フルボ酸・エネルギーブレスは、一般のお客様もご購入可能です。オンラインサロン会員の方には一部商品に特典価格がございます。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>レポートはどのように届きますか？</span>
+          <span class="faq-q-icon">+</span>
+        </button>
+        <div class="faq-a">
+          ご購入後、ご登録のメールアドレスに確認メールをお送りします。人生の統合羅針盤は、お申し込みから約3日以内にPDFにてお届けします。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>フルボ酸・エネルギーブレスの発送はいつですか？</span>
+          <span class="faq-q-icon">+</span>
+        </button>
+        <div class="faq-a">
+          フルボ酸はご購入確定後、3〜5営業日以内に発送いたします。エネルギーブレスはカウンセリング後の制作となるため、詳細はお問い合わせください。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>講座はオンラインですか？</span>
+          <span class="faq-q-icon">+</span>
+        </button>
+        <div class="faq-a">
+          はい、すべての講座はオンライン（Zoom等）で受講できます。録画視聴が可能な講座もございます。詳細は各講座ページをご確認ください。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>キャンセル・返金について教えてください。</span>
+          <span class="faq-q-icon">+</span>
+        </button>
+        <div class="faq-a">
+          デジタルコンテンツ（PDF・レポート）は、お届け後の返金はお受けできません。オンラインサロンは月額制のため、支払い後の返金は対応しておりません。フルボ酸・エネルギーブレス等の物販は、商品到着後7日以内に未開封の場合に限り返品をお受けします。詳しくはお問い合わせください。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>オンラインサロンの解約方法を教えてください。</span>
+          <span class="faq-q-icon">+</span>
+        </button>
+        <div class="faq-a">
+          お問い合わせフォームより、お名前・ご登録メールアドレスをお知らせください。次回引き落とし日の3日前までにご連絡いただいた場合、翌月からの引き落としを停止いたします。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>フルボ酸はどんな効果がありますか？</span>
+          <span class="faq-q-icon">+</span>
+        </button>
+        <div class="faq-a">
+          フルボ酸は天然由来の成分です。個々のお体の状態により感じ方が異なります。本製品は医薬品ではなく、疾病の治療・予防を目的とするものではありません。ご自身の体調に合わせてご活用ください。
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================
+     Section 12: 最後のCTA
+=========================== -->
+<section class="final-cta section-label" id="contact" data-label="Section 12 — FINAL CTA">
+  <p class="final-cta-eyebrow">YOUR ENTRANCE</p>
+  <h2 class="final-cta-title">必要なタイミングで、<br>必要な入口から。</h2>
+  <p class="final-cta-sub">今のあなたに必要なものを、無理なく選んでください。</p>
+  <div class="final-cta-btns">
+    <a href="#products" class="btn btn-gold">商品一覧を見る</a>
+    <a href="#entrance" class="btn btn-outline-white">はじめての方へ</a>
+    <a href="#" class="btn btn-outline-white">お問い合わせ</a>
+  </div>
+</section>
+
+
+<!-- ===========================
+     フッター
+=========================== -->
+<footer class="footer">
+  <div class="footer-logo">Lilla</div>
+  <nav>
+    <div class="footer-links">
+      <a href="#">はじめての方へ</a>
+      <a href="#">商品一覧</a>
+      <a href="#">オンラインサロン</a>
+      <a href="#">千晴について</a>
+      <a href="#">ご利用ガイド</a>
+      <a href="#">お問い合わせ</a>
+      <a href="#">プライバシーポリシー</a>
+      <a href="#">特定商取引法に基づく表示</a>
+    </div>
+  </nav>
+  <p class="footer-copy">© 2025 Lilla. All rights reserved.</p>
+</footer>
+
+
+<!-- ===========================
+     JavaScript
+=========================== -->
+<script>
+  // FAQ アコーディオン
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // スクロールアニメーション（Intersection Observer）
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.entrance-card, .product-card, .voice-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease';
+    observer.observe(el);
+  });
+
+  // ハンバーガーメニュー（モバイル用簡易実装）
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+
+  if (hamburger && navLinks) {
+    hamburger.addEventListener('click', () => {
+      const isOpen = navLinks.style.display === 'flex';
+      navLinks.style.display = isOpen ? 'none' : 'flex';
+      navLinks.style.flexDirection = 'column';
+      navLinks.style.position = 'absolute';
+      navLinks.style.top = '64px';
+      navLinks.style.left = '0';
+      navLinks.style.right = '0';
+      navLinks.style.background = 'var(--white)';
+      navLinks.style.padding = '24px';
+      navLinks.style.gap = '20px';
+      navLinks.style.borderBottom = '1px solid var(--border)';
+      navLinks.style.zIndex = '99';
+    });
+  }
+</script>
+
+</body>
+</html>

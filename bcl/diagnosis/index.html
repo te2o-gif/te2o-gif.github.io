@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALOV — あなたの愛を知る</title>
+<style>
+:root {
+  --navy: #1A2340;
+  --gold: #C9A84C;
+  --gold-pale: rgba(201,168,76,0.1);
+  --gold-dim: rgba(201,168,76,0.35);
+  --white: #F5F3EF;
+  --white-mid: rgba(245,243,239,0.62);
+  --white-dim: rgba(245,243,239,0.2);
+}
+*{ margin:0; padding:0; box-sizing:border-box; }
+body{
+  font-family:'Georgia','Times New Roman',serif;
+  background:var(--navy); color:var(--white);
+  min-height:100vh; overflow-x:hidden;
+}
+body::before{
+  content:''; position:fixed; inset:0;
+  background:radial-gradient(ellipse at 50% 20%, rgba(201,168,76,0.07) 0%, transparent 60%);
+  pointer-events:none;
+}
+
+/* ── screens ── */
+.s{
+  position:fixed; inset:0;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding:52px 28px; text-align:center;
+  opacity:0; pointer-events:none;
+  transition:opacity .75s ease, transform .75s ease;
+  transform:translateY(16px);
+}
+.s.in{ opacity:1; pointer-events:all; transform:translateY(0); }
+.s.out{ opacity:0; pointer-events:none; transform:translateY(-12px); }
+
+/* ── intro ── */
+.brand-en{
+  font-size:11px; letter-spacing:8px;
+  color:var(--gold); text-transform:uppercase; margin-bottom:6px;
+}
+.rule{ width:28px; height:1px; background:var(--gold); margin:0 auto; }
+.brand-tagline{
+  font-size:11px; letter-spacing:3px;
+  color:var(--white-mid); margin-top:14px; margin-bottom:44px;
+  font-style:italic;
+}
+#si h1{
+  font-size:clamp(24px,5vw,40px); font-weight:300;
+  line-height:1.45; margin-bottom:14px;
+}
+#si p{
+  font-size:14px; color:var(--white-mid);
+  line-height:1.9; max-width:400px; margin-bottom:48px;
+}
+.btn-start{
+  background:none; border:1px solid var(--gold);
+  color:var(--gold); font-family:inherit;
+  font-size:10px; letter-spacing:5px; text-transform:uppercase;
+  padding:15px 44px; cursor:pointer; transition:all .3s;
+}
+.btn-start:hover{ background:var(--gold); color:var(--navy); }
+.intro-note{ margin-top:24px; font-size:10px; letter-spacing:2px; color:var(--white-dim); }
+
+/* ── question ── */
+#sq{ max-width:600px; width:100%; text-align:left; }
+.prog{ display:flex; gap:8px; margin-bottom:52px; }
+.pdot{ height:1px; width:28px; background:var(--white-dim); transition:background .35s; }
+.pdot.on{ background:var(--gold); }
+.q-num{ font-size:9px; letter-spacing:5px; color:var(--gold); margin-bottom:18px; }
+.q-text{ font-size:clamp(17px,3.5vw,23px); font-weight:300; line-height:1.55; margin-bottom:6px; }
+.q-sub{ font-size:11px; color:var(--white-dim); letter-spacing:1px; margin-bottom:38px; }
+.opts{ display:flex; flex-direction:column; gap:10px; width:100%; }
+.opt{
+  display:flex; align-items:center; gap:14px;
+  padding:18px 20px;
+  border:1px solid rgba(245,243,239,0.11);
+  background:none; color:var(--white);
+  font-family:inherit; font-size:14px;
+  text-align:left; cursor:pointer;
+  transition:all .22s; line-height:1.5;
+}
+.opt:hover{ border-color:var(--gold); background:var(--gold-pale); }
+.opt.sel{ border-color:var(--gold); background:var(--gold-pale); }
+.dot{
+  width:18px; height:18px; border-radius:50%;
+  border:1px solid rgba(245,243,239,0.25);
+  flex-shrink:0; display:flex; align-items:center; justify-content:center;
+  transition:all .22s;
+}
+.opt.sel .dot{ background:var(--gold); border-color:var(--gold); }
+.opt.sel .dot::after{ content:''; width:5px; height:5px; background:var(--navy); border-radius:50%; }
+.q-nav{ display:flex; justify-content:space-between; align-items:center; margin-top:28px; width:100%; }
+.btn-back{
+  background:none; border:none; color:var(--white-dim);
+  font-family:inherit; font-size:10px; letter-spacing:3px;
+  text-transform:uppercase; cursor:pointer; transition:color .2s;
+}
+.btn-back:hover{ color:var(--white); }
+
+/* ── loading ── */
+#sl{ gap:20px; }
+.l-icon{ font-size:26px; color:var(--gold); opacity:.3; }
+.l-txt{ font-size:11px; letter-spacing:4px; color:var(--gold); animation:breath 2s ease-in-out infinite; }
+@keyframes breath{ 0%,100%{opacity:.3} 50%{opacity:1} }
+
+/* ── result ── */
+#sr{ max-width:660px; width:100%; padding:64px 28px; justify-content:flex-start; overflow-y:auto; }
+.r-chapter{ font-size:9px; letter-spacing:6px; color:var(--gold); text-transform:uppercase; margin-bottom:10px; text-align:center; }
+.r-rule{ width:28px; height:1px; background:var(--gold); margin:0 auto 18px; }
+.r-type{ font-size:clamp(28px,5.5vw,44px); font-weight:300; margin-bottom:6px; text-align:center; }
+.r-type-en{ font-size:12px; letter-spacing:4px; color:var(--gold); margin-bottom:16px; text-align:center; }
+.r-desc{ font-size:13px; color:var(--white-mid); line-height:2; max-width:460px; margin:0 auto 48px; text-align:center; }
+
+.frag-section{ width:100%; margin-bottom:36px; }
+.frag-label{ font-size:9px; letter-spacing:5px; color:var(--gold); text-transform:uppercase; text-align:center; margin-bottom:20px; }
+.frag-card{
+  position:relative; padding:26px 24px 26px 28px;
+  border:1px solid rgba(245,243,239,0.08);
+  background:rgba(28,40,70,0.45); margin-bottom:12px;
+}
+.frag-card::before{
+  content:''; position:absolute;
+  top:0; left:0; width:2px; height:100%;
+  background:var(--gold);
+}
+.frag-role{ font-size:8px; letter-spacing:4px; color:var(--gold); text-transform:uppercase; margin-bottom:8px; }
+.frag-name{ font-size:20px; font-weight:300; margin-bottom:3px; }
+.frag-sub{ font-size:10px; color:var(--gold); letter-spacing:2px; margin-bottom:10px; }
+.frag-desc{ font-size:12px; color:var(--white-mid); line-height:1.9; margin-bottom:12px; }
+.frag-notes{ display:flex; flex-wrap:wrap; gap:6px; }
+.note{ font-size:9px; letter-spacing:2px; color:var(--gold); border:1px solid rgba(201,168,76,0.25); padding:3px 10px; }
+
+.ch0-bar{
+  background:rgba(201,168,76,0.07);
+  border:1px solid rgba(201,168,76,0.18);
+  padding:20px 24px; text-align:center;
+  margin-bottom:28px; width:100%;
+}
+.ch0-label{ font-size:9px; letter-spacing:4px; color:var(--gold); margin-bottom:8px; }
+.ch0-txt{ font-size:12px; color:var(--white-mid); line-height:1.85; }
+
+.cta{ background:rgba(201,168,76,0.07); border:1px solid rgba(201,168,76,0.15); padding:28px 22px; text-align:center; width:100%; margin-bottom:18px; }
+.cta-top{ font-size:9px; letter-spacing:5px; color:var(--gold); margin-bottom:10px; }
+.cta-body{ font-size:13px; color:var(--white-mid); line-height:1.85; margin-bottom:20px; }
+.cta-row{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.btn-line{ padding:13px 28px; background:#06C755; color:#fff; font-family:inherit; font-size:11px; letter-spacing:2px; border:none; cursor:pointer; transition:opacity .2s; }
+.btn-line:hover{ opacity:.85; }
+.btn-share{ padding:13px 28px; background:transparent; border:1px solid var(--white-dim); color:var(--white-mid); font-family:inherit; font-size:11px; letter-spacing:2px; cursor:pointer; transition:all .2s; }
+.btn-share:hover{ border-color:var(--white); color:var(--white); }
+.btn-retry{ background:none; border:none; color:var(--white-dim); font-family:inherit; font-size:10px; letter-spacing:3px; text-transform:uppercase; cursor:pointer; text-decoration:underline; display:block; text-align:center; width:100%; transition:color .2s; }
+.btn-retry:hover{ color:var(--white); }
+
+@media(max-width:480px){
+  .s{ padding:40px 18px; }
+  .cta-row{ flex-direction:column; }
+  .btn-line,.btn-share{ width:100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div class="s" id="si">
+  <div class="brand-en">ALOV</div>
+  <div class="rule"></div>
+  <div class="brand-tagline">Be loved. Be yourself.</div>
+  <h1>あなたの愛の本質を、<br>知ってください。</h1>
+  <p>5つの問いに答えることで、<br>あなたの恋愛観と、あなただけの香りが見つかります。</p>
+  <button class="btn-start" onclick="start()">診断をはじめる</button>
+  <div class="intro-note">所要時間 約3分 &nbsp;·&nbsp; 5 Questions</div>
+</div>
+
+<!-- QUESTION -->
+<div class="s" id="sq">
+  <div class="prog" id="prog"></div>
+  <div class="q-num" id="qnum"></div>
+  <div class="q-text" id="qtext"></div>
+  <div class="q-sub" id="qsub"></div>
+  <div class="opts" id="opts"></div>
+  <div class="q-nav">
+    <button class="btn-back" id="btnback" onclick="back()">← 戻る</button>
+    <span></span>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div class="s" id="sl">
+  <div class="l-icon">◈</div>
+  <div class="l-txt">あなたの愛を、読んでいます。</div>
+</div>
+
+<!-- RESULT -->
+<div class="s" id="sr">
+  <div class="r-chapter" id="rchapter"></div>
+  <div class="r-rule"></div>
+  <div class="r-type" id="rtype"></div>
+  <div class="r-type-en" id="rtypeen"></div>
+  <div class="r-desc" id="rdesc"></div>
+  <div class="frag-section">
+    <div class="frag-label">あなたの章のための香り</div>
+    <div id="fragcards"></div>
+  </div>
+  <div class="ch0-bar">
+    <div class="ch0-label">Chapter 0 &nbsp;·&nbsp; ALOV</div>
+    <p class="ch0-txt">すべての章の根底に流れる、愛の原点。<br>ALOVを纏うすべての人が、ここから始まります。</p>
+  </div>
+  <div class="cta">
+    <div class="cta-top">Next Step</div>
+    <p class="cta-body">診断結果をLINEで受け取ると、<br>あなたのタイプに合わせた5mLミニセットをご案内します。</p>
+    <div class="cta-row">
+      <button class="btn-line" onclick="goLine()">LINEで結果を受け取る</button>
+      <button class="btn-share" onclick="share()">結果をシェアする</button>
+    </div>
+  </div>
+  <button class="btn-retry" onclick="retry()">もう一度診断する</button>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────
+
+// 16 subtypes: keyed as chapter_q4_q5
+const TYPES = {
+  // Chapter 1: 情熱 Passion
+  passion_A_A:{ ch:'Chapter 1 · 情熱', chEn:'Passion', jp:'快活', en:'Vivacity',
+    desc:'深い愛情を持ちながら、明るく行動力で表現する人。あなたのそばにいると、誰もが前を向きたくなる。その情熱は、出会いをドラマに変える力を持っています。',
+    frags:[
+      { role:'あなたの香り', name:'Vivace', sub:'快活 — 情熱の章', desc:'弾けるような柑橘と、芯のあるウッドが溶け合う。どんな場所でも場を明るくする、あなたのための香り。', notes:['ベルガモット','ピンクペッパー','シダーウッド'] },
+      { role:'あなたを深める香り', name:'Ardente', sub:'没入 — 情熱の章', desc:'深く静かに燃える情熱。ダークフローラルとアンバーが、内側の熱量を纏わせる。', notes:['ダークローズ','ベチバー','ウォームアンバー'] },
+    ]
+  },
+  passion_A_B:{ ch:'Chapter 1 · 情熱', chEn:'Passion', jp:'衝動', en:'Impulse',
+    desc:'感情のまま動く、抑えがたい心の持ち主。理性より先に体が動く、その本能こそがあなたの魅力です。衝動は、人生を動かす最初の一歩。',
+    frags:[
+      { role:'あなたの香り', name:'Impulsion', sub:'衝動 — 情熱の章', desc:'スパイシーな開幕に、ムスクが本能を解放する。気がつけば手が伸びている、あなたの衝動のような香り。', notes:['ブラックペッパー','ジンジャー','ホワイトムスク'] },
+      { role:'あなたを深める香り', name:'Vivace', sub:'快活 — 情熱の章', desc:'衝動のあとに訪れる、晴れやかな解放感。柑橘の清潔感が、次への一歩を後押しする。', notes:['ベルガモット','ピンクペッパー','シダーウッド'] },
+    ]
+  },
+  passion_B_A:{ ch:'Chapter 1 · 情熱', chEn:'Passion', jp:'純愛', en:'Purity',
+    desc:'見返りを求めず、ただ純粋に愛することができる人。その深さと誠実さは、出会った人の心に長く残ります。純愛は、最も勇気のある愛の形。',
+    frags:[
+      { role:'あなたの香り', name:'Pur Amour', sub:'純愛 — 情熱の章', desc:'透き通るような白い花と、柔らかなムスク。純粋さとは、こんなにも美しい。', notes:['ホワイトフローラル','ピオニー','クリーンムスク'] },
+      { role:'あなたを深める香り', name:'Immersio', sub:'没入 — 情熱の章', desc:'純愛の深さを知る人が、さらに内側へ向かうための香り。', notes:['ダークローズ','ベチバー','ウォームアンバー'] },
+    ]
+  },
+  passion_B_B:{ ch:'Chapter 1 · 情熱', chEn:'Passion', jp:'没入', en:'Immersion',
+    desc:'ひとつのことに全力で入り込む、深い集中力の持ち主。恋愛でも相手の世界に完全に溶け込む。その没入感は、相手に「自分だけを見てくれている」と感じさせます。',
+    frags:[
+      { role:'あなたの香り', name:'Immersio', sub:'没入 — 情熱の章', desc:'深く静かに、ひとつの世界に入り込んでいくような香り。スモーキーウッドが内側の深さを纏わせる。', notes:['スモークウッド','パチョリ','ダークアンバー'] },
+      { role:'あなたを深める香り', name:'Pur Amour', sub:'純愛 — 情熱の章', desc:'没入の先に、純粋さを思い出させる。白い花が深みの中の清潔さを保つ。', notes:['ホワイトフローラル','ピオニー','クリーンムスク'] },
+    ]
+  },
+
+  // Chapter 2: 魅惑 Allure
+  allure_A_A:{ ch:'Chapter 2 · 魅惑', chEn:'Allure', jp:'包容', en:'Embrace',
+    desc:'相手の欠点も含めて、大きな心で受け入れる人。あなたのそばにいると、人は安心して本音を話せます。包容力は、最も深い魅力の形です。',
+    frags:[
+      { role:'あなたの香り', name:'Embrasser', sub:'包容 — 魅惑の章', desc:'温かく包み込むアンバーフローラル。相手を受け入れる広さと、引きつける甘さが共存する。', notes:['アンバー','チュベローズ','バニラ'] },
+      { role:'あなたを深める香り', name:'Libre', sub:'奔放 — 魅惑の章', desc:'包容のあとに訪れる自由。枠を外れたとき、あなたの魅力は最大になる。', notes:['フリージア','ホワイトムスク','シダーウッド'] },
+    ]
+  },
+  allure_A_B:{ ch:'Chapter 2 · 魅惑', chEn:'Allure', jp:'奔放', en:'Liberation',
+    desc:'世間の常識や規範に縛られず、自分のままに振る舞える人。その自由さが、あなたを唯一無二の存在にしています。奔放さは、最も正直な魅力。',
+    frags:[
+      { role:'あなたの香り', name:'Libre', sub:'奔放 — 魅惑の章', desc:'枠を外れたフレッシュネスと、深みのあるムスク。あなたの自由さを纏う。', notes:['グリーンノート','フリージア','ホワイトムスク'] },
+      { role:'あなたを深める香り', name:'Embrasser', sub:'包容 — 魅惑の章', desc:'自由の奥に、温かさがある。奔放な自分を包む、アンバーの深さ。', notes:['アンバー','チュベローズ','バニラ'] },
+    ]
+  },
+  allure_B_A:{ ch:'Chapter 2 · 魅惑', chEn:'Allure', jp:'自尊', en:'Dignity',
+    desc:'自分自身を大切にし、品位と価値を守る人。自己肯定感の高さが、自然な魅力になっています。自尊は、愛される前に自分を愛すること。',
+    frags:[
+      { role:'あなたの香り', name:'Dignité', sub:'自尊 — 魅惑の章', desc:'レザーとダークフローラルが誇りを纏わせる。圧倒的な存在感と、静かな自信。', notes:['レザー','ダークローズ','カルダモン'] },
+      { role:'あなたを深める香り', name:'Solitudine', sub:'孤高 — 魅惑の章', desc:'自尊の先に広がる、孤高の世界。ひとりで輝く美学。', notes:['スモークウッド','ウードウッド','サフラン'] },
+    ]
+  },
+  allure_B_B:{ ch:'Chapter 2 · 魅惑', chEn:'Allure', jp:'孤高', en:'Solitude',
+    desc:'世俗から離れ、自分だけの信念と世界観を守る人。その孤高さが、近づきたいと思わせる独特の引力になっています。孤高は、最も深い魅惑。',
+    frags:[
+      { role:'あなたの香り', name:'Solitudine', sub:'孤高 — 魅惑の章', desc:'スモーキーで深いウッド。誰にも真似できない、あなただけの世界観を纏う。', notes:['スモークウッド','ウードウッド','サフラン'] },
+      { role:'あなたを深める香り', name:'Dignité', sub:'自尊 — 魅惑の章', desc:'孤高の中に、自分への誇りがある。レザーが内なる品位を呼び覚ます。', notes:['レザー','ダークローズ','カルダモン'] },
+    ]
+  },
+
+  // Chapter 3: 品格 Grace
+  grace_A_A:{ ch:'Chapter 3 · 品格', chEn:'Grace', jp:'誠実', en:'Sincerity',
+    desc:'嘘をつかず、真面目に責任感を持って行動する人。その誠実さは言葉より先に伝わり、出会う人の心に信頼を生みます。誠実は、最も美しい品格。',
+    frags:[
+      { role:'あなたの香り', name:'Sincère', sub:'誠実 — 品格の章', desc:'清澄なグリーンと、落ち着きあるウッド。正直さと誠実さを、そのまま香りにしたような一本。', notes:['グリーンティー','シダーウッド','ベルガモット'] },
+      { role:'あなたを深める香り', name:'Humilité', sub:'謙虚 — 品格の章', desc:'誠実の奥に宿る、謙虚さ。白い花が控えめな美しさを教えてくれる。', notes:['ホワイトティー','ライトムスク','アイリス'] },
+    ]
+  },
+  grace_A_B:{ ch:'Chapter 3 · 品格', chEn:'Grace', jp:'謙虚', en:'Humility',
+    desc:'自分の能力を誇らず、控えめに自己成長を続ける人。その静かな努力は、いつか必ず誰かの目に届きます。謙虚さは、内面から光る品格。',
+    frags:[
+      { role:'あなたの香り', name:'Humilité', sub:'謙虚 — 品格の章', desc:'白茶と淡い花の、控えめで上品な香り。自己主張しないのに、確かに記憶に残る。', notes:['ホワイトティー','ライトムスク','アイリス'] },
+      { role:'あなたを深める香り', name:'Sincère', sub:'誠実 — 品格の章', desc:'謙虚さの根底にある、誠実さを思い出させる。グリーンの清潔感が芯を作る。', notes:['グリーンティー','シダーウッド','ベルガモット'] },
+    ]
+  },
+  grace_B_A:{ ch:'Chapter 3 · 品格', chEn:'Grace', jp:'自立', en:'Independence',
+    desc:'他者への依存を求めず、自分の判断で主体的に生きる人。その自立心が、自然な品位と気高さになっています。自立は、最も凛とした愛の形。',
+    frags:[
+      { role:'あなたの香り', name:'Autonome', sub:'自立 — 品格の章', desc:'アクアティックとミネラルが自由の輪郭を描く。誰にも依存しない、凛とした香り。', notes:['アクアティック','シーソルト','ホワイトシダー'] },
+      { role:'あなたを深める香り', name:'Intellect', sub:'知性 — 品格の章', desc:'自立の先に、知性の深さがある。スパイスが論理と感性の融合を纏わせる。', notes:['ブラックペッパー','サンダルウッド','アンバー'] },
+    ]
+  },
+  grace_B_B:{ ch:'Chapter 3 · 品格', chEn:'Grace', jp:'知性', en:'Intelligence',
+    desc:'物事を深く考え、論理と感性の両方で関係を築く人。その知性は、会話のたびに相手を引きつける品格になっています。知性は、最も持続する魅力。',
+    frags:[
+      { role:'あなたの香り', name:'Intellect', sub:'知性 — 品格の章', desc:'スパイシーな開幕に、深みのあるウッドが続く。思考の深さと感性の鋭さを一本に。', notes:['ブラックペッパー','サンダルウッド','アンバー'] },
+      { role:'あなたを深める香り', name:'Autonome', sub:'自立 — 品格の章', desc:'知性の根底にある、自立した精神。クリーンなアクアティックが芯を作る。', notes:['アクアティック','シーソルト','ホワイトシダー'] },
+    ]
+  },
+
+  // Chapter 4: 安寧 Serenity
+  serenity_A_A:{ ch:'Chapter 4 · 安寧', chEn:'Serenity', jp:'調和', en:'Harmony',
+    desc:'関係の安定を重視し、対立を避けて場の空気を整える人。あなたがいると、その場全体が穏やかになります。調和は、最も深い愛の知恵。',
+    frags:[
+      { role:'あなたの香り', name:'Harmonie', sub:'調和 — 安寧の章', desc:'柔らかなフローラルと、落ち着きあるムスクが穏やかに溶け合う。あなたがいる場所が、香りになる。', notes:['ソフトローズ','ホワイトムスク','ウォームアンバー'] },
+      { role:'あなたを深める香り', name:'Empathie', sub:'共感 — 安寧の章', desc:'調和の奥に、共感の深さがある。フルーティな甘さが心を開かせる。', notes:['ピーチ','フリージア','ライトムスク'] },
+    ]
+  },
+  serenity_A_B:{ ch:'Chapter 4 · 安寧', chEn:'Serenity', jp:'共感', en:'Empathy',
+    desc:'相手の感情に深く寄り添い、気持ちを理解しようとする人。その共感力は、「この人だけが自分をわかってくれる」という特別な絆を生みます。',
+    frags:[
+      { role:'あなたの香り', name:'Empathie', sub:'共感 — 安寧の章', desc:'フルーティな甘さと、柔らかなムスクの抱擁。相手の心に静かに入り込む香り。', notes:['ピーチ','ソフトローズ','ライトムスク'] },
+      { role:'あなたを深める香り', name:'Harmonie', sub:'調和 — 安寧の章', desc:'共感の先に、調和がある。場全体を包む、穏やかな安心感。', notes:['ソフトローズ','ホワイトムスク','ウォームアンバー'] },
+    ]
+  },
+  serenity_B_A:{ ch:'Chapter 4 · 安寧', chEn:'Serenity', jp:'信頼', en:'Trust',
+    desc:'相手を信じ、任せ合うことのできる人。その信頼は、時間をかけてゆっくり深まります。信頼は、最も長く続く愛の形。',
+    frags:[
+      { role:'あなたの香り', name:'Confiance', sub:'信頼 — 安寧の章', desc:'深みのあるウッドと、温かいアンバーの安心感。長く纏うほど、深くなる香り。', notes:['サンダルウッド','ウォームアンバー','パウダリームスク'] },
+      { role:'あなたを深める香り', name:'Dévotion', sub:'献身 — 安寧の章', desc:'信頼の先に、献身がある。柔らかな甘さが、尽くす心を包む。', notes:['バニラ','アイリス','ホワイトムスク'] },
+    ]
+  },
+  serenity_B_B:{ ch:'Chapter 4 · 安寧', chEn:'Serenity', jp:'献身', en:'Devotion',
+    desc:'自分の利益より相手のことを考え、尽くすことのできる人。その献身は、出会った人に「大切にされている」という確かな実感を与えます。',
+    frags:[
+      { role:'あなたの香り', name:'Dévotion', sub:'献身 — 安寧の章', desc:'柔らかな甘さと、パウダリーな温もり。誰かのために纏う、究極の安らぎ。', notes:['バニラ','アイリス','ホワイトムスク'] },
+      { role:'あなたを深める香り', name:'Confiance', sub:'信頼 — 安寧の章', desc:'献身の土台にある、深い信頼。ウッドの誠実さが芯を作る。', notes:['サンダルウッド','ウォームアンバー','パウダリームスク'] },
+    ]
+  },
+};
+
+// ── QUESTIONS ─────────────────────────────────────────
+const Q_CHAPTER = [
+  {
+    num:'Q 01', text:'「愛する」ということを、あなたはどう感じますか？', sub:'直感で、最も近いものを。',
+    opts:[
+      { t:'燃え上がるような熱量で、誰かに向き合うこと',  v:'passion' },
+      { t:'自分の存在で、誰かを引きつけること',          v:'allure'  },
+      { t:'誠実に品位を持って、関わり続けること',        v:'grace'   },
+      { t:'お互いが安心できる関係を、作ること',          v:'serenity'},
+    ]
+  },
+  {
+    num:'Q 02', text:'婚活・恋愛中の自分に、一番近いのは？', sub:'ありのままの自分で答えてください。',
+    opts:[
+      { t:'相手のことが頭から離れず、止まれない',        v:'passion' },
+      { t:'自分の魅力を最大限に見せたい',               v:'allure'  },
+      { t:'ありのまま、自分らしくいたい',                v:'grace'   },
+      { t:'肩の力を抜いて、自然体でいたい',              v:'serenity'},
+    ]
+  },
+  {
+    num:'Q 03', text:'今、一番求めているものは？', sub:'Be loved. Be yourself.',
+    opts:[
+      { t:'情熱を全力でぶつけられる相手',               v:'passion' },
+      { t:'自分の魅力を深く受け取ってくれる人',          v:'allure'  },
+      { t:'価値観を尊重し合える、誠実な関係',            v:'grace'   },
+      { t:'ありのままを受け入れてくれる、安心できる人',  v:'serenity'},
+    ]
+  },
+];
+
+const Q_SUB = {
+  passion:[
+    { num:'Q 04', text:'情熱の向け方は、どちらに近いですか？', sub:'',
+      opts:[{ t:'明るく積極的に、行動で表す', v:'A' },{ t:'静かに深く、ひとつの感情に全力で', v:'B' }] },
+    { num:'Q 05', text:'恋愛で、最も大切にしていることは？', sub:'',
+      opts:[{ t:'純粋な思いやりで、誠実に', v:'A' },{ t:'感情のままに、本能に正直に', v:'B' }] },
+  ],
+  allure:[
+    { num:'Q 04', text:'あなたの魅力の源は、どちらですか？', sub:'',
+      opts:[{ t:'相手を包み込む、温かさと懐の深さ', v:'A' },{ t:'揺るがない自分の世界観と、独自の個性', v:'B' }] },
+    { num:'Q 05', text:'自分自身への態度は？', sub:'',
+      opts:[{ t:'自分のルールで、自由に生きる', v:'A' },{ t:'自分の価値を誇り、大切に守る', v:'B' }] },
+  ],
+  grace:[
+    { num:'Q 04', text:'品格の中で、より大切にしているのは？', sub:'',
+      opts:[{ t:'誠実さ、正直さ、真面目であること', v:'A' },{ t:'自立心、知性、論理的な思考', v:'B' }] },
+    { num:'Q 05', text:'自分らしさを保つために、重要なのは？', sub:'',
+      opts:[{ t:'謙虚に、控えめに、陰で努力すること', v:'A' },{ t:'自分で決め、自分で動くこと', v:'B' }] },
+  ],
+  serenity:[
+    { num:'Q 04', text:'安心できる関係を作るために、より重視するのは？', sub:'',
+      opts:[{ t:'調和と共感、対立しない関係', v:'A' },{ t:'信頼と献身、深く結びつく絆', v:'B' }] },
+    { num:'Q 05', text:'恋愛で、あなたが自然にしていることは？', sub:'',
+      opts:[{ t:'相手の気持ちに深く寄り添う', v:'A' },{ t:'相手を信じて任せ、自分も尽くす', v:'B' }] },
+  ],
+};
+
+// Subtype mapping: chapter + Q4 + Q5
+const SUBTYPE_MAP = {
+  passion:{ AA:'passion_A_A', AB:'passion_A_B', BA:'passion_B_A', BB:'passion_B_B' },
+  allure: { AA:'allure_A_A',  AB:'allure_A_B',  BA:'allure_B_A',  BB:'allure_B_B'  },
+  grace:  { AA:'grace_A_A',   AB:'grace_A_B',   BA:'grace_B_A',   BB:'grace_B_B'   },
+  serenity:{ AA:'serenity_A_A',AB:'serenity_A_B',BA:'serenity_B_A',BB:'serenity_B_B'},
+};
+
+// ── STATE ──────────────────────────────────────────────
+let phase = 'chapter';  // 'chapter' | 'sub'
+let curQ  = 0;
+let chapterVotes = { passion:0, allure:0, grace:0, serenity:0 };
+let chapterResult = '';
+let subAnswers = [];  // [Q4ans, Q5ans]
+
+// ── TRANSITIONS ───────────────────────────────────────
+function go(id, delay=0){
+  setTimeout(()=>{
+    document.querySelectorAll('.s').forEach(s=>{ s.classList.remove('in'); s.classList.add('out'); });
+    setTimeout(()=>{
+      document.querySelectorAll('.s').forEach(s=>s.classList.remove('out'));
+      document.getElementById(id).classList.add('in');
+    }, 550);
+  }, delay);
+}
+
+// ── RENDER ────────────────────────────────────────────
+function renderQ(){
+  const isChapter = phase==='chapter';
+  const qs = isChapter ? Q_CHAPTER : Q_SUB[chapterResult];
+  const q  = qs[curQ];
+  const totalQ = 3 + 2;
+  const curIdx = isChapter ? curQ : 3 + curQ;
+
+  document.getElementById('prog').innerHTML =
+    Array.from({length:5},(_,i)=>`<div class="pdot${i<=curIdx?' on':''}"></div>`).join('');
+  document.getElementById('qnum').textContent  = q.num;
+  document.getElementById('qtext').textContent = q.text;
+  document.getElementById('qsub').textContent  = q.sub;
+
+  const curAns = isChapter ? null : subAnswers[curQ];
+  document.getElementById('opts').innerHTML = q.opts.map(o=>`
+    <button class="opt${curAns===o.v?' sel':''}" onclick="pick('${o.v}')">
+      <span class="dot"></span><span>${o.t}</span>
+    </button>`).join('');
+
+  document.getElementById('btnback').style.visibility = (curIdx===0)?'hidden':'visible';
+}
+
+function pick(v){
+  if(phase==='chapter'){
+    chapterVotes[v]++;
+    if(curQ < Q_CHAPTER.length-1){
+      curQ++;
+      renderQ();
+    } else {
+      // Determine chapter
+      chapterResult = Object.entries(chapterVotes).sort((a,b)=>b[1]-a[1])[0][0];
+      phase = 'sub'; curQ = 0; subAnswers = [];
+      renderQ();
+    }
+  } else {
+    subAnswers[curQ] = v;
+    document.querySelectorAll('.opt').forEach(el=>el.classList.remove('sel'));
+    event.currentTarget.classList.add('sel');
+    setTimeout(()=>{
+      if(curQ < 1){ curQ++; renderQ(); }
+      else { finish(); }
+    }, 360);
+  }
+}
+
+function back(){
+  if(phase==='sub' && curQ===0){
+    // Go back to last chapter question
+    phase='chapter'; curQ=2;
+    // Undo last chapter vote
+    const lastVote = Object.entries(chapterVotes).find(([,v])=>v>0);
+    chapterVotes = { passion:0, allure:0, grace:0, serenity:0 };
+    renderQ();
+  } else if(phase==='sub'){
+    curQ--; subAnswers.pop(); renderQ();
+  } else if(curQ>0){
+    curQ--;
+    // Undo vote
+    chapterVotes = { passion:0, allure:0, grace:0, serenity:0 };
+    renderQ();
+  }
+}
+
+function finish(){
+  go('sl');
+  setTimeout(()=>{ buildResult(); go('sr'); }, 2200);
+}
+
+function buildResult(){
+  const key = SUBTYPE_MAP[chapterResult][(subAnswers[0]||'A')+(subAnswers[1]||'A')];
+  const t = TYPES[key];
+
+  document.getElementById('rchapter').textContent = t.ch;
+  document.getElementById('rtype').textContent    = t.jp;
+  document.getElementById('rtypeen').textContent  = t.en;
+  document.getElementById('rdesc').textContent    = t.desc;
+
+  document.getElementById('fragcards').innerHTML = t.frags.map(f=>`
+    <div class="frag-card">
+      <div class="frag-role">${f.role}</div>
+      <div class="frag-name">${f.name}</div>
+      <div class="frag-sub">${f.sub}</div>
+      <div class="frag-desc">${f.desc}</div>
+      <div class="frag-notes">${f.notes.map(n=>`<span class="note">${n}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+// ── ACTIONS ───────────────────────────────────────────
+function start(){
+  phase='chapter'; curQ=0;
+  chapterVotes={passion:0,allure:0,grace:0,serenity:0};
+  chapterResult=''; subAnswers=[];
+  go('sq'); setTimeout(renderQ, 600);
+}
+function retry(){ go('si'); }
+function goLine(){ alert('LINE公式アカウントのURLをここに設定してください。'); }
+function share(){
+  const type = document.getElementById('rtype').textContent;
+  const en   = document.getElementById('rtypeen').textContent;
+  if(navigator.share){
+    navigator.share({ title:'ALOV 愛の診断', text:`私の愛のタイプは「${type} / ${en}」でした。Be loved. Be yourself.`, url:location.href });
+  } else {
+    navigator.clipboard.writeText(location.href).then(()=>alert('URLをコピーしました。'));
+  }
+}
+
+document.getElementById('si').classList.add('in');
+</script>
+</body>
+</html>

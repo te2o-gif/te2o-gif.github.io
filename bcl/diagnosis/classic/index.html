@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scent Finder — あなたの香りを見つける</title>
+<style>
+:root {
+  --navy: #1A2340;
+  --gold: #C9A84C;
+  --gold-pale: rgba(201,168,76,0.1);
+  --gold-dim: rgba(201,168,76,0.35);
+  --white: #F5F3EF;
+  --white-mid: rgba(245,243,239,0.62);
+  --white-dim: rgba(245,243,239,0.22);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Georgia','Times New Roman',serif;
+  background: var(--navy); color: var(--white);
+  min-height: 100vh;
+}
+body::before {
+  content:''; position:fixed; inset:0;
+  background: radial-gradient(ellipse at 50% 20%, rgba(201,168,76,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ── screens ── */
+.s {
+  position: fixed; inset:0;
+  display: flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding: 52px 28px;
+  opacity:0; pointer-events:none;
+  transition: opacity .7s ease, transform .7s ease;
+  transform: translateY(14px);
+}
+.s.in  { opacity:1; pointer-events:all; transform:translateY(0); }
+.s.out { opacity:0; pointer-events:none; transform:translateY(-10px); }
+
+/* ── brand ── */
+.eyebrow { font-size:9px; letter-spacing:6px; color:var(--gold); text-transform:uppercase; margin-bottom:12px; }
+.rule { width:30px; height:1px; background:var(--gold); margin:0 auto 28px; }
+
+/* ── intro ── */
+#si { text-align:center; }
+#si h1 { font-size:clamp(26px,5vw,42px); font-weight:300; line-height:1.4; margin-bottom:16px; }
+#si p { font-size:14px; color:var(--white-mid); line-height:1.9; margin-bottom:52px; max-width:400px; }
+.btn-start {
+  background:none; border:1px solid var(--gold);
+  color:var(--gold); font-family:inherit;
+  font-size:10px; letter-spacing:5px;
+  text-transform:uppercase; padding:15px 44px;
+  cursor:pointer; transition:all .3s;
+}
+.btn-start:hover { background:var(--gold); color:var(--navy); }
+.intro-meta { margin-top:26px; font-size:10px; letter-spacing:2px; color:var(--white-dim); }
+
+/* ── question ── */
+#sq { max-width:600px; width:100%; }
+.progress { display:flex; gap:8px; margin-bottom:56px; align-self:flex-start; }
+.pdot {
+  height:1px; width:32px; background:var(--white-dim);
+  transition:background .35s;
+}
+.pdot.on { background:var(--gold); }
+
+.q-label { font-size:9px; letter-spacing:5px; color:var(--gold); margin-bottom:20px; }
+.q-text  { font-size:clamp(17px,3.5vw,24px); font-weight:300; line-height:1.55; margin-bottom:8px; }
+.q-sub   { font-size:11px; color:var(--white-dim); letter-spacing:1px; margin-bottom:40px; }
+
+.options { display:flex; flex-direction:column; gap:10px; width:100%; }
+.opt {
+  display:flex; align-items:center; gap:15px;
+  padding:19px 22px;
+  border:1px solid rgba(245,243,239,0.11);
+  background:none; color:var(--white);
+  font-family:inherit; font-size:14px;
+  text-align:left; cursor:pointer;
+  transition:all .22s; line-height:1.5;
+}
+.opt:hover { border-color:var(--gold); background:var(--gold-pale); }
+.opt.sel  { border-color:var(--gold); background:var(--gold-pale); }
+.circle {
+  width:19px; height:19px; border-radius:50%;
+  border:1px solid rgba(245,243,239,0.25);
+  flex-shrink:0; display:flex; align-items:center; justify-content:center;
+  transition:all .22s;
+}
+.opt.sel .circle { background:var(--gold); border-color:var(--gold); }
+.opt.sel .circle::after {
+  content:''; width:6px; height:6px;
+  background:var(--navy); border-radius:50%;
+}
+.q-nav { display:flex; justify-content:space-between; align-items:center; margin-top:32px; width:100%; }
+.btn-back {
+  background:none; border:none; color:var(--white-dim);
+  font-family:inherit; font-size:10px; letter-spacing:3px;
+  text-transform:uppercase; cursor:pointer; transition:color .2s;
+}
+.btn-back:hover { color:var(--white); }
+
+/* ── loading ── */
+#sl { text-align:center; }
+.spin { font-size:26px; color:var(--gold); opacity:.3; margin-bottom:22px; }
+.spin-txt { font-size:11px; letter-spacing:4px; color:var(--gold); animation:pulse 1.8s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:.3} 50%{opacity:1} }
+
+/* ── result ── */
+#sr { max-width:660px; width:100%; padding:60px 28px; overflow-y:auto; justify-content:flex-start; }
+.r-eyebrow { font-size:9px; letter-spacing:6px; color:var(--gold); text-transform:uppercase; margin-bottom:14px; text-align:center; }
+.r-rule { width:30px; height:1px; background:var(--gold); margin:0 auto 22px; }
+.r-profile { font-size:clamp(23px,4.5vw,34px); font-weight:300; margin-bottom:12px; text-align:center; }
+.r-desc { font-size:13px; color:var(--white-mid); line-height:1.95; max-width:460px; margin:0 auto 50px; text-align:center; }
+
+.cards { display:flex; flex-direction:column; gap:12px; width:100%; margin-bottom:36px; }
+.card {
+  position:relative; padding:24px 24px 24px 28px;
+  border:1px solid rgba(245,243,239,0.08);
+  background:rgba(28,40,70,0.45); overflow:hidden;
+}
+.card::before {
+  content:''; position:absolute;
+  top:0; left:0; width:2px; height:100%;
+  background:var(--gold);
+}
+.card-role { font-size:8px; letter-spacing:4px; color:var(--gold); text-transform:uppercase; margin-bottom:9px; }
+.card-name { font-size:20px; font-weight:300; margin-bottom:3px; }
+.card-ja   { font-size:10px; color:var(--gold); letter-spacing:2px; margin-bottom:10px; }
+.card-desc { font-size:12px; color:var(--white-mid); line-height:1.9; margin-bottom:12px; }
+.tags { display:flex; flex-wrap:wrap; gap:6px; }
+.tag { font-size:9px; letter-spacing:2px; color:var(--gold); border:1px solid rgba(201,168,76,0.25); padding:3px 10px; }
+
+.love-card {
+  border:1px solid rgba(201,168,76,0.25);
+  background:rgba(201,168,76,0.05);
+}
+
+.cta {
+  background:rgba(201,168,76,0.07); border:1px solid rgba(201,168,76,0.15);
+  padding:28px 22px; text-align:center; width:100%; margin-bottom:18px;
+}
+.cta-top { font-size:9px; letter-spacing:5px; color:var(--gold); margin-bottom:10px; }
+.cta-body { font-size:13px; color:var(--white-mid); line-height:1.85; margin-bottom:20px; }
+.cta-row { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.btn-line { padding:13px 28px; background:#06C755; color:#fff; font-family:inherit; font-size:11px; letter-spacing:2px; border:none; cursor:pointer; transition:opacity .2s; }
+.btn-line:hover { opacity:.85; }
+.btn-share { padding:13px 28px; background:transparent; border:1px solid var(--white-dim); color:var(--white-mid); font-family:inherit; font-size:11px; letter-spacing:2px; cursor:pointer; transition:all .2s; }
+.btn-share:hover { border-color:var(--white); color:var(--white); }
+.btn-again { background:none; border:none; color:var(--white-dim); font-family:inherit; font-size:10px; letter-spacing:3px; text-transform:uppercase; cursor:pointer; text-decoration:underline; display:block; text-align:center; width:100%; transition:color .2s; }
+.btn-again:hover { color:var(--white); }
+
+@media(max-width:480px){
+  .s { padding:38px 18px; }
+  .cta-row { flex-direction:column; }
+  .btn-line,.btn-share { width:100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div class="s" id="si">
+  <div class="eyebrow">Scent Finder</div>
+  <div class="rule"></div>
+  <h1>あなたの香りを、<br>見つける。</h1>
+  <p>5つの問いに答えるだけで、<br>今のあなたに響く香りと出会えます。</p>
+  <button class="btn-start" onclick="start()">診断をはじめる</button>
+  <div class="intro-meta">所要時間 約2分 &nbsp;·&nbsp; 5 Questions</div>
+</div>
+
+<!-- QUESTION -->
+<div class="s" id="sq">
+  <div class="progress" id="progress"></div>
+  <div class="q-label" id="q-label"></div>
+  <div class="q-text"  id="q-text"></div>
+  <div class="q-sub"   id="q-sub"></div>
+  <div class="options" id="options"></div>
+  <div class="q-nav">
+    <button class="btn-back" id="btn-back" onclick="back()">← 戻る</button>
+    <span></span>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div class="s" id="sl">
+  <div class="spin">◈</div>
+  <div class="spin-txt">あなたの香りを選んでいます</div>
+</div>
+
+<!-- RESULT -->
+<div class="s" id="sr">
+  <div class="r-eyebrow">Your Fragrance Profile</div>
+  <div class="r-rule"></div>
+  <div class="r-profile" id="r-profile"></div>
+  <div class="r-desc"    id="r-desc"></div>
+  <div class="cards" id="cards"></div>
+  <div class="cta">
+    <div class="cta-top">Next Step</div>
+    <p class="cta-body">診断結果をLINEで受け取ると、<br>あなたに合わせたミニセットをご案内します。</p>
+    <div class="cta-row">
+      <button class="btn-line"  onclick="goLine()">LINEで結果を受け取る</button>
+      <button class="btn-share" onclick="share()">結果をシェアする</button>
+    </div>
+  </div>
+  <button class="btn-again" onclick="retry()">もう一度診断する</button>
+</div>
+
+<script>
+// ── Questions ──────────────────────────────────────────
+const QS = [
+  {
+    label:'Q 01', text:'今、どんな気持ちで過ごしていますか？', sub:'直感で、最も近いものを。',
+    opts:[
+      {t:'疲れていて、静かに休みたい',    v:'A'},
+      {t:'ときめきや高揚感を感じたい',    v:'B'},
+      {t:'強く、凛とした自分でいたい',    v:'C'},
+      {t:'誰かの温もりを感じていたい',    v:'D'},
+    ]
+  },
+  {
+    label:'Q 02', text:'香りを纏うのは、どんな場面ですか？', sub:'最も多いシーンを選んでください。',
+    opts:[
+      {t:'朝、自分を整える時間に',       v:'A'},
+      {t:'夜、一人でいる時間に',         v:'B'},
+      {t:'誰かと会う前に',              v:'C'},
+      {t:'外出先での気分転換に',         v:'D'},
+    ]
+  },
+  {
+    label:'Q 03', text:'今、手放したいものは？', sub:'Redeem Myself — 香りで解放したいもの',
+    opts:[
+      {t:'疲れと緊張',                  v:'A'},
+      {t:'自信のなさ',                  v:'B'},
+      {t:'孤独感',                      v:'C'},
+      {t:'慌ただしい日常',              v:'D'},
+    ]
+  },
+  {
+    label:'Q 04', text:'好みの香りの傾向は？', sub:'これまでの経験から心地よいと感じるもの。',
+    opts:[
+      {t:'すっきりした清潔感',           v:'A'},
+      {t:'甘く包まれる感じ',             v:'B'},
+      {t:'深みのある落ち着き',           v:'C'},
+      {t:'フレッシュで軽やか',           v:'D'},
+    ]
+  },
+  {
+    label:'Q 05', text:'あなたが大切にしている感情は？', sub:'最も自分らしいと感じるもの。',
+    opts:[
+      {t:'愛すること・愛されること',     v:'A'},
+      {t:'自由でいること',              v:'B'},
+      {t:'内なる強さ・凛とした自分',     v:'C'},
+      {t:'静かな内なる平和',            v:'D'},
+    ]
+  },
+];
+
+// ── Fragrance catalog ──────────────────────────────────
+const CAT = {
+  L:{
+    A:{name:'Silence Blanche', ja:'白い静寂',      desc:'疲れた心に静けさをもたらす透明感のあるウッディフローラル。ひとりの時間を豊かにする、内向きの光。',         notes:['ホワイトムスク','サンダルウッド','ホワイトティー']},
+    B:{name:'Morning Theorem', ja:'朝の定理',      desc:'新しい一日への期待を纏う、清澄なシトラスアロマティック。思考を澄ませ、感性を開く。',                     notes:['ベルガモット','グリーンティー','アンバー']},
+    C:{name:'Open Water',      ja:'開かれた水',    desc:'どこまでも続く水平線のような解放感。アクアティックとミネラルが自由の輪郭を描く。',                         notes:['アクアティック','シーソルト','ホワイトシダー']},
+    D:{name:'Breath No.7',     ja:'息継ぎ',        desc:'深呼吸のように穏やかに広がるフレッシュフローラル。心の余白を取り戻す香り。',                               notes:['ピーチブロッサム','ライトムスク','フリージア']},
+  },
+  O:{
+    A:{name:'Solitude No.3',   ja:'孤独 第三章',   desc:'孤独の中にある豊かさを知る人のための、スモーキーウッド。静かな夜の強さ。',                               notes:['スモークウッド','ダークアンバー','パチョリ']},
+    B:{name:'Résilience',      ja:'回復力',        desc:'傷ついても、また立ち上がるための香り。シプレが自信の土台を作り直す。',                                    notes:['オークモス','ベチバー','ブラックペッパー']},
+    C:{name:'Sovereign',       ja:'主権者',        desc:'自分の人生の主人公でいるための、レザーとスパイスの香り。圧倒的な存在感。',                                 notes:['レザー','カルダモン','ダークローズ']},
+    D:{name:'Equinox',         ja:'均衡',          desc:'深みと温もりが共存する稀有な香り。昼と夜の境界のような、完璧なバランス。',                                 notes:['ウードウッド','サフラン','ウォームアンバー']},
+  },
+  C:{
+    A:{name:'Amber Letter',    ja:'琥珀の手紙',    desc:'誰かへの言葉にできない気持ちを宿す、甘くスモーキーなアンバーフローラル。',                                 notes:['アンバー','バニラ','チュベローズ']},
+    B:{name:'Velvet Dawn',     ja:'ビロードの夜明け',desc:'夜明けの光に似た、やわらかな高揚感。ときめきを甘く包むオリエンタルフローラル。',                          notes:['ラズベリー','ローズ','ムスク']},
+    C:{name:'Tender Armor',    ja:'優しい鎧',      desc:'強さと温かさを同時に纏う。愛することへの勇気を与えるウッディフローラル。',                                 notes:['ピオニー','シダーウッド','ウォームムスク']},
+    D:{name:'Lullaby No.2',    ja:'子守唄 第二番', desc:'大切な人のそばで眠るような、完全な安心感。香りの中の平和な場所。',                                        notes:['パウダリームスク','アイリス','ホワイトアンバー']},
+  },
+};
+const LOVE = {
+  name:'LOVE', ja:'原初の愛 — Chapter 0',
+  desc:'すべての香りの根源。愛することを選んだ人だけが到達する、境界のない場所。カテゴリーを超えた、ただ一つの香り。',
+  notes:['ローズアブソリュート','ウード','ホワイトムスク','ゴールデンアンバー'],
+};
+
+// ── Profiles ──────────────────────────────────────────
+const PROF = {
+  'L-O-C':{name:'The Illuminated',    desc:'光の中に強さを宿し、静かな愛を知る。清潔な自由と深い内省の間を行き来する、複雑な魂を持っています。'},
+  'L-C-O':{name:'The Tender Light',   desc:'光と温もりが混ざり合う場所に住む人。あなたの香りは、他者をそっと照らす優しい灯火のようです。'},
+  'O-L-C':{name:'The Silent Power',   desc:'内に秘めた強さを静けさで包む。言葉にならない深さを持つ、稀有な人です。'},
+  'O-C-L':{name:'The Warm Sovereign', desc:'強さと温もりを同時に纏う、矛盾した美しさ。あなたの存在そのものが、香りになる。'},
+  'C-L-O':{name:'The Open Heart',     desc:'愛することを恐れない、光の中の温もり。あなたの周りには、自然と人が集まります。'},
+  'C-O-L':{name:'The Deep Warmth',    desc:'深い愛と強い芯を持つ。その温もりは表面的ではなく、魂の底から湧き出るものです。'},
+};
+
+// ── Scoring ───────────────────────────────────────────
+function calc(ans) {
+  const s = {L:0, O:0, C:0};
+  const [q1,q2,q3,q4,q5] = ans;
+  if(q1==='A'){s.L+=2;s.C+=1;} else if(q1==='B'){s.L+=1;s.C+=1;} else if(q1==='C'){s.O+=3;} else{s.C+=3;}
+  if(q2==='A'){s.L+=1;} else if(q2==='B'){s.O+=1;s.C+=1;} else if(q2==='C'){s.C+=2;} else{s.L+=1;}
+  if(q3==='A'){s.L+=2;} else if(q3==='B'){s.O+=2;} else if(q3==='C'){s.C+=2;} else{s.L+=1;s.O+=1;}
+  if(q4==='A'){s.L+=2;} else if(q4==='B'){s.C+=2;} else if(q4==='C'){s.O+=2;} else{s.L+=2;}
+  const hasLove = q5==='A';
+  if(q5==='A'){s.C+=1;} else if(q5==='B'){s.L+=2;} else if(q5==='C'){s.O+=2;} else{s.C+=1;s.L+=1;}
+  const sorted = Object.entries(s).sort((a,b)=>b[1]-a[1]);
+  const keys = sorted.map(e=>e[0]);
+  return { keys, hasLove,
+    core:    CAT[keys[0]][q1] || CAT[keys[0]]['A'],
+    hidden:  CAT[keys[1]][q3] || CAT[keys[1]]['A'],
+    balance: CAT[keys[2]][q4] || CAT[keys[2]]['A'],
+    profKey: keys.join('-'),
+  };
+}
+
+// ── State ─────────────────────────────────────────────
+let cur = 0, ans = [];
+
+// ── Transitions ───────────────────────────────────────
+function go(id, delay=0) {
+  setTimeout(()=>{
+    document.querySelectorAll('.s').forEach(s=>{ s.classList.remove('in'); s.classList.add('out'); });
+    setTimeout(()=>{
+      document.querySelectorAll('.s').forEach(s=>s.classList.remove('out'));
+      document.getElementById(id).classList.add('in');
+    }, 500);
+  }, delay);
+}
+
+// ── Question rendering ─────────────────────────────────
+function render() {
+  const q = QS[cur];
+  document.getElementById('progress').innerHTML =
+    QS.map((_,i)=>`<div class="pdot${i<=cur?' on':''}"></div>`).join('');
+  document.getElementById('q-label').textContent = q.label;
+  document.getElementById('q-text').textContent  = q.text;
+  document.getElementById('q-sub').textContent   = q.sub;
+  document.getElementById('options').innerHTML = q.opts.map(o=>`
+    <button class="opt${ans[cur]===o.v?' sel':''}" onclick="pick('${o.v}')">
+      <span class="circle"></span><span>${o.t}</span>
+    </button>`).join('');
+  document.getElementById('btn-back').style.visibility = cur===0 ? 'hidden':'visible';
+}
+
+function pick(v) {
+  ans[cur] = v;
+  render();
+  setTimeout(()=>{
+    if(cur < QS.length-1){ cur++; render(); }
+    else { finish(); }
+  }, 360);
+}
+function back() { if(cur>0){ cur--; render(); } }
+
+function finish() {
+  go('sl');
+  setTimeout(()=>{ buildResult(); go('sr'); }, 2200);
+}
+
+function buildResult() {
+  const r = calc(ans);
+  const prof = PROF[r.profKey] || {name:'The Rare One', desc:'カテゴリーを超えた、唯一無二の香りの持ち主。'};
+  document.getElementById('r-profile').textContent = prof.name;
+  document.getElementById('r-desc').textContent    = prof.desc;
+
+  const rows = [
+    {role:'Core Scent &nbsp;·&nbsp; 本質の香り',      f:r.core   },
+    {role:'Hidden Scent &nbsp;·&nbsp; もう一つの自分', f:r.hidden },
+    {role:'Balance Scent &nbsp;·&nbsp; 日常の伴走者',  f:r.balance},
+  ];
+  let html = rows.map(row=>`
+    <div class="card">
+      <div class="card-role">${row.role}</div>
+      <div class="card-name">${row.f.name}</div>
+      <div class="card-ja">${row.f.ja}</div>
+      <div class="card-desc">${row.f.desc}</div>
+      <div class="tags">${row.f.notes.map(n=>`<span class="tag">${n}</span>`).join('')}</div>
+    </div>`).join('');
+  if(r.hasLove) html += `
+    <div class="card love-card">
+      <div class="card-role">Chapter 0 &nbsp;—&nbsp; Special Connection</div>
+      <div class="card-name">${LOVE.name}</div>
+      <div class="card-ja">${LOVE.ja}</div>
+      <div class="card-desc">${LOVE.desc}</div>
+      <div class="tags">${LOVE.notes.map(n=>`<span class="tag">${n}</span>`).join('')}</div>
+    </div>`;
+  document.getElementById('cards').innerHTML = html;
+}
+
+function start()  { cur=0; ans=[]; go('sq'); setTimeout(render,600); }
+function retry()  { go('si'); }
+function goLine() { alert('LINE公式アカウントのURLをここに設定してください。'); }
+function share()  {
+  const name = document.getElementById('r-profile').textContent;
+  if(navigator.share){ navigator.share({title:'Scent Finder',text:`私のフレグランスプロフィールは「${name}」でした。`,url:location.href}); }
+  else { navigator.clipboard.writeText(location.href).then(()=>alert('URLをコピーしました。')); }
+}
+
+document.getElementById('si').classList.add('in');
+</script>
+</body>
+</html>

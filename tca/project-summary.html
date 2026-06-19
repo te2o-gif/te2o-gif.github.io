@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THEキャラ EC プロジェクト全体まとめ｜コンテンツシード × LIME</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif; font-size: 14px; color: #1a1a1a; background: #f5f5f5; line-height: 1.6; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+
+  /* Header */
+  .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); color: #fff; border-radius: 12px; padding: 32px 36px; margin-bottom: 24px; }
+  .header .tag { display: inline-block; background: rgba(255,255,255,0.15); color: #e0e0e0; font-size: 11px; padding: 3px 10px; border-radius: 20px; margin-bottom: 12px; letter-spacing: 1px; text-transform: uppercase; }
+  .header h1 { font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+  .header .subtitle { color: #a0aec0; font-size: 14px; margin-bottom: 20px; }
+  .header-meta { display: flex; gap: 32px; flex-wrap: wrap; margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+  .header-meta-item { }
+  .header-meta-item .label { font-size: 11px; color: #718096; letter-spacing: 0.5px; text-transform: uppercase; }
+  .header-meta-item .value { font-size: 14px; color: #e2e8f0; font-weight: 600; margin-top: 2px; }
+
+  /* Section */
+  .section { background: #fff; border-radius: 10px; padding: 28px 32px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .section-title { font-size: 17px; font-weight: 700; color: #0f3460; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #e8f0fe; display: flex; align-items: center; gap: 8px; }
+  .section-title .icon { font-size: 18px; }
+
+  /* Cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 4px; }
+  .card { background: #f7f9fc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; }
+  .card .card-label { font-size: 11px; color: #718096; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .card .card-value { font-size: 15px; font-weight: 700; color: #1a1a2e; }
+  .card .card-sub { font-size: 12px; color: #718096; margin-top: 4px; }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+  th { background: #f0f4ff; color: #0f3460; font-weight: 600; padding: 9px 12px; text-align: left; border-bottom: 2px solid #dbeafe; white-space: nowrap; }
+  td { padding: 9px 12px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #fafbff; }
+
+  /* Badge */
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .badge-high { background: #fee2e2; color: #b91c1c; }
+  .badge-mid { background: #fef3c7; color: #b45309; }
+  .badge-midlow { background: #dbeafe; color: #1d4ed8; }
+  .badge-low { background: #d1fae5; color: #047857; }
+  .badge-none { background: #f3f4f6; color: #6b7280; }
+  .badge-lime { background: #e0e7ff; color: #3730a3; }
+  .badge-cs { background: #ecfdf5; color: #065f46; }
+  .badge-auto { background: #fdf2f8; color: #7e22ce; }
+  .badge-collab { background: #fff7ed; color: #9a3412; }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 24px; }
+  .timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: #dbeafe; }
+  .timeline-item { position: relative; margin-bottom: 18px; }
+  .timeline-item::before { content: ''; position: absolute; left: -20px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: #3b82f6; border: 2px solid #fff; box-shadow: 0 0 0 2px #3b82f6; }
+  .timeline-item.milestone::before { background: #f59e0b; box-shadow: 0 0 0 2px #f59e0b; }
+  .timeline-date { font-size: 11px; font-weight: 700; color: #3b82f6; letter-spacing: 0.5px; text-transform: uppercase; }
+  .timeline-item.milestone .timeline-date { color: #d97706; }
+  .timeline-title { font-size: 14px; font-weight: 600; color: #1a1a2e; margin-top: 2px; }
+  .timeline-sub { font-size: 12px; color: #718096; margin-top: 3px; }
+
+  /* Risk */
+  .risk-block { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .risk-card { border-radius: 8px; padding: 14px 16px; border-left: 4px solid; }
+  .risk-card.high { background: #fff5f5; border-color: #e53e3e; }
+  .risk-card.mid { background: #fffbf0; border-color: #dd6b20; }
+  .risk-card.low { background: #f0fff4; border-color: #38a169; }
+  .risk-card .risk-title { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .risk-card.high .risk-title { color: #c53030; }
+  .risk-card.mid .risk-title { color: #c05621; }
+  .risk-card.low .risk-title { color: #276749; }
+  .risk-card .risk-body { font-size: 12px; color: #4a5568; line-height: 1.7; }
+
+  /* Hearing phases */
+  .phase-block { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .phase-card { background: #f7f9fc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; }
+  .phase-card .phase-header { font-size: 12px; font-weight: 700; color: #fff; background: #0f3460; padding: 4px 10px; border-radius: 4px; display: inline-block; margin-bottom: 10px; }
+  .phase-card ul { list-style: none; padding: 0; }
+  .phase-card ul li { font-size: 12px; color: #374151; padding: 4px 0; border-bottom: 1px solid #e5e7eb; display: flex; align-items: flex-start; gap: 6px; }
+  .phase-card ul li:last-child { border-bottom: none; }
+  .phase-card ul li::before { content: '▸'; color: #3b82f6; font-size: 10px; margin-top: 2px; flex-shrink: 0; }
+
+  /* Stakeholder grid */
+  .stakeholder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .stakeholder-group h3 { font-size: 13px; font-weight: 700; color: #0f3460; margin-bottom: 12px; padding: 6px 12px; background: #e8f0fe; border-radius: 4px; }
+  .person-card { display: flex; flex-direction: column; padding: 10px 14px; border: 1px solid #e5e7eb; border-radius: 6px; margin-bottom: 8px; }
+  .person-card .person-name { font-weight: 700; font-size: 13px; }
+  .person-card .person-org { font-size: 11px; color: #3b82f6; font-weight: 600; }
+  .person-card .person-role { font-size: 12px; color: #6b7280; margin-top: 2px; }
+  .person-card .person-note { font-size: 11px; color: #9ca3af; margin-top: 3px; font-style: italic; }
+
+  /* Ops blocks */
+  .ops-category { margin-bottom: 16px; }
+  .ops-category-header { font-size: 12px; font-weight: 700; background: #1a1a2e; color: #e2e8f0; padding: 5px 12px; border-radius: 4px; margin-bottom: 8px; display: inline-block; }
+  .ops-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; }
+  .ops-item { display: flex; align-items: flex-start; gap: 8px; padding: 8px 12px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; font-size: 12px; }
+  .ops-item .ops-no { color: #9ca3af; font-size: 11px; width: 20px; flex-shrink: 0; }
+  .ops-item .ops-content { flex: 1; }
+  .ops-item .ops-name { font-weight: 600; color: #374151; }
+  .ops-item .ops-tobe { margin-top: 2px; }
+
+  /* Footer */
+  .footer { text-align: center; color: #9ca3af; font-size: 11px; margin-top: 32px; padding-bottom: 16px; }
+
+  @media(max-width: 700px) {
+    .risk-block, .phase-block, .stakeholder-grid { grid-template-columns: 1fr; }
+    .header-meta { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="tag">CSD / EC Replatform Project</div>
+    <h1>THEキャラ EC プロジェクト全体まとめ</h1>
+    <p class="subtitle">株式会社コンテンツシード × LIME × Artpeace｜MakeShop → FlexBX2 移行 &amp; 業務BPO移管</p>
+    <div class="header-meta">
+      <div class="header-meta-item">
+        <div class="label">クライアント</div>
+        <div class="value">株式会社コンテンツシード</div>
+      </div>
+      <div class="header-meta-item">
+        <div class="label">ECサイト名</div>
+        <div class="value">THEキャラ（the-chara.com）</div>
+      </div>
+      <div class="header-meta-item">
+        <div class="label">現プラットフォーム</div>
+        <div class="value">MakeShop</div>
+      </div>
+      <div class="header-meta-item">
+        <div class="label">移行先</div>
+        <div class="value">FlexBX2</div>
+      </div>
+      <div class="header-meta-item">
+        <div class="label">リリース予定</div>
+        <div class="value">2026年9月30日</div>
+      </div>
+      <div class="header-meta-item">
+        <div class="label">契約開始</div>
+        <div class="value">2026年10月1日</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 事業概要 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🏪</span> サイト・事業概要</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-label">サイト名</div>
+        <div class="card-value">THEキャラ（ザッキャラ）</div>
+        <div class="card-sub">アニメ・漫画キャラクターグッズ自社EC</div>
+      </div>
+      <div class="card">
+        <div class="card-label">会員数（全体）</div>
+        <div class="card-value">206,256名</div>
+        <div class="card-sub">RFM対象：74,892名（乖離が課題）</div>
+      </div>
+      <div class="card">
+        <div class="card-label">現在の販売構成</div>
+        <div class="card-value">事後・再販 80%</div>
+        <div class="card-sub">先行販売拡大が戦略方針</div>
+      </div>
+      <div class="card">
+        <div class="card-label">売上目標（試算）</div>
+        <div class="card-value">7.4〜12.0億</div>
+        <div class="card-sub">KPI凍結前に経営と合意要</div>
+      </div>
+      <div class="card">
+        <div class="card-label">倉庫</div>
+        <div class="card-value">滝山倉庫</div>
+        <div class="card-sub">WMS未導入（売り越しリスク高）</div>
+      </div>
+      <div class="card">
+        <div class="card-label">他サイト</div>
+        <div class="card-value">アオペラ・一迅社</div>
+        <div class="card-sub">移管可否は今後ヒアリングで確定</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 20px; background: #fffbf0; border: 1px solid #fde68a; border-radius: 8px; padding: 14px 16px;">
+      <div style="font-size: 12px; font-weight: 700; color: #92400e; margin-bottom: 6px;">現状の主要課題（Phase0分析で判明）</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; font-size: 12px; color: #374151;">
+        <div>・LCP 33.4秒（表示速度致命的）</div>
+        <div>・注文確認画面 離脱率 8.62%</div>
+        <div>・ALT未整備・SEO設計不全</div>
+        <div>・P-MAX依存 65%（計測分断）</div>
+        <div>・出荷帳票 1タイトル40〜60分手作業</div>
+        <div>・CRM/MA 未着手</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 関係者マップ -->
+  <div class="section">
+    <div class="section-title"><span class="icon">👥</span> 関係者マップ</div>
+    <div class="stakeholder-grid">
+      <div class="stakeholder-group">
+        <h3>▼ プロジェクト推進側（LIME / SHISHI / Artpeace）</h3>
+        <div class="person-card">
+          <div class="person-name">光田さん</div>
+          <div class="person-org">SHISHI社員 / LIME役員（兼任）</div>
+          <div class="person-role">PM・統括・戦略</div>
+          <div class="person-note">※「LIMEの光田さん」は不正確。所属はSHISHI。</div>
+        </div>
+        <div class="person-card">
+          <div class="person-name">森さん</div>
+          <div class="person-org">LIME役員</div>
+          <div class="person-role">システム構築担当</div>
+        </div>
+        <div class="person-card">
+          <div class="person-name">高野さん</div>
+          <div class="person-org">ライムグループ</div>
+          <div class="person-role">データ分析・KPI・BI</div>
+        </div>
+        <div class="person-card">
+          <div class="person-name">水田さん</div>
+          <div class="person-org">ライムグループ</div>
+          <div class="person-role">上流工程・契約推進・要件調整</div>
+        </div>
+        <div class="person-card">
+          <div class="person-name">渡辺さん</div>
+          <div class="person-org">ライムグループ</div>
+          <div class="person-role">システム現場開発</div>
+        </div>
+        <div class="person-card">
+          <div class="person-name">新井（荒井）</div>
+          <div class="person-org">Artpeace</div>
+          <div class="person-role">PMO・運用移管監督・SLA設計</div>
+        </div>
+      </div>
+      <div class="stakeholder-group">
+        <h3>▼ クライアント側（コンテンツシード）</h3>
+        <div class="person-card">
+          <div class="person-name">大塚さん</div>
+          <div class="person-org">社長</div>
+          <div class="person-role">最終承認者</div>
+        </div>
+        <div class="person-card">
+          <div class="person-name">新倉さん</div>
+          <div class="person-org">役員</div>
+          <div class="person-role">現場統括・意思決定者</div>
+        </div>
+        <div class="person-card">
+          <div class="person-name">片桐さん</div>
+          <div class="person-org">現場運営スタッフ（先輩）</div>
+          <div class="person-role">EC全般運用・業務棚卸し担当</div>
+          <div class="person-note">金髪ボブ。商品登録・受注・広告・LP制作・在庫管理まで担当</div>
+        </div>
+        <div class="person-card">
+          <div class="person-name">関口さん</div>
+          <div class="person-org">現場運営スタッフ（後輩）</div>
+          <div class="person-role">ECアナリスト</div>
+          <div class="person-note">「このままなら辞める」発言あり → 体制変更の緊急度高</div>
+        </div>
+        <div class="person-card">
+          <div class="person-name">八重樫さん</div>
+          <div class="person-org">CSチーム</div>
+          <div class="person-role">問い合わせ対応</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WBS / マイルストーン -->
+  <div class="section">
+    <div class="section-title"><span class="icon">📅</span> WBS サマリー &amp; マイルストーン</div>
+    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 28px;">
+      <div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">2026年 6月 上旬</div>
+            <div class="timeline-title">キックオフ・推進体制確定</div>
+            <div class="timeline-sub">FlexBX2環境構築、ギャップ分析開始</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">6月中旬〜下旬</div>
+            <div class="timeline-title">要件定義・ヒアリング集中期</div>
+            <div class="timeline-sub">高影響項目を優先ヒアリング（受発注・在庫・移行・連携）</div>
+          </div>
+          <div class="timeline-item milestone">
+            <div class="timeline-date">7月31日 ★</div>
+            <div class="timeline-title">FlexBX2 要件凍結（フリーズ）</div>
+            <div class="timeline-sub">以降の業務要件変更は変更管理で統制</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">8月〜9月上旬</div>
+            <div class="timeline-title">開発・デザイン制作</div>
+            <div class="timeline-sub">テンプレート実装、外部連携、SEO、THEキャラ特有実装</div>
+          </div>
+          <div class="timeline-item milestone">
+            <div class="timeline-date">9月10日 ★</div>
+            <div class="timeline-title">機能フリーズ</div>
+            <div class="timeline-sub">以降は不具合修正のみ</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">9月中旬〜下旬</div>
+            <div class="timeline-title">データ移行・受入テスト</div>
+            <div class="timeline-sub">会員206,256名・商品・受注・ポイント移行</div>
+          </div>
+          <div class="timeline-item milestone">
+            <div class="timeline-date">9月30日 ★</div>
+            <div class="timeline-title">本番リリース・公開（OPEN）</div>
+            <div class="timeline-sub">旧サイト(MakeShop)停止・301適用</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">10月1日</div>
+            <div class="timeline-title">契約開始・本格運用</div>
+            <div class="timeline-sub">LIME運用体制スタート</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <table>
+          <thead>
+            <tr><th>フェーズ</th><th>主要タスク</th><th>担当</th><th>状況</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1. プロジェクト管理・要件定義</td><td>キックオフ・FlexBX2ギャップ分析・要件定義・移行スコープ確定</td><td>LIME / CS</td><td><span class="badge badge-high">進行中</span></td></tr>
+            <tr><td>2. ECサイトデザイン制作</td><td>IA設計・WF作成・デザインカンプ・テンプレート実装・バナー制作</td><td>LIME</td><td><span class="badge badge-none">未着手</span></td></tr>
+            <tr><td>3. ECシステム開発</td><td>環境構築・マスタ設計・決済連携・GoQ/倉庫連携・SEO・THEキャラ特有実装</td><td>LIME / FlexBXベンダー</td><td><span class="badge badge-none">未着手</span></td></tr>
+            <tr><td>4. データ移行</td><td>移行計画・商品/会員/受注/ポイント移行・検証</td><td>LIME</td><td><span class="badge badge-none">未着手</span></td></tr>
+            <tr><td>5. テスト・動作確認</td><td>結合テスト・決済テスト・全画面確認・受入テスト・速度確認</td><td>LIME / CS</td><td><span class="badge badge-none">未着手</span></td></tr>
+            <tr><td>6. リリース・OPEN準備</td><td>手順書・本番移行・DNS切替・旧サイト停止・初期監視</td><td>LIME</td><td><span class="badge badge-none">未着手</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 業務仕分け -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🔀</span> 業務仕分け（AS-IS → TO-BE）</div>
+    <p style="font-size: 12px; color: #6b7280; margin-bottom: 16px;">現状はコンテンツシード社が全業務を担当。以下の通りLIMEへ移管・協業化。<br>新井（Artpeace）は「LIME（運用）」担当として運用実務・移管監督を担う。</p>
+
+    <div class="ops-category">
+      <div class="ops-category-header">A. 戦略・分析・PMO｜<span style="color:#fcd34d">協業（LIME主導）</span></div>
+      <div class="ops-grid">
+        <div class="ops-item"><div class="ops-no">A</div><div class="ops-content"><div class="ops-name">全体EC戦略・方針策定</div><div class="ops-tobe"><span class="badge badge-collab">協業（LIME主導）</span> 光田＋CS</div></div></div>
+        <div class="ops-item"><div class="ops-no">A</div><div class="ops-content"><div class="ops-name">売上分析・顧客分析（GA4/CRM/RFM）</div><div class="ops-tobe"><span class="badge badge-collab">協業（LIME主導）</span> 高野＋CS</div></div></div>
+        <div class="ops-item"><div class="ops-no">A</div><div class="ops-content"><div class="ops-name">KPI設計・月次経営レポート</div><div class="ops-tobe"><span class="badge badge-lime">LIME</span> 高野</div></div></div>
+        <div class="ops-item"><div class="ops-no">A</div><div class="ops-content"><div class="ops-name">週次会議資料・営業会議資料</div><div class="ops-tobe"><span class="badge badge-lime">LIME（運用）</span> 新井</div></div></div>
+        <div class="ops-item"><div class="ops-no">A</div><div class="ops-content"><div class="ops-name">システム要件定義・改善提案</div><div class="ops-tobe"><span class="badge badge-lime">LIME</span> 森・渡邊</div></div></div>
+        <div class="ops-item"><div class="ops-no">A</div><div class="ops-content"><div class="ops-name">プロジェクト管理（PMO）</div><div class="ops-tobe"><span class="badge badge-lime">LIME</span> 高野</div></div></div>
+      </div>
+    </div>
+
+    <div class="ops-category">
+      <div class="ops-category-header">B. マーケ・広告｜<span style="color:#fcd34d">LIME（運用）</span></div>
+      <div class="ops-grid">
+        <div class="ops-item"><div class="ops-no">B</div><div class="ops-content"><div class="ops-name">Google広告・X広告 配信設定・運用</div><div class="ops-tobe"><span class="badge badge-lime">LIME（運用）</span> 新井</div></div></div>
+        <div class="ops-item"><div class="ops-no">B</div><div class="ops-content"><div class="ops-name">Criteo配信管理</div><div class="ops-tobe"><span class="badge badge-lime">LIME（運用）</span> 新井</div></div></div>
+        <div class="ops-item"><div class="ops-no">B</div><div class="ops-content"><div class="ops-name">LINE公式アカウント運用</div><div class="ops-tobe"><span class="badge badge-lime">LIME（運用）</span> 新井</div></div></div>
+        <div class="ops-item"><div class="ops-no">B</div><div class="ops-content"><div class="ops-name">X公式投稿・Instagram運用（現状未稼働）</div><div class="ops-tobe"><span class="badge badge-lime">LIME（運用）</span> 新井</div></div></div>
+        <div class="ops-item"><div class="ops-no">B</div><div class="ops-content"><div class="ops-name">メルマガ配信</div><div class="ops-tobe"><span class="badge badge-lime">LIME（運用）</span> 新井 ※MA導入で高度化検討</div></div></div>
+      </div>
+    </div>
+
+    <div class="ops-category">
+      <div class="ops-category-header">C. コンテンツ制作｜<span style="color:#fcd34d">LIME（運用）</span></div>
+      <div class="ops-grid">
+        <div class="ops-item"><div class="ops-no">C</div><div class="ops-content"><div class="ops-name">商品画像作成（Photoshop 800×800）</div><div class="ops-tobe"><span class="badge badge-lime">LIME（運用）</span> 新井</div></div></div>
+        <div class="ops-item"><div class="ops-no">C</div><div class="ops-content"><div class="ops-name">SNS告知画像作成（1200×675）</div><div class="ops-tobe"><span class="badge badge-lime">LIME（運用）</span> 新井</div></div></div>
+        <div class="ops-item"><div class="ops-no">C</div><div class="ops-content"><div class="ops-name">WordPressページ作成（月10〜15P）</div><div class="ops-tobe"><span class="badge badge-lime">LIME（運用）</span> 新井</div></div></div>
+        <div class="ops-item"><div class="ops-no">C</div><div class="ops-content"><div class="ops-name">バナー・特集LP・キャンペーンLPデザイン</div><div class="ops-tobe"><span class="badge badge-lime">LIME（運用）</span> 新井</div></div></div>
+        <div class="ops-item"><div class="ops-no">C</div><div class="ops-content"><div class="ops-name">プレスリリース作成</div><div class="ops-tobe"><span class="badge badge-lime">LIME（運用）</span> 新井</div></div></div>
+      </div>
+    </div>
+
+    <div class="ops-category">
+      <div class="ops-category-header">D. 商品登録｜<span style="color:#fcd34d">LIME（運用）</span>　※移管リスク：高</div>
+      <div class="ops-grid">
+        <div class="ops-item"><div class="ops-no">D</div><div class="ops-content"><div class="ops-name">CSV一括登録（MakeShopテンプレ）</div><div class="ops-tobe"><span class="badge badge-lime">LIME（運用）</span> 新井</div></div></div>
+        <div class="ops-item"><div class="ops-no">D</div><div class="ops-content"><div class="ops-name">タイトル連結くんでデータ整形</div><div class="ops-tobe"><span class="badge badge-auto">LIME（FlexBXで不要化予定）</span></div></div></div>
+        <div class="ops-item"><div class="ops-no">D</div><div class="ops-content"><div class="ops-name">カテゴリ・税・配送設定</div><div class="ops-tobe"><span class="badge badge-lime">LIME（運用）</span> 新井</div></div></div>
+        <div class="ops-item"><div class="ops-no">D</div><div class="ops-content"><div class="ops-name">画像FTP（FileZilla）アップロード</div><div class="ops-tobe"><span class="badge badge-auto">LIME（FlexBX管理画面化予定）</span></div></div></div>
+      </div>
+    </div>
+
+    <div class="ops-category">
+      <div class="ops-category-header">E. 受注・出荷｜<span style="color:#fcd34d">LIME（自動化）＋LIME（運用）</span>　※移管リスク：高</div>
+      <div class="ops-grid">
+        <div class="ops-item"><div class="ops-no">E</div><div class="ops-content"><div class="ops-name">受注〆・販売報告リスト作成</div><div class="ops-tobe"><span class="badge badge-auto">LIME（自動化）</span> 新井/森</div></div></div>
+        <div class="ops-item"><div class="ops-no">E</div><div class="ops-content"><div class="ops-name">ピッキング依頼リスト作成</div><div class="ops-tobe"><span class="badge badge-auto">LIME（自動化）</span> 新井/森</div></div></div>
+        <div class="ops-item"><div class="ops-no">E</div><div class="ops-content"><div class="ops-name">出荷依頼ファイル作成（5〜6点セット）</div><div class="ops-tobe"><span class="badge badge-auto">LIME（自動化）</span> 新井/森</div></div></div>
+        <div class="ops-item"><div class="ops-no">E</div><div class="ops-content"><div class="ops-name">GoQ取込・キャンセル処理</div><div class="ops-tobe"><span class="badge badge-auto">LIME（自動化）</span> 新井/森</div></div></div>
+        <div class="ops-item"><div class="ops-no">E</div><div class="ops-content"><div class="ops-name">滝山ピッキング結果ダブルチェック</div><div class="ops-tobe"><span class="badge badge-lime">LIME（運用）</span> 新井</div></div></div>
+        <div class="ops-item"><div class="ops-no">E</div><div class="ops-content"><div class="ops-name">発送完了メール確認</div><div class="ops-tobe"><span class="badge badge-lime">LIME（運用）</span> 新井</div></div></div>
+      </div>
+    </div>
+
+    <div class="ops-category">
+      <div class="ops-category-header">F〜K. 在庫管理・CS・経理・システム｜<span style="color:#fcd34d">LIME（運用）＋一部自動化</span></div>
+      <div class="ops-grid">
+        <div class="ops-item"><div class="ops-no">F</div><div class="ops-content"><div class="ops-name">滝山在庫スプシ更新・棚卸し・不足管理</div><div class="ops-tobe"><span class="badge badge-auto">LIME（自動化）</span> 新井/森</div></div></div>
+        <div class="ops-item"><div class="ops-no">G</div><div class="ops-content"><div class="ops-name">Re:lation問い合わせ・スマイルフォン対応</div><div class="ops-tobe"><span class="badge badge-lime">LIME（運用）</span> 新井</div></div></div>
+        <div class="ops-item"><div class="ops-no">H</div><div class="ops-content"><div class="ops-name">委託商品売上集計・決済代行請求管理</div><div class="ops-tobe"><span class="badge badge-lime">LIME（運用）</span> 新井</div></div></div>
+        <div class="ops-item"><div class="ops-no">K</div><div class="ops-content"><div class="ops-name">障害一次対応・定常保守・システム改修</div><div class="ops-tobe"><span class="badge badge-lime">LIME（運用）</span> 新井/森</div></div></div>
+        <div class="ops-item"><div class="ops-no">I</div><div class="ops-content"><div class="ops-name">商品企画・価格設定・MD・在庫戦略</div><div class="ops-tobe"><span class="badge badge-cs">CS主導</span>（LIMEは分析支援のみ）</div></div></div>
+        <div class="ops-item"><div class="ops-no">I</div><div class="ops-content"><div class="ops-name">EC店長業務（数値責任・企画判断）</div><div class="ops-tobe"><span class="badge badge-cs">CS継続</span>（移管後は戦略集中へ）</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 要件ヒアリング -->
+  <div class="section">
+    <div class="section-title"><span class="icon">📋</span> ECリプレイス ビジネス要件ヒアリング（29項目）</div>
+    <p style="font-size: 12px; color: #6b7280; margin-bottom: 16px;">Phase0（2〜4月）完了分析を前提に、6月中旬〜7月の集中ヒアリングを実施。7月末の業務要件凍結へ接続。</p>
+
+    <div class="phase-block">
+      <div class="phase-card">
+        <div class="phase-header">6月 中旬（最優先・高影響）</div>
+        <ul>
+          <li>受発注フロー全体像の業務要件（GoQ・滝山連携）</li>
+          <li>在庫管理ロジック・売り越し防止・WMS要否</li>
+          <li>出荷指示帳票自動化（5〜6点セット）</li>
+          <li>MakeShop→FlexBX データ移行範囲・粒度</li>
+          <li>外部連携の棚卸（GoQ・Criteo・GA4・倉庫等）</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <div class="phase-header">6月 下旬（高影響・継続）</div>
+        <ul>
+          <li>商品マスタ・SKU構造・属性設計</li>
+          <li>商品登録フロー標準化（タイトル連結くん等）</li>
+          <li>販売形態（先行販売・予約・事後通販・POPUP）</li>
+          <li>会員データ実態（206,256 vs 74,892の乖離）</li>
+          <li>ポイント残高・利用ルールの移行要件</li>
+          <li>売上目標・成長シナリオ（7.4〜12.0億）合意</li>
+          <li>EC役割再定義の業務影響</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <div class="phase-header">7月 上旬（中〜高影響）</div>
+        <ul>
+          <li>CRM/MA要件（セグメント・メルマガ・LINE連携）</li>
+          <li>決済・物流連携要件（決済代行/ヤマト/倉庫）</li>
+          <li>SEO要件（URL・IPページ・LCP・構造化データ）</li>
+          <li>広告計測要件（P-MAX/Criteo/フィード/タグ）</li>
+          <li>購入フロー要件（離脱8.62%対策）</li>
+          <li>商品ページ情報設計・検索/サジェスト・回遊</li>
+          <li>運用体制・意思決定フロー・SOP確定</li>
+          <li>他事業（アオペラ・一迅社）スコープ確定</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <div class="phase-header">7月 中旬〜下旬（残要件クローズ）</div>
+        <ul>
+          <li>並行稼働・カットオーバー要件（9月末安全確保）</li>
+          <li>チャネル統合導線（X→Google→P-MAX）</li>
+          <li>モバイル対応・表示速度要件</li>
+          <li>EC店長/アナリスト体制（片桐・関口役割）</li>
+          <li>BPO移管範囲・SLA/対応時間設計</li>
+          <li>OMO要件（店舗↔EC統合・2027要件）</li>
+          <li>将来ブランド展開・IP特殊販売システム拡張</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top: 16px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 12px 16px; font-size: 12px; color: #1e40af;">
+      <strong>★ 凍結スケジュール：</strong> 高・中〜高影響の全項目を7月末までに確定 → 業務要件フリーズ（2026/7/31）→ 以降の変更は変更管理で統制 → 9月末リリース
+    </div>
+  </div>
+
+  <!-- リスクと留意点 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">⚠️</span> 移管リスクと留意点</div>
+    <div class="risk-block">
+      <div class="risk-card high">
+        <div class="risk-title">高リスク領域</div>
+        <div class="risk-body">
+          <strong>受注・出荷フロー</strong><br>
+          独自フロー多数（GoQ・Excel・滝山連携）。1タイトルあたり40〜60分の手作業。SOP化＋並走→FlexBX移行後にAPI/WMS自動化。<br><br>
+          <strong>商品登録</strong><br>
+          タイトル連結くん・FTP・CSV等の属人化した独自手順。FlexBX標準化まで現手順維持。<br><br>
+          <strong>在庫管理</strong><br>
+          WMS未導入で売り越しリスク高。WMS導入を要件化・優先対応。
+        </div>
+      </div>
+      <div class="risk-card mid">
+        <div class="risk-title">中リスク領域</div>
+        <div class="risk-body">
+          <strong>CS（問合せ/電話）</strong><br>
+          Re:lation・スマイルフォンの品質・対応時間未定義。移管前にSLA設定必須。<br><br>
+          <strong>他事業（アオペラ・一迅社）</strong><br>
+          機能はTHEキャラと共通だが業務範囲・工数・データ分離未確定。ヒアリング→スコープ分離後に移管判断。<br><br>
+          <strong>コンテンツ/LP制作</strong><br>
+          クリエイティブ判断の属人スキル。LIME監修体制＋テンプレ化・SOPで対応。<br><br>
+          <strong>運用体制</strong><br>
+          片桐・関口の属人業務3名。並走期間の確保が前提。
+        </div>
+      </div>
+      <div class="risk-card low">
+        <div class="risk-title">低リスク・CS継続領域</div>
+        <div class="risk-body">
+          <strong>戦略・分析（協業型）</strong><br>
+          LIMEがPM・提案・分析を主導、CSが意思決定。着任直後から協業開始可能。<br><br>
+          <strong>MD・商品企画・価格設定</strong><br>
+          事業ドメイン。CS主導＋LIME数値・在庫支援。移管しない。<br><br>
+          <strong>不良対応・外部折衝</strong><br>
+          ジャッジを伴うためCS継続。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 接続システム全体像 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🔗</span> システム・外部連携全体像</div>
+    <table>
+      <thead>
+        <tr><th>区分</th><th>システム/サービス</th><th>役割</th><th>FlexBX移行後</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>ECプラットフォーム</td><td>MakeShop → <strong>FlexBX2</strong></td><td>EC基盤（商品・受注・会員・ポイント）</td><td>移行先</td></tr>
+        <tr><td>在庫・受注連携</td><td>GoQ（ごくう）</td><td>受注集計・在庫連携</td><td>API連携継続（自動化）</td></tr>
+        <tr><td>倉庫</td><td>滝山倉庫（USエンジ）</td><td>入出荷・ピッキング・梱包</td><td>出荷データ連携・自動化</td></tr>
+        <tr><td>配送</td><td>ヤマト運輸</td><td>配送・送り状発行</td><td>API連携</td></tr>
+        <tr><td>決済代行</td><td>決済代行会社</td><td>カード/各種Pay/後払い</td><td>直接契約・連携継続</td></tr>
+        <tr><td>広告</td><td>Google広告・X広告・Criteo</td><td>集客・リターゲティング</td><td>タグ再設定・フィード更新必須</td></tr>
+        <tr><td>計測</td><td>GA4・SearchConsole</td><td>サイト分析・SEO</td><td>タグ再設定</td></tr>
+        <tr><td>CRM/メール</td><td>MakeShop標準 → MA検討</td><td>メルマガ・会員コミュニケーション</td><td>MA/CRM導入で高度化検討</td></tr>
+        <tr><td>CS</td><td>Re:lation・スマイルフォン</td><td>問い合わせ・電話対応</td><td>LIME（運用）が継続</td></tr>
+        <tr><td>会計</td><td>会計ソフト連携</td><td>売上・請求管理</td><td>連携方式確認要</td></tr>
+        <tr><td>コンテンツ管理</td><td>WordPress（the-chara.com/blog）</td><td>イベント・カフェ・特集LP</td><td>一部FlexBXテンプレ化検討</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 片桐業務棚卸しの要点 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">📑</span> 片桐さん現業務の実態（業務棚卸し）</div>
+    <p style="font-size: 12px; color: #6b7280; margin-bottom: 14px;">現状、EC実務のほぼ全てを片桐さんが担当。以下が月次・日次で回っている業務範囲。</p>
+    <table>
+      <thead>
+        <tr><th>業務カテゴリ</th><th>具体内容</th><th>主な関連ツール</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>自社EC運営（THEキャラ）</td><td>商品登録・売上集計・請求管理・外部折衝・決済代行請求</td><td>MakeShop・GoQ・CSV</td></tr>
+        <tr><td>自社EC運営（アオペラ）</td><td>商品登録・出荷手配・在庫管理</td><td>MakeShop・滝山在庫スプシ</td></tr>
+        <tr><td>EC委託運営（一迅社）</td><td>商品登録・売上集計・在庫管理・請求・問い合わせ・出荷手配</td><td>MakeShop・Re:lation</td></tr>
+        <tr><td>CS対応</td><td>Re:lation（メール）・スマイルフォン（電話）のWEBチーム分</td><td>Re:lation・スマイルフォン</td></tr>
+        <tr><td>コンテンツ制作</td><td>イベント・カフェページ（WordPress）、業務委託確認、プレスリリース</td><td>WordPress</td></tr>
+        <tr><td>広告管理</td><td>Google広告・X広告・Criteo：配信設定・請求管理</td><td>Google広告・X広告・Criteo</td></tr>
+        <tr><td>データ分析</td><td>GA4レポート作成・確認</td><td>GA4</td></tr>
+        <tr><td>SNS/CRM</td><td>LINEリッチメニュー等クリエイティブ対応</td><td>LINE Official</td></tr>
+        <tr><td>資料作成</td><td>週次会議・月次資料（ザッキャラ・アオペラ・一迅社）・営業会議</td><td>Excel・PowerPoint</td></tr>
+        <tr><td>各サイト管理</td><td>コンテンツシード本体・リクルートサイト・Vtuberサイト（全てStudio）</td><td>Studio</td></tr>
+        <tr><td>在庫管理</td><td>滝山保管在庫シート管理・棚卸し反映・産廃手配</td><td>スプレッドシート</td></tr>
+        <tr><td>システム推進</td><td>新システム（入出庫関連）推進</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer">
+    作成：Artpeace（新井） ／ 最終更新：2026年6月12日<br>
+    本資料はTHEキャラECプロジェクトの全体俯瞰まとめです。詳細は各Excelファイル（ヒアリングリスト・業務仕分け表・WBS）を参照。
+  </div>
+
+</div>
+</body>
+</html>

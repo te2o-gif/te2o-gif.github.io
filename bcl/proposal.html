@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALOV 診断コンテンツ 体験設計提案 — 株式会社アートピース</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&display=swap');
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #b8962e;
+      --gold-light: #e8d5a0;
+      --dark: #1a1a1a;
+      --mid: #555;
+      --light: #888;
+      --border: #e0dbd0;
+      --bg-accent: #faf8f4;
+    }
+
+    html {
+      font-size: 15px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+      color: var(--dark);
+      background: #fff;
+      line-height: 1.9;
+    }
+
+    /* ── Layout ── */
+    .page {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 72px 56px 80px;
+    }
+
+    /* ── Header ── */
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 56px;
+    }
+    .doc-header-left .brand {
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .doc-header-left h1 {
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--dark);
+      letter-spacing: 0.02em;
+    }
+    .doc-header-right {
+      text-align: right;
+      font-size: 12px;
+      color: var(--light);
+      line-height: 2;
+      flex-shrink: 0;
+      padding-left: 32px;
+    }
+    .doc-header-right strong {
+      color: var(--mid);
+      font-weight: 400;
+    }
+
+    /* ── Gold rule ── */
+    .rule {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      margin: 32px 0;
+    }
+
+    /* ── Sections ── */
+    section {
+      margin-bottom: 52px;
+    }
+
+    /* ── Section heading ── */
+    h2 {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--dark);
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 .h2-accent {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    /* ── Body copy ── */
+    p {
+      font-size: 14px;
+      line-height: 2;
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── Thesis quote (featured) ── */
+    .thesis {
+      margin: 36px 0;
+      padding: 28px 32px;
+      border-left: 3px solid var(--gold);
+      background: var(--bg-accent);
+    }
+    .thesis-text {
+      font-size: 17px;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--dark);
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Core message ── */
+    .quote {
+      background: var(--bg-accent);
+      border-left: 2px solid var(--gold);
+      padding: 20px 24px;
+      margin: 28px 0;
+      font-size: 14px;
+      line-height: 2.05;
+      color: var(--dark);
+    }
+    .quote strong {
+      font-weight: 500;
+    }
+
+    /* ── Headline showcase ── */
+    .headline-showcase {
+      margin: 32px 0;
+      border: 1px solid var(--border);
+      padding: 28px 28px 20px;
+    }
+    .headline-showcase-label {
+      font-size: 10px;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .headline-list {
+      list-style: none;
+    }
+    .headline-list li {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--mid);
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.65;
+      letter-spacing: 0.03em;
+    }
+    .headline-list li:last-child { border-bottom: none; }
+    .headline-list li.featured {
+      font-size: 15px;
+      color: var(--dark);
+      font-weight: 400;
+    }
+    .headline-list li::before {
+      content: '— ';
+      color: var(--gold-light);
+    }
+
+    /* ── Sales note ── */
+    .value-note {
+      background: #fff;
+      border: 1px solid var(--gold-light);
+      padding: 24px 28px;
+      margin: 28px 0;
+    }
+    .value-note-label {
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .value-note p {
+      font-size: 14px;
+      line-height: 2;
+      color: var(--dark);
+      margin-bottom: 0;
+    }
+
+    /* ── Prototype cards ── */
+    .proto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .proto-card {
+      border: 1px solid var(--border);
+      padding: 24px;
+    }
+    .proto-card .label {
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .proto-card .title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--dark);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .proto-card .url a {
+      font-size: 11px;
+      color: var(--gold);
+      word-break: break-all;
+      font-family: 'Courier New', monospace;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 14px;
+    }
+    .proto-card .url a:hover { text-decoration: underline; }
+    .proto-card p {
+      font-size: 12px;
+      line-height: 1.85;
+      color: var(--mid);
+      margin-bottom: 0;
+    }
+
+    /* ── Funnel ── */
+    .funnel {
+      margin-top: 24px;
+    }
+    .funnel-step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-bottom: 4px;
+    }
+    .funnel-step .step-marker {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--gold);
+      letter-spacing: 0;
+      margin-top: 4px;
+    }
+    .funnel-step .step-body .step-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--dark);
+      margin-bottom: 3px;
+    }
+    .funnel-step .step-body .step-desc {
+      font-size: 12px;
+      color: var(--mid);
+      line-height: 1.75;
+    }
+    .funnel-arrow {
+      padding-left: 14px;
+      color: var(--gold-light);
+      font-size: 18px;
+      margin-bottom: 4px;
+      line-height: 1;
+    }
+
+    /* ── Closing ── */
+    .closing-box {
+      background: var(--bg-accent);
+      padding: 32px 36px;
+      margin-top: 28px;
+    }
+    .closing-box .closing-q {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--dark);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .closing-box p {
+      font-size: 13px;
+      color: var(--mid);
+    }
+
+    /* ── Footer ── */
+    .doc-footer {
+      margin-top: 64px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .doc-footer .company {
+      font-size: 12px;
+      color: var(--mid);
+      line-height: 2;
+    }
+    .doc-footer .company strong {
+      font-size: 13px;
+      color: var(--dark);
+      font-weight: 500;
+      display: block;
+    }
+    .doc-footer .ap-mark {
+      font-size: 10px;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* ── Print ── */
+    @media print {
+      html { font-size: 13px; }
+      .page { padding: 48px 40px 56px; }
+      .proto-grid { break-inside: avoid; }
+      section { break-inside: avoid; }
+      .thesis { break-inside: avoid; }
+      .headline-showcase { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="doc-header">
+    <div class="doc-header-left">
+      <div class="brand">Proposal</div>
+      <h1>ALOV 診断コンテンツ<br>体験設計提案</h1>
+    </div>
+    <div class="doc-header-right">
+      <strong>株式会社アートピース</strong><br>
+      代表取締役　新井哲雄<br>
+      2026年5月20日<br>
+      <br>
+      <strong>提出先</strong><br>
+      スタイリングライフ・ホールディングス<br>
+      BCLカンパニー　吹附様
+    </div>
+  </div>
+
+  <!-- Section 1 -->
+  <section>
+    <h2>
+      <span class="h2-accent">01 &nbsp;Our Role</span>
+      私たちが加えるのは、新しいコンセプトではありません
+    </h2>
+    <p>BCL様にはすでに、愛・自己愛・パートナーシップという強い思想があります。</p>
+    <p>アートピースが加えるのは、新しいコンセプトではありません。<br>
+    その思想が、お客様の中で<strong>「自分のことだ」と立ち上がる体験設計</strong>です。</p>
+    <p>香りを売るのではなく、香りと出会う前の感情、診断、言葉、購入導線までを一貫させることで、ALOVの世界観を、購入前から体感できる導線へと変換します。</p>
+  </section>
+
+  <!-- Section 2 -->
+  <section>
+    <h2>
+      <span class="h2-accent">02 &nbsp;Design Philosophy</span>
+      「香りを選ぶ診断」から、「自分の愛に耳を澄ませる体験」へ
+    </h2>
+
+    <p>多くのフレグランス診断は、好みや利用シーンをもとに香りを選ぶ設計が中心です。「どんな香りが好きですか？」「どんな場面で使いますか？」——もちろん、それも香りとの出会い方のひとつです。</p>
+
+    <p>一方で、ALOVが掲げる「Be loved. Be yourself.」の体験は、単なる好みの選択よりも、もう一歩内側にあると捉えました。</p>
+
+    <div class="thesis">
+      <div class="thesis-text">ALOVの診断は、香りを当てる診断ではなく、<br>
+      香りを通じて<strong>「まだ言葉になっていない自分の本音」</strong>に出会う体験です。</div>
+    </div>
+
+    <p>人は、自分の本音をいつも明確な言葉で理解しているわけではありません。けれど、ふと惹かれる香りや、なぜか選んでしまう情景の中には、今の自分が必要としている愛や安心感が表れることがあります。ALOVの診断は、その小さな反応を手がかりに、まだ言葉になっていない<strong>「私らしさ」</strong>と出会うための入口です。</p>
+
+    <p>なぜか惹かれる、なぜか落ち着く、なぜか今の自分に必要な気がする——その「なぜか」の部分に、その人の本音が出る。今回の診断は、その本音を無理に言語化させるのではなく、香りや情景への反応を通じて、自然に気づける体験として設計しています。</p>
+
+    <div class="quote">
+      香りは、ただ選ぶものではなく、<strong>今の自分の内側に耳を澄ませるきっかけ</strong>になるものです。<br>
+      診断は、正解を当てるものではなく、<strong>今の自分が反応する香りに出会う入口</strong>です。<br>
+      理性で選ばせるだけではなく、言葉になる前の感覚や、直感的に惹かれるものを拾う設計にすることで、<strong>「Be yourself.」というコンセプトが、購入前の体験として立ち上がります</strong>。
+    </div>
+
+    <div class="headline-showcase">
+      <div class="headline-showcase-label">Copy Direction — コピー方向性</div>
+      <ul class="headline-list">
+        <li class="featured">言葉になる前の本音を、香りがそっと連れてくる</li>
+        <li>まだ言葉にならない愛を、香りで知る</li>
+        <li>なぜか惹かれる。その感覚の奥に、本音がある</li>
+        <li>香りは、今の自分を映す小さな鏡になる</li>
+        <li>香りで、自分の本音に気づく</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Section 3 -->
+  <section>
+    <h2>
+      <span class="h2-accent">03 &nbsp;Prototype</span>
+      まず、体験してください
+    </h2>
+    <p>2つの、まったく異なるアプローチで設計しました。どちらも「選ぶ」ではなく「感じる」設計です。</p>
+
+    <div class="proto-grid">
+      <div class="proto-card">
+        <div class="label">A案</div>
+        <div class="title">「ひとことで始まる」型</div>
+        <div class="url"><a href="https://cheerful-platypus-e0a782.netlify.app" target="_blank">https://cheerful-platypus-e0a782.netlify.app</a></div>
+        <p>「今夜、ひとことだけ書いてください。」<br>
+        言葉を通じて今の自分をそっと外に出す。その奥にある感情を受け取り、呼応した問いを返す。まだ整理しきれていない本音に触れながら、Chapterが開かれます。</p>
+      </div>
+      <div class="proto-card">
+        <div class="label">B案</div>
+        <div class="title">「情景」型</div>
+        <div class="url"><a href="https://spectacular-licorice-04e660.netlify.app" target="_blank">https://spectacular-licorice-04e660.netlify.app</a></div>
+        <p>言葉も、説明もない。全画面に広がる情景を、感覚だけで選ぶ。理性で考える前に自分が惹かれたものを選ぶことで、言葉になる前の直感からChapterに出会う体験です。</p>
+      </div>
+    </div>
+    <p style="font-size:12px; color:var(--light); margin-top:16px;">どちらも2分以内で体験できます。スマートフォンでもご覧いただけます。</p>
+  </section>
+
+  <!-- Section 4 -->
+  <section>
+    <h2>
+      <span class="h2-accent">04 &nbsp;Customer Journey</span>
+      診断の先に設計していること
+    </h2>
+    <p>診断は入口です。その先に、ブランド体験から購入・継続接点へつながる導線を設計します。</p>
+
+    <div class="funnel">
+      <div class="funnel-step">
+        <div class="step-marker">01</div>
+        <div class="step-body">
+          <div class="step-title">診断完了</div>
+          <div class="step-desc">今の自分に響くChapterに出会う</div>
+        </div>
+      </div>
+      <div class="funnel-arrow">↓</div>
+      <div class="funnel-step">
+        <div class="step-marker">02</div>
+        <div class="step-body">
+          <div class="step-title">LINE登録</div>
+          <div class="step-desc">「あなたのChapterの詳細を受け取る」</div>
+        </div>
+      </div>
+      <div class="funnel-arrow">↓</div>
+      <div class="funnel-step">
+        <div class="step-marker">03</div>
+        <div class="step-body">
+          <div class="step-title">Chapter別コミュニケーション</div>
+          <div class="step-desc">一人ひとりの感情に合った言葉で、パーソナルに届ける</div>
+        </div>
+      </div>
+      <div class="funnel-arrow">↓</div>
+      <div class="funnel-step">
+        <div class="step-marker">04</div>
+        <div class="step-body">
+          <div class="step-title">ミニセット</div>
+          <div class="step-desc">「まずは、自分の感覚で確かめてください。」</div>
+        </div>
+      </div>
+      <div class="funnel-arrow">↓</div>
+      <div class="funnel-step">
+        <div class="step-marker">05</div>
+        <div class="step-body">
+          <div class="step-title">本品購入</div>
+          <div class="step-desc">体験した納得感と、自分への理解が購入の後押しになる</div>
+        </div>
+      </div>
+      <div class="funnel-arrow">↓</div>
+      <div class="funnel-step">
+        <div class="step-marker">06</div>
+        <div class="step-body">
+          <div class="step-title">次のChapterへ</div>
+          <div class="step-desc">自分らしさは変化する。だから、また戻ってくる理由が生まれる</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="value-note" style="margin-top:32px;">
+      <div class="value-note-label">診断が生み出す納得感</div>
+      <p>この診断の価値は、香りをおすすめすることだけではありません。お客様自身が「<strong>だから私はこの香りに惹かれたんだ</strong>」と納得できることです。その納得があるから、香りは単なる商品ではなく、<strong>「今の自分に必要なもの」</strong>として受け取られます。</p>
+    </div>
+
+    <p style="margin-top:16px;">ALOVのChapter構造は、一度きりの診断で終わるものではありません。季節、心境、パートナーシップ、自分自身との向き合い方によって、響く香りは変化します。だからこそ診断は、初回購入の入口であると同時に、半年後・一年後にまた戻ってきたくなるブランド接点にもなります。</p>
+  </section>
+
+  <!-- Section 5 -->
+  <section>
+    <h2>
+      <span class="h2-accent">05 &nbsp;What We Do</span>
+      アートピースにできること
+    </h2>
+    <p>アートピースが行うのは、先方の世界観を上書きすることではありません。</p>
+    <p>ALOVがすでに持っている思想を、お客様が自分ごととして受け取り、自然に次の行動へ進める体験へ<strong>翻訳すること</strong>です。</p>
+    <p>診断コンテンツの設計・開発、LINE連携によるCRM構築、ECサイト構築、Chapter別のコミュニケーション設計、月次での改善運用まで、一気通貫で伴走します。</p>
+    <p>森川先生の心理学的知見、吹附さんが大切にされているブランド思想、そしてお客様が実際に体験する導線——この3つが分断されない状態をつくることが、アートピースが提供できる価値です。</p>
+    <p>ALOVの思想を「読むもの」「説明されるもの」で終わらせず、お客様自身が、自分の中にある愛や本音に気づき、その先で香りと出会える体験へと設計していきます。</p>
+  </section>
+
+  <!-- Closing -->
+  <section>
+    <h2>
+      <span class="h2-accent">06 &nbsp;Next Step</span>
+      体験の上で、お聞きしたいことがあります
+    </h2>
+    <div class="closing-box">
+      <div class="closing-q">「どちらがALOVの世界観に近かったですか？」</div>
+      <p>現時点では、私たちはA案の方が「Be loved. Be yourself.」の体験に近い可能性があると考えています。ただ、それはあくまで私たちの解釈です。</p>
+      <p style="margin-top:12px;">このブランドを誰より深く考えている吹附さんに体験していただいた上で、どちらの方向性がALOVらしいかを、一緒に磨いていきたいと考えています。</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div class="doc-footer">
+    <div class="company">
+      <strong>株式会社アートピース</strong>
+      代表取締役　新井哲雄<br>
+      https://artpeace.jp
+    </div>
+    <div class="ap-mark">Artpeace Inc.</div>
+  </div>
+
+</div>
+</body>
+</html>

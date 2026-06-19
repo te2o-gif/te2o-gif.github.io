@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>営業準備資料 — ヤクモ家具製作所株式会社 2026-06-12</title>
+<style>
+  :root {
+    --primary: #2D4A3E;
+    --accent: #7A9E7E;
+    --warn: #C0392B;
+    --bg: #F9F7F4;
+    --card: #FFFFFF;
+    --border: #E0D9CF;
+    --text: #2C2C2C;
+    --muted: #6B6B6B;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Hiragino Sans", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .header {
+    background: var(--primary);
+    color: white;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+  }
+  .header h1 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+  .header .meta { font-size: 0.9rem; opacity: 0.85; }
+  .badge {
+    display: inline-block;
+    background: #7A9E7E;
+    color: white;
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin-left: 0.5rem;
+  }
+  .badge.urgent { background: #E74C3C; }
+  .badge.warn { background: #E67E22; }
+  section { margin-bottom: 2rem; }
+  h2 {
+    font-size: 1.1rem;
+    color: var(--primary);
+    border-left: 4px solid var(--accent);
+    padding-left: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  th {
+    background: var(--primary);
+    color: white;
+    text-align: left;
+    padding: 0.7rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #F5F3F0; }
+  .pattern-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .pattern-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+  .pattern-card.recommended {
+    border-color: var(--accent);
+    border-width: 2px;
+    position: relative;
+  }
+  .pattern-card.recommended::before {
+    content: "★ 推奨";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: white;
+    padding: 0.15rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .pattern-card h3 {
+    color: var(--primary);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+  }
+  .price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 0.5rem 0;
+  }
+  .price small { font-size: 0.75rem; font-weight: normal; color: var(--muted); }
+  ul { padding-left: 1.2rem; }
+  li { margin-bottom: 0.4rem; font-size: 0.9rem; }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .pos-card {
+    border-left: 4px solid #27AE60;
+    padding: 1rem 1.25rem;
+    background: white;
+    border-radius: 0 10px 10px 0;
+  }
+  .neg-card {
+    border-left: 4px solid #E74C3C;
+    padding: 1rem 1.25rem;
+    background: white;
+    border-radius: 0 10px 10px 0;
+  }
+  .pos-card h3 { color: #27AE60; font-size: 0.9rem; margin-bottom: 0.75rem; }
+  .neg-card h3 { color: #E74C3C; font-size: 0.9rem; margin-bottom: 0.75rem; }
+  .highlight {
+    background: #FFF8E1;
+    border: 1px solid #F0C040;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+  }
+  .action-list {
+    counter-reset: action;
+  }
+  .action-item {
+    counter-increment: action;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    background: white;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .action-item::before {
+    content: counter(action);
+    background: var(--primary);
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .q-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+  }
+  .q-item.avoid {
+    border-color: #E74C3C;
+    color: var(--warn);
+    text-decoration: line-through;
+    opacity: 0.7;
+  }
+  .q-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 0.75rem;
+    margin-bottom: 0.3rem;
+    text-transform: uppercase;
+  }
+  .diff-point {
+    background: #E8F5E9;
+    border: 1px solid #A5D6A7;
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="meta">営業準備資料</div>
+  <h1>ヤクモ家具製作所株式会社 <span class="badge">初回商談準備</span></h1>
+  <div class="meta" style="margin-top: 1rem;">
+    📅 商談予定日：<strong>2026-06-15（月）</strong> &nbsp;|&nbsp;
+    👤 担当：寺本様（teramoto@yakumo.jp / 0853-27-9895）&nbsp;|&nbsp;
+    流入元：futureshop紹介 &nbsp;|&nbsp;
+    作成：2026-06-12
+  </div>
+</div>
+
+<!-- 案件サマリー -->
+<section>
+  <h2>案件サマリー</h2>
+  <div class="card">
+    <p><strong>ヤクモ家具製作所</strong>（島根県出雲市）は1989年創業の天然無垢材家具メーカー。全工程自社製造（職人＋最新機械）にこだわり、自社EC（futureshop）・楽天・法人窓口を展開。futureshop2からコマクリ（Commerce Creator）への移行を軸に、<strong>「ブランドサイト＋EC機能を1ドメインで統合」したD2Cサイトの構築</strong>を希望。参考サイトとしてmasterwal.jpを指名。</p>
+    <br>
+    <p style="color: var(--warn); font-weight: 600;">コア課題：「メーカーなのにただの販売ショップに見える」</p>
+    <p style="color: var(--muted); font-size: 0.85rem; margin-top: 0.3rem;">職人・素材・島根の工房というストーリー資産があるのに、現状サイトはデフォルトテンプレートに近く、世界観がまったく伝わっていない。</p>
+  </div>
+</section>
+
+<!-- 課題分析 -->
+<section>
+  <h2>課題分析</h2>
+  <table>
+    <tr>
+      <th>区分</th>
+      <th>内容</th>
+    </tr>
+    <tr>
+      <td><strong>表層課題</strong></td>
+      <td>futureshop2 → コマクリ移行 ＋ サイトデザインリニューアル。チェックアウト6→4ステップ化でCVR改善</td>
+    </tr>
+    <tr>
+      <td><strong>潜在課題①</strong></td>
+      <td>ブランドとECが分断されている。「なぜヤクモで買うのか？」の価値が伝わらず、価格競争に巻き込まれている可能性</td>
+    </tr>
+    <tr>
+      <td><strong>潜在課題②</strong></td>
+      <td>楽天依存体質。自社ECでのLTV最適化・リピーター育成が未設計。D2C戦略が存在しない</td>
+    </tr>
+    <tr>
+      <td><strong>潜在課題③</strong></td>
+      <td>職人・素材・工房などのコンテンツ資産が未活用。商品ページ中心でブランドセクションが弱い</td>
+    </tr>
+    <tr>
+      <td><strong>APが刺せるポイント</strong></td>
+      <td>futureshop/CC両対応の実績（GALA案件）＋ ブランドサイト×EC統合設計力 ＋ 撮影対応（島根）＋ D2C戦略立案まで一貫して対応できる唯一の選択肢</td>
+    </tr>
+    <tr>
+      <td><strong>受注難易度</strong></td>
+      <td><strong>B+（取れる可能性高め）</strong>。FS紹介で競合が絞られ、先方の方向性が明確で予算も開示済み。ただし価格競合に注意</td>
+    </tr>
+  </table>
+</section>
+
+<!-- 企業・業界リサーチ -->
+<section>
+  <h2>企業・業界リサーチ</h2>
+  <div class="card">
+    <p><strong>ヤクモ家具製作所</strong>：1989年創業、島根県出雲市。天然無垢材にこだわった家具メーカー。全工程自社製造（職人の手加工＋最新加工機械の組み合わせ）。チャネル：自社EC（futureshop）、楽天市場、法人・施設向け窓口。価格帯は素材・職人にこだわる中〜高価格帯と推定。</p>
+  </div>
+  <div class="card">
+    <p><strong>現状サイトの課題</strong>：futureshopのデフォルトテンプレートに近い構成。商品一覧・商品詳細中心の「販売ショップ」構造。職人・素材・工房というブランドの核心がファーストビューに出てこない。世界観の欠如が「メーカーなのに」という自己評価の乖離につながっている。参考として挙げたmasterwal.jpは：①コンセプトの一貫性（ブランドストーリー→商品へのナビゲーション）②UGC・動画活用でCVR改善②自宅試置きサービスなどD2Cらしい体験設計が特徴。</p>
+  </div>
+  <div class="card">
+    <p><strong>業界特性</strong>：家具のEC化率は全小売業より低め（商品の大きさ・素材確認ニーズ）。一方でコンテンツ主導EC戦略が主流化しており、「なぜこのブランドで買うのか」を動画・写真・ストーリーで伝えられるブランドが勝っている。D2C家具市場はLOWYAが4年で売上18倍を達成するなど、コンテンツ力×EC設計で高成長が可能な領域。</p>
+  </div>
+</section>
+
+<!-- 競合環境 -->
+<section>
+  <h2>競合環境</h2>
+  <table>
+    <tr>
+      <th>競合タイプ</th>
+      <th>特徴</th>
+      <th>弱点</th>
+      <th>対策</th>
+    </tr>
+    <tr>
+      <td>FSパートナー特化会社<br><small>（これから・デザインファミリー等）</small></td>
+      <td>コマクリ移行のみ特化。100〜150万円で価格攻め。テンプレート型で素早い</td>
+      <td>ブランド設計・D2C戦略・撮影は一切できない。「移行したけど売れない」パターンに陥りやすい</td>
+      <td>「移行後に売上が上がる設計」を軸に話す。ツール移行屋との違いを明確に</td>
+    </tr>
+    <tr>
+      <td>Shopify推し会社</td>
+      <td>最新UX・越境対応など最先端を訴求</td>
+      <td>FS紹介案件なのでFS/CCが前提。そもそも的外れ</td>
+      <td>特に対策不要だが「なぜCCにしたのか」は確認しておく</td>
+    </tr>
+    <tr>
+      <td>地方制作会社（島根・山陰）</td>
+      <td>地の利・地元関係性</td>
+      <td>EC専門性なし。コマクリ経験ゼロが多い</td>
+      <td>EC実績・数値（CVR改善実績等）で差別化。地元でなくてもリモート対応で問題ない旨を伝える</td>
+    </tr>
+  </table>
+</section>
+
+<!-- 類似事例 -->
+<section>
+  <h2>類似事例（AP実績＆ベンチマーク）</h2>
+  <div class="highlight">
+    🎯 最重要類似事例：<strong>GALA案件</strong>（futureshop × サイト統合 × ブランド再構築）<br>
+    「メーカーなのに販売店に見える」という課題が一致。提案フレームをGALAから流用可能。<br>
+    参照：<code>artpeace/clients/ec-web/GALA/strategy/GALAサイト統合提案書.pdf</code>
+  </div>
+  <div class="card">
+    <ul>
+      <li><strong>GALA案件</strong>：futureshop2→コマクリ移行の技術ノウハウがAP内に蓄積。チェックアウト6→4ステップ化でCVR改善の実績あり。ブランドサイト×EC一体型の設計実績として提案に使える</li>
+      <li><strong>LKI（ライクイット）案件</strong>：パターンB（270〜350万円）がヤクモの予算上限300万円とほぼ一致。費用感の根拠として活用可能</li>
+      <li><strong>ベンチマーク：LOWYA</strong>（D2C家具）：コンテンツ強化×自社EC集中で4年間に売上18倍。「ECを改善するとどうなるか」の説明材料として使う</li>
+      <li><strong>masterwal.jp</strong>（先方が指定）：UGC・動画活用でCVR2倍、自宅試置きサービスでD2C体験設計。このサイトのどの要素をどう取り入れるかを言語化して持参する</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 提案方向性 -->
+<section>
+  <h2>提案方向性（3パターン）</h2>
+  <div class="pattern-grid">
+    <div class="pattern-card">
+      <h3>パターンA｜最小構成</h3>
+      <div class="price">150〜200万円 <small>（撮影別）</small></div>
+      <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem;">プラットフォーム移行＋最低限リニューアル</p>
+      <ul>
+        <li>futureshop2 → コマクリ移行</li>
+        <li>TOP・一覧・詳細ページのみ刷新</li>
+        <li>既存コンテンツ再利用（撮影なし）</li>
+        <li>チェックアウト4ステップ化</li>
+      </ul>
+      <p style="font-size:0.8rem;color:var(--warn);margin-top:0.75rem;">⚠ ブランド課題は解決しない</p>
+    </div>
+    <div class="pattern-card recommended">
+      <h3>パターンB｜ブランド×EC統合</h3>
+      <div class="price">250〜300万円 <small>（撮影別途50〜80万）</small></div>
+      <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem;">課題を根本から解決する標準構成</p>
+      <ul>
+        <li>全ページリニューアル</li>
+        <li>ブランドセクション新設（職人/素材/工房）</li>
+        <li>D2C動線設計（メルマガ・LINE連携設計）</li>
+        <li>コマクリ移行＋CVR最適化</li>
+        <li>島根対応撮影パートナー手配</li>
+        <li>LTV・リピーター設計の方針策定</li>
+      </ul>
+    </div>
+    <div class="pattern-card">
+      <h3>パターンC｜フル支援</h3>
+      <div class="price">初期280〜300万 <small>＋月額12〜18万</small></div>
+      <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem;">構築後の成長まで伴走するパターン</p>
+      <ul>
+        <li>パターンBの全内容</li>
+        <li>月次LPO＆改善PDCA</li>
+        <li>コンテンツ制作支援（月1〜2本）</li>
+        <li>広告運用設計（楽天脱却ロードマップ）</li>
+        <li>月次レポート＆戦略MTG</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 差別化メッセージ -->
+<section>
+  <h2>差別化メッセージ案</h2>
+  <div class="diff-point">① 「移行屋」ではなく「売上が上がる設計屋」 ── コマクリへの移行は手段。我々はブランドがECで勝つための戦略から作る</div>
+  <div class="diff-point">② futureshop・コマクリを両方知っている唯一のD2C特化会社 ── GALA案件で移行ノウハウ蓄積済み。ヤクモさんで初めてではない</div>
+  <div class="diff-point">③ 島根まで撮影に行ける ── ブランドEC構築に「工房の空気感」を写真に落とし込む。制作会社がここまでやるのは珍しい</div>
+</section>
+
+<!-- ヒアリング項目 -->
+<section>
+  <h2>初回商談ヒアリング項目</h2>
+  <div class="q-label">必須（この情報がないと提案が作れない）</div>
+  <div class="q-item">1. 現在の自社EC月商・年商はどのくらいですか？楽天との比率は？</div>
+  <div class="q-item">2. 自社ECの月間訪問者数とCVRは把握していますか？</div>
+  <div class="q-item">3. リニューアルで「まず一番解決したいこと」は何ですか？（ブランドイメージ向上？売上？移行？）</div>
+  <div class="q-item">4. コマクリ移行のみ希望か、ブランドサイト統合まで含めたいか（masterwalのようなイメージか）？</div>
+  <div class="q-item">5. 最終的な意思決定者はどなたですか？（寺本様が決裁権を持っているか）</div>
+  <div class="q-item">6. 他社にも声をかけていますか？（複数社で検討中か）</div>
+  <div class="q-item">7. ローンチの希望時期はありますか？</div>
+  <div class="q-item">8. 撮影について：対象範囲・希望時期・予算感を教えてください</div>
+
+  <div class="q-label">できれば聞きたい</div>
+  <div class="q-item">9. 楽天との棲み分けについてどのように考えていますか？（自社EC集客を強化したい意向はあるか）</div>
+  <div class="q-item">10. Instagram等SNSの運用状況は？フォロワー数・投稿頻度は？</div>
+  <div class="q-item">11. 既存顧客のメールアドレスは何件程度ありますか？（メルマガ・LINEのリスト規模）</div>
+  <div class="q-item">12. futureshop2で今一番困っていることは何ですか？（移行の直接の動機）</div>
+  <div class="q-item">13. 法人・施設向けの売上比率はどのくらいですか？</div>
+
+  <div class="q-label" style="color: var(--warn);">絶対に言ってはいけない（地雷）</div>
+  <div class="q-item avoid">「Shopifyに変えた方が良いと思いませんか？」（FS紹介案件なのに提案したら信頼破壊）</div>
+  <div class="q-item avoid">「今のサイトはひどいですね」（先方が構築に関与していた場合を否定しない）</div>
+  <div class="q-item avoid">「300万円では厳しいですね」（まず価値を見せてから）</div>
+  <div class="q-item avoid">「弊社の得意なShopifyで…」「ReactやHeadlessで…」（先方のコンテキストに合わない技術用語）</div>
+</section>
+
+<!-- 想定見積もり -->
+<section>
+  <h2>想定見積もりレンジ</h2>
+  <table>
+    <tr>
+      <th>パターン</th>
+      <th>初期費用</th>
+      <th>撮影（別途）</th>
+      <th>月額</th>
+      <th>期間</th>
+      <th>備考</th>
+    </tr>
+    <tr>
+      <td>A｜移行＋最小リニューアル</td>
+      <td>150〜200万円</td>
+      <td>なし</td>
+      <td>—</td>
+      <td>3〜4ヶ月</td>
+      <td>ブランド課題は未解決。FSパートナー他社と競合しやすい</td>
+    </tr>
+    <tr>
+      <td><strong>B｜ブランド×EC統合（推奨）</strong></td>
+      <td><strong>250〜300万円</strong></td>
+      <td><strong>50〜80万円</strong></td>
+      <td>—</td>
+      <td>4〜5ヶ月</td>
+      <td>予算上限内。撮影は別途交渉で先方予算次第</td>
+    </tr>
+    <tr>
+      <td>C｜フル支援（伴走型）</td>
+      <td>280〜300万円</td>
+      <td>50〜80万円</td>
+      <td>12〜18万円/月</td>
+      <td>構築5ヶ月＋継続</td>
+      <td>長期LTV最大化。決裁者が中長期志向かどうかが鍵</td>
+    </tr>
+  </table>
+  <div class="highlight" style="margin-top: 1rem;">
+    💡 ファーストオファーはパターンBで入る。撮影費は「別途・相談」として予算のハードル感を下げる。C案は長期パートナー志向を感じたら後半で提示。
+  </div>
+</section>
+
+<!-- ポジ・ネガ -->
+<section>
+  <h2>ポジティブ / ネガティブケース検証</h2>
+  <div class="two-col">
+    <div class="pos-card">
+      <h3>✅ ポジティブケース（楽観シナリオ）</h3>
+      <ul>
+        <li>FS紹介案件で競合は事実上2〜3社に絞られる</li>
+        <li>参考サイト（masterwal）を具体的に名指ししており方向性が明確 → 提案しやすい</li>
+        <li>予算300万円を明示している → 予算合意の手間が少ない</li>
+        <li>撮影・ブランディングまで一気通貫依頼 → APの強みが全発揮できる</li>
+        <li>1989年創業の老舗 → 職人・素材ストーリーのコンテンツ資産が豊富</li>
+        <li>GALA案件の成功体験がそのまま横展開できる</li>
+        <li>受注後、楽天脱却ロードマップを設計できれば長期契約に発展しやすい</li>
+      </ul>
+    </div>
+    <div class="neg-card">
+      <h3>❌ ネガティブケース（悲観シナリオ）</h3>
+      <ul>
+        <li>島根県 → 出張費・移動コストがかかる（要コスト試算）</li>
+        <li>FSパートナー特化会社が「移行150万円」で価格攻め → コストで負けるリスク</li>
+        <li>予算300万円に撮影費まで含めようとすると超過 → 撮影が落ちて品質が下がる</li>
+        <li>寺本様が最終決裁者でない場合、社内稟議で失速するリスク</li>
+        <li>地方メーカーの初期投資に慎重な気質 → 「売れる保証がないと決断できない」</li>
+        <li>撮影パートナーの島根対応が確保できていない（要確認）</li>
+        <li>楽天依存が深い場合、自社EC集客への追加投資が必要になり総費用が膨らむ</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- アクション -->
+<section>
+  <h2>最重要アクション（商談前2日でやること）</h2>
+  <div class="action-list">
+    <div class="action-item">masterwal.jp を熟読し、「ヤクモで再現すべきUI/UX要素 TOP5」を言語化して持参する</div>
+    <div class="action-item">島根対応の撮影パートナーの目処をつける（またはざっくり見積もり取れる状態にする）。商談でよく聞かれる</div>
+    <div class="action-item">GALAサイト統合提案書（<code>artpeace/clients/ec-web/GALA/strategy/GALAサイト統合提案書.pdf</code>）を熟読し、ヤクモ向けに「1枚スライド」で整理しておく</div>
+    <div class="action-item">LOWYAの数値ストーリー（D2C転換→4年で売上18倍）を30秒で説明できるようにする。「EC×ブランドで何が起きるか」の具体例として使う</div>
+    <div class="action-item">自社ECの現状数値（売上・CVR・訪問者）を当日ヒアリングする準備。数字があれば改善インパクトを見積もれる、という流れで使う</div>
+  </div>
+</section>
+
+<div style="text-align:center; margin-top: 3rem; color: var(--muted); font-size: 0.8rem;">
+  Artpeace Internal Use Only — 2026-06-12 作成
+</div>
+</body>
+</html>

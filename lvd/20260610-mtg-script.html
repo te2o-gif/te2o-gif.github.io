@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2B成長定例MTG 90分台本 | LOUVREDO 2026-06-10 14:00〜</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Hiragino Sans', 'Meiryo', sans-serif; background: #f2f1ed; color: #1a1a1a; font-size: 14px; line-height: 1.75; }
+
+  .page-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+    color: #fff;
+    padding: 36px 48px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::after {
+    content: '90min';
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 96px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.05);
+    letter-spacing: -4px;
+  }
+  .badge { display: inline-block; background: #e85d26; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 12px; border-radius: 2px; letter-spacing: 1px; margin-bottom: 10px; }
+  .page-header h1 { font-size: 22px; font-weight: 900; margin-bottom: 6px; }
+  .page-header .subtitle { color: rgba(255,255,255,0.6); font-size: 13px; }
+
+  /* タイムライン全体 */
+  .container { max-width: 960px; margin: 0 auto; padding: 28px 20px 60px; }
+
+  /* 使い方ノート */
+  .usage-note {
+    background: #fff;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    border-left: 4px solid #e85d26;
+    font-size: 13px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .usage-note-item { display: flex; align-items: center; gap: 8px; }
+  .legend { display: inline-block; width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+
+  /* ブロック共通 */
+  .block {
+    background: #fff;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #e0ddd6;
+    overflow: hidden;
+  }
+  .block-header {
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    align-items: center;
+    gap: 0;
+    border-bottom: 1px solid #e8e5de;
+  }
+  .time-badge {
+    background: #1a1a2e;
+    color: #fff;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .time-start { font-size: 22px; font-weight: 900; line-height: 1; }
+  .time-duration { font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 3px; }
+  .block-title-area { padding: 12px 18px; }
+  .block-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; margin-bottom: 3px; }
+  .block-title { font-size: 17px; font-weight: 900; color: #1a1a2e; }
+  .block-goal { font-size: 12px; color: #888; margin-top: 3px; }
+  .block-meta { padding: 12px 18px; text-align: right; }
+  .outcome-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  .outcome-decide { background: #dc2626; color: #fff; }
+  .outcome-share { background: #1a1a2e; color: #fff; }
+  .outcome-confirm { background: #0f3460; color: #fff; }
+  .outcome-close { background: #16a34a; color: #fff; }
+
+  .block-body { padding: 20px 24px; }
+
+  /* スクリプト行 */
+  .script-row { margin-bottom: 18px; }
+  .script-who {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+  }
+  .who-me { background: #1a1a2e; color: #fff; }
+  .who-action { background: #e85d26; color: #fff; }
+  .who-note { background: #f0ede6; color: #666; }
+
+  .script-text {
+    background: #f8f7f4;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 1.8;
+    border-left: 3px solid #ddd;
+  }
+  .script-text.speak { border-left-color: #1a1a2e; }
+  .script-text.action { border-left-color: #e85d26; background: #fff8f0; }
+  .script-text.note { border-left-color: #ccc; color: #666; font-size: 13px; font-style: italic; }
+  .script-text em { font-style: normal; font-weight: 700; color: #e85d26; }
+  .script-text strong { color: #1a1a2e; }
+
+  /* 質問パネル */
+  .qa-panel {
+    border: 1px solid #e0ddd6;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 14px 0;
+  }
+  .qa-header {
+    background: #f0ede6;
+    padding: 8px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #888;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .qa-q {
+    padding: 12px 16px;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a2e;
+    border-bottom: 1px solid #f0ede6;
+  }
+  .qa-answers { display: grid; grid-template-columns: 1fr 1fr; }
+  .qa-answer {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+  .qa-answer:first-child { border-right: 1px solid #f0ede6; }
+  .qa-answer .ans-label { font-size: 10px; font-weight: 700; margin-bottom: 5px; }
+  .qa-answer.green .ans-label { color: #16a34a; }
+  .qa-answer.red .ans-label { color: #dc2626; }
+  .qa-answer .ans-text { color: #444; }
+  .qa-answer .ans-response { background: #f8f7f4; border-radius: 4px; padding: 8px 10px; margin-top: 6px; font-size: 12px; color: #666; }
+
+  /* チェックリスト */
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid #f0ede6;
+    font-size: 13px;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-icon { width: 18px; height: 18px; border: 2px solid #ccc; border-radius: 3px; flex-shrink: 0; margin-top: 2px; }
+  .check-icon.done { background: #16a34a; border-color: #16a34a; }
+  .check-icon.todo { background: #fff; border-color: #e85d26; }
+
+  /* 決定事項テーブル */
+  .decision-row {
+    display: flex;
+    gap: 12px;
+    margin: 12px 0;
+    align-items: flex-start;
+  }
+  .decision-label {
+    background: #dc2626;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+  .decision-content { font-size: 13px; color: #333; flex: 1; }
+
+  /* タイマー表示 */
+  .timer-warn {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 12px;
+    color: #856404;
+    margin: 10px 0;
+  }
+  .timer-red {
+    background: #fff0f0;
+    border: 1px solid #dc2626;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 12px;
+    color: #dc2626;
+    margin: 10px 0;
+    font-weight: 700;
+  }
+
+  /* アクションサマリ */
+  .action-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  .action-table th { background: #1a1a2e; color: #fff; padding: 9px 14px; text-align: left; }
+  .action-table td { padding: 9px 14px; border-bottom: 1px solid #eee; }
+  .action-table tr:nth-child(even) td { background: #f8f7f4; }
+  .who-ap { background: #1a1a2e; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 2px; }
+  .who-lv { background: #e85d26; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 2px; }
+  .deadline-red { color: #dc2626; font-weight: 700; }
+
+  hr.divider { border: none; border-top: 1px solid #e8e5de; margin: 18px 0; }
+
+  .footer { text-align: center; color: #aaa; font-size: 12px; padding: 20px 0 40px; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="badge">LOUVREDO / 外部CMO 進行台本</div>
+  <h1>B2B成長定例MTG ── 90分 進行台本</h1>
+  <div class="subtitle">2026年6月10日（水）14:00〜15:30　｜　進行：新井哲雄（Artpeace）</div>
+</div>
+
+<div class="container">
+
+  <!-- 凡例 -->
+  <div class="usage-note">
+    <strong style="font-size:13px;">台本の見方</strong>
+    <div class="usage-note-item"><span class="legend" style="background:#1a1a2e;"></span> 新井が話す内容（そのまま読んでOK）</div>
+    <div class="usage-note-item"><span class="legend" style="background:#e85d26;"></span> アクション（画面共有・資料切替など）</div>
+    <div class="usage-note-item"><span class="legend" style="background:#f0ede6; border:1px solid #ccc;"></span> 心の中のメモ（先方には言わない）</div>
+    <div class="usage-note-item"><span class="legend" style="background:#dc2626;"></span> 本日中に決定が必要な事項</div>
+  </div>
+
+  <!-- ==================== 0. オープニング ==================== -->
+  <div class="block">
+    <div class="block-header">
+      <div class="time-badge">
+        <div class="time-start">14:00</div>
+        <div class="time-duration">5分</div>
+      </div>
+      <div class="block-title-area">
+        <div class="block-label" style="color:#888;">OPENING</div>
+        <div class="block-title">オープニング・本日のゴール共有</div>
+        <div class="block-goal">場の設定と「今日何を決めるか」を先に言い切る</div>
+      </div>
+      <div class="block-meta"><span class="outcome-badge outcome-confirm">場の設定</span></div>
+    </div>
+    <div class="block-body">
+      <div class="script-row">
+        <div class="script-who who-me">新井 ▶ 話す</div>
+        <div class="script-text speak">
+          「本日もよろしくお願いします。<br>
+          今日は90分で、<em>3つの決定事項と2つの方向性確認</em>を目標にしています。<br><br>
+          決定事項は──<strong>①LINEの導入方針</strong>、<strong>②Instagramの編集長を誰にするか</strong>、<strong>③LPの仕様確認</strong>の3点です。<br><br>
+          方向性確認は復元ドライヤーのリール台本と費用試算。<br><br>
+          少し詰めたアジェンダですが、今日の決定が来月の動きに直結するので、進めさせてください。」
+        </div>
+      </div>
+      <div class="script-row">
+        <div class="script-who who-action">アクション</div>
+        <div class="script-text action">アジェンダHTMLを画面共有する（louvredo-mtg-20260610.html）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 1. 前回アクション確認 ==================== -->
+  <div class="block">
+    <div class="block-header">
+      <div class="time-badge">
+        <div class="time-start">14:05</div>
+        <div class="time-duration">10分</div>
+      </div>
+      <div class="block-title-area">
+        <div class="block-label" style="color:#888;">AGENDA 1</div>
+        <div class="block-title">前回（5/18）アクション確認</div>
+        <div class="block-goal">ステータスを口頭確認。未完了は「今日の議題」に組み込む</div>
+      </div>
+      <div class="block-meta"><span class="outcome-badge outcome-confirm">確認</span></div>
+    </div>
+    <div class="block-body">
+      <div class="script-row">
+        <div class="script-who who-me">新井 ▶ 話す</div>
+        <div class="script-text speak">
+          「前回5月18日のアクションを確認させてください。<br>
+          私（Artpeace）側の対応として──<br>
+          LINE Liny提案書は本日持参しています。<br>
+          Instagram戦略・費用試算・リール台本も今日お見せします。<br><br>
+          先方側でお願いしていた事項、ご確認いただいていますか？」
+        </div>
+      </div>
+
+      <div class="qa-panel">
+        <div class="qa-header">先方アクション確認（5件）｜ひとつずつ答えをもらう</div>
+        <div class="qa-q">① 宮本様：インタビュー動画の切り出し依頼フォームは確認しましたか？</div>
+        <div class="qa-answers">
+          <div class="qa-answer green"><div class="ans-label">✅ YES の場合</div><div class="ans-text">「ありがとうございます。素材が揃い次第、今月中に初稿を出します」</div></div>
+          <div class="qa-answer red"><div class="ans-label">❌ NO の場合</div><div class="ans-text">「テンプレはお渡しした通りです。今月末を目標に1本でいいのでご依頼ください」と再依頼。<div class="ans-response">→ アクション欄に「先方・期限6/20」として記録</div></div></div>
+        </div>
+      </div>
+
+      <div class="qa-panel">
+        <div class="qa-header">続き</div>
+        <div class="qa-q">② LINE公式アカウントの開設状況は？　③ Instagramパスワード共有は？　④ 復元ドライヤーLP改修の仕様は誰に確認すればよいか？　⑤ 法人顧客リストのCSVは準備できているか？</div>
+        <div class="qa-answers">
+          <div class="qa-answer green"><div class="ans-label">まとめて答えをもらう場合</div><div class="ans-text">手元のアクション管理シートに記録しながら聞く。全部確認できたら「ありがとうございます、では本題に進みます」</div></div>
+          <div class="qa-answer red"><div class="ans-label">未対応が多い場合</div><div class="ans-text">「承知です。本日の決定事項の中で整理して、終わりに一覧でお渡しします」と切り上げて先へ進む。時間をかけすぎない。</div></div>
+        </div>
+      </div>
+
+      <div class="timer-warn">⏱ 14:14 を過ぎたら「では先に進みます」と強制的に次へ</div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. LINE Liny ==================== -->
+  <div class="block">
+    <div class="block-header">
+      <div class="time-badge" style="background:#dc2626;">
+        <div class="time-start">14:15</div>
+        <div class="time-duration">20分</div>
+      </div>
+      <div class="block-title-area">
+        <div class="block-label" style="color:#dc2626;">AGENDA 2 ── 最重要</div>
+        <div class="block-title">LINE公式アカウント × Liny 導入方針の決定</div>
+        <div class="block-goal">「ルートB・Phase1・7月導入」を本日合意し、稟議スケジュールを確定させる</div>
+      </div>
+      <div class="block-meta"><span class="outcome-badge outcome-decide">本日決定必須</span></div>
+    </div>
+    <div class="block-body">
+      <div class="script-row">
+        <div class="script-who who-action">アクション</div>
+        <div class="script-text action">LINE提案書PDF（8ページ）を画面共有。P1のルートA/B比較図を表示</div>
+      </div>
+      <div class="script-row">
+        <div class="script-who who-me">新井 ▶ 話す</div>
+        <div class="script-text speak">
+          「LINEについては別途MTGでご提案した通りですが、改めて意思決定のポイントだけ整理します。<br><br>
+          ルートAは「公式LINEを先に作ってからLiny」、ルートBは「最初からLinyで始める」。<br>
+          <em>私の推奨はルートBです。理由は3つ。</em><br>
+          ①二度手間がない、②顧客データの設計を最初から正しく作れる、③移行コストがかからない。<br><br>
+          費用はPhase1（APIなし）で<strong>月額10万円</strong>。<br>
+          <em>7月導入を実現するには、6月中旬までに稟議を完了させる必要があります。</em><br><br>
+          本日、方針を決定いただけますか？」
+        </div>
+      </div>
+
+      <div class="qa-panel">
+        <div class="qa-header">先方の反応 ── 想定パターンと対応</div>
+        <div class="qa-q">「月10万円は高い。もっと安い方法はないか？」</div>
+        <div class="qa-answers">
+          <div class="qa-answer green"><div class="ans-label">切り返し</div><div class="ans-text">「Linyなしでも公式LINEは運用できますが、顧客の行動データが取れず、手動対応のコストが膨らみます。月10万円 vs スタッフ対応工数 + 機会損失、どちらが安いかの比較で見ていただきたいです」<div class="ans-response">→ それでも難しければ「まず3ヶ月だけ試す」を提案</div></div></div>
+          <div class="qa-answer red"><div class="ans-label">「7月は急ぎすぎ」の場合</div><div class="ans-text">「8月でも構いません。ただし稟議完了が7月中旬に前倒しになるだけで、プロセスは同じです。どちらにしますか？」と選択肢を二択に絞る。<div class="ans-response">→ 先延ばしにしない</div></div></div>
+        </div>
+      </div>
+
+      <div class="qa-panel">
+        <div class="qa-header">先方の声を引き出す質問</div>
+        <div class="qa-q">「今、LINEでサロンとやり取りしているお客様の比率はどのくらいですか？登録リストはありますか？」</div>
+        <div class="qa-answers">
+          <div class="qa-answer green"><div class="ans-label">リストがある場合</div><div class="ans-text">「では既存リストへの最初の配信を7月末にしましょう。逆算するとLiny設定は7/15に完了が必要です」とマイルストーンを置く</div></div>
+          <div class="qa-answer red"><div class="ans-label">リストがない場合</div><div class="ans-text">「ゼロからの構築です。LP・Instagram・Reelsで登録者を増やしながら育てる戦略なので、むしろ今始めるのが正解です」と前向きに転換</div></div>
+        </div>
+      </div>
+
+      <div class="decision-row">
+        <div class="decision-label">本日決定</div>
+        <div class="decision-content"><strong>ルートB / Phase1 / 導入月（7月 or 8月）</strong>を口頭で合意。終わりのアクション確認で稟議期限を明記する。</div>
+      </div>
+
+      <div class="timer-warn">⏱ 14:34 を過ぎたら「では方針はBで進める方向で、詳細は稟議後にまたご連絡します」と打ち切る</div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. Instagram ==================== -->
+  <div class="block">
+    <div class="block-header">
+      <div class="time-badge" style="background:#0f3460;">
+        <div class="time-start">14:35</div>
+        <div class="time-duration">15分</div>
+      </div>
+      <div class="block-title-area">
+        <div class="block-label" style="color:#0f3460;">AGENDA 3</div>
+        <div class="block-title">Instagram 再起動の方針</div>
+        <div class="block-goal">5月未実施の背景確認 → 編集長を今日中に決める</div>
+      </div>
+      <div class="block-meta"><span class="outcome-badge outcome-decide">編集長を決定</span></div>
+    </div>
+    <div class="block-body">
+      <div class="script-row">
+        <div class="script-who who-me">新井 ▶ 話す</div>
+        <div class="script-text speak">
+          「Instagramですが、5月分の投稿が未実施になっています。<br>
+          責める意味でなく、<em>「なぜ止まったか」を確認させてください。</em><br><br>
+          止まる理由のほとんどは3つです── <strong>①誰がやるか決まっていない、②素材が揃わない、③承認フローが重い</strong>。<br>
+          どれに当てはまりましたか？」
+        </div>
+      </div>
+
+      <div class="qa-panel">
+        <div class="qa-header">先方の声を引き出す質問 ── 止まった原因を特定する</div>
+        <div class="qa-q">「5月、投稿が止まった一番の理由は何でしたか？」</div>
+        <div class="qa-answers">
+          <div class="qa-answer green"><div class="ans-label">①「誰がやるかが曖昧だった」</div><div class="ans-text">今日この場で担当者名を決める。「〇〇さんが編集長で合っていますか？」と名前を出して確認。<div class="ans-response">→ 議事録に記名して確定</div></div></div>
+          <div class="qa-answer red"><div class="ans-label">②「素材・素材の承認が取れなかった」</div><div class="ans-text">「撮影済み素材はどこにありますか？Driveで共有いただければこちらで初稿を作ります。承認は代表の宮本さん一人でOKですか？」<div class="ans-response">→ 素材のありかと承認者を今日確定</div></div></div>
+        </div>
+      </div>
+
+      <div class="script-row">
+        <div class="script-who who-me">新井 ▶ 話す（原因確認後）</div>
+        <div class="script-text speak">
+          「ありがとうございます。では再起動の最小ルールを確認させてください。<br><br>
+          私の提案は──<strong>月2本から再開、編集長1名が決定権を持つ、Artpeaceが構成と初稿テキストを提供する</strong>、この3点です。<br><br>
+          <em>編集長は今日この場で決めてください。</em>誰が一番ブランドに近い人物ですか？」
+        </div>
+      </div>
+
+      <div class="qa-panel">
+        <div class="qa-header">先方の声を引き出す質問</div>
+        <div class="qa-q">「編集長をお願いしたいのは〇〇さんだと思っていますが、いかがですか？（仮に名前を入れて問いかける）」</div>
+        <div class="qa-answers">
+          <div class="qa-answer green"><div class="ans-label">合意の場合</div><div class="ans-text">「ありがとうございます。〇〇さん、月2本・週1回の確認、よろしくお願いします」とその場で言質を取る</div></div>
+          <div class="qa-answer red"><div class="ans-label">「今は難しい」の場合</div><div class="ans-text">「では最低限、投稿前の最終承認者だけ決めてください。それだけでも動けます」と最小要件に下げる</div></div>
+        </div>
+      </div>
+
+      <div class="decision-row">
+        <div class="decision-label">本日決定</div>
+        <div class="decision-content"><strong>編集長（or 承認者）の氏名</strong>と<strong>再開第1投稿の目標日（6月末）</strong></div>
+      </div>
+
+      <div class="timer-warn">⏱ 14:49 を過ぎたら「担当者は持ち帰りでOKです。次に進みます」と切り上げる</div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. LP骨子 ==================== -->
+  <div class="block">
+    <div class="block-header">
+      <div class="time-badge" style="background:#7c3aed;">
+        <div class="time-start">14:50</div>
+        <div class="time-duration">20分</div>
+      </div>
+      <div class="block-title-area">
+        <div class="block-label" style="color:#7c3aed;">AGENDA 4</div>
+        <div class="block-title">復元ドライヤー LP初期案 骨子共有</div>
+        <div class="block-goal">方向性に合意 → 仕様確認7項目の回答を得る（or 期限を設ける）</div>
+      </div>
+      <div class="block-meta"><span class="outcome-badge outcome-share">共有 ＋ 確認</span></div>
+    </div>
+    <div class="block-body">
+      <div class="script-row">
+        <div class="script-who who-action">アクション</div>
+        <div class="script-text action">LP骨子 HTMLを画面共有（louvredo-lp-draft-20260610.html）。SECTION 01〜03を1分で流す</div>
+      </div>
+      <div class="script-row">
+        <div class="script-who who-me">新井 ▶ 話す</div>
+        <div class="script-text speak">
+          「FUKUGENの28ページ冊子をベースに、B2Bサロン向けのLP骨子を作りました。<br><br>
+          コンセプトは一言で言うと──<em>「美容室の仕上がりが、翌朝も続く」</em>です。<br>
+          サロンオーナーが一番言いたいのは、自分たちの施術効果がお客様の自宅で持続するかどうか。そこに刺さる切り口です。<br><br>
+          差別化は<strong>「傷める要素に参加しない」</strong>設計思想。電磁波・高温・酸化の3つを他社と数値で比較します。<br><br>
+          全9セクションの構成をお見せしましたが、<em>今日は方向性の合意だけお願いします。</em>本格制作は仕様確認7項目の回答後に開始します。」
+        </div>
+      </div>
+
+      <div class="qa-panel">
+        <div class="qa-header">先方の声を引き出す質問 ── コンセプトのすり合わせ</div>
+        <div class="qa-q">「"美容室の仕上がりが翌朝も続く"というコンセプト、LOUVREDO的に違和感はありますか？ほかに刺さりそうな切り口があれば教えてください。」</div>
+        <div class="qa-answers">
+          <div class="qa-answer green"><div class="ans-label">「いいと思う」の場合</div><div class="ans-text">「ありがとうございます。では方向性合意ということで、7項目の仕様確認を今日回答いただくか、週内に返答いただけますか？」と進める</div></div>
+          <div class="qa-answer red"><div class="ans-label">「違う方向性では？」の場合</div><div class="ans-text">「具体的にどの点が違いますか？」と深掘りする。ターゲット認識（B2BかB2Cか）がずれている可能性が高い。<div class="ans-response">→ 仕様確認①「ターゲットはB2Bのみか」に直接繋げる</div></div></div>
+        </div>
+      </div>
+
+      <div class="script-row">
+        <div class="script-who who-action">アクション</div>
+        <div class="script-text action">LP骨子 SECTION 4「仕様確認7項目」を画面表示</div>
+      </div>
+      <div class="script-row">
+        <div class="script-who who-me">新井 ▶ 話す</div>
+        <div class="script-text speak">
+          「制作開始に必要な7つの確認事項です。<br>
+          今日の会議でお答えいただけるものはいただきたいですし、持ち帰りが必要なものは<em>6月13日（金）までに</em>お願いできますか？<br><br>
+          特に<strong>①ターゲット（B2BのみかB2Cも含むか）</strong>と<strong>④サイトの位置づけ（既存サイトとの関係）</strong>は今日決めていただけると、来週から動けます。」
+        </div>
+      </div>
+
+      <div class="qa-panel">
+        <div class="qa-header">仕様確認 最優先2項目 ── 今日その場で答えをもらう</div>
+        <div class="qa-q">「① LPのターゲットはサロン向け（B2B）のみですか？一般消費者（B2C）向けも同じページで行きますか？」</div>
+        <div class="qa-answers">
+          <div class="qa-answer green"><div class="ans-label">B2Bのみ</div><div class="ans-text">「了解です。今日お見せした骨子の方向で進めます」</div></div>
+          <div class="qa-answer red"><div class="ans-label">B2C・両方</div><div class="ans-text">「2ターゲットを1枚のLPに混ぜると訴求が弱くなります。まずB2BのLPを作り、B2C向けは後続で提案させてください」と分離を勧める</div></div>
+        </div>
+      </div>
+
+      <div class="decision-row">
+        <div class="decision-label">本日確認</div>
+        <div class="decision-content">仕様確認7項目のうち答えられるもの → 即回答。持ち帰り分は<strong>6/13（金）期限</strong>で依頼</div>
+      </div>
+
+      <div class="timer-warn">⏱ 15:09 を過ぎたら「詳細は資料を共有しますので、ご確認いただき週内にご連絡ください」と切り上げる</div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. リール・費用試算 ==================== -->
+  <div class="block">
+    <div class="block-header">
+      <div class="time-badge" style="background:#16a34a;">
+        <div class="time-start">15:10</div>
+        <div class="time-duration">15分</div>
+      </div>
+      <div class="block-title-area">
+        <div class="block-label" style="color:#16a34a;">AGENDA 5</div>
+        <div class="block-title">SNSリール試作 ＋ B2Bデジタル施策 費用試算</div>
+        <div class="block-goal">Pattern Bへの合意 ＋ Reels撮影日程の方向づけ</div>
+      </div>
+      <div class="block-meta"><span class="outcome-badge outcome-share">共有 ＋ 方針確認</span></div>
+    </div>
+    <div class="block-body">
+      <div class="script-row">
+        <div class="script-who who-action">アクション</div>
+        <div class="script-text action">SNSリール・費用試算 HTMLを画面共有（louvredo-reel-cost-20260610.html）。リールB2B台本のシーン表を表示</div>
+      </div>
+      <div class="script-row">
+        <div class="script-who who-me">新井 ▶ 話す</div>
+        <div class="script-text speak">
+          「リール台本を2本作りました。<br><br>
+          B2B版は<em>「バナナが黒くならない」衝撃映像で3秒以内に視聴者を止める</em>設計です。<br>
+          B2C版は<em>「毎朝のドライヤーが髪を傷めている」という逆説フック</em>から入ります。<br><br>
+          どちらも既存の冊子素材を最大活用する前提ですが、<strong>バナナ実験の動画素材</strong>と<strong>正しい使い方の動画</strong>は追加撮影が必要です。<br><br>
+          撮影スケジュールと費用について、後ほどご確認ください。」
+        </div>
+      </div>
+
+      <div class="qa-panel">
+        <div class="qa-header">先方の声を引き出す質問 ── 素材の実態確認</div>
+        <div class="qa-q">「バナナ実験の映像は手元にありますか？実験を再撮影する場合、誰が対応できますか？」</div>
+        <div class="qa-answers">
+          <div class="qa-answer green"><div class="ans-label">映像がある</div><div class="ans-text">「ぜひ共有ください。それがあれば1本目のリールは今月中に仕上げられます」</div></div>
+          <div class="qa-answer red"><div class="ans-label">映像がない</div><div class="ans-text">「撮影自体は30分でできます。バナナとPro8本体があれば社内でも撮れます。日程だけ決めてください」<div class="ans-response">→ 6月末までを目標に</div></div></div>
+        </div>
+      </div>
+
+      <div class="script-row">
+        <div class="script-who who-action">アクション</div>
+        <div class="script-text action">費用試算のパターン比較（Pattern A / B / C）を画面表示</div>
+      </div>
+      <div class="script-row">
+        <div class="script-who who-me">新井 ▶ 話す</div>
+        <div class="script-text speak">
+          「費用試算は3パターン作りました。<br><br>
+          私の推奨は<em>Pattern B（月20〜28万円・初期20〜40万円）</em>です。<br>
+          LINE・Instagram・LP広告の3点を同時に動かせる最小ラインで、<strong>3ヶ月で導入問い合わせ数という数字で結果を出せる</strong>構成です。<br><br>
+          AはLINEのみ。動きますが検証が遅い。CはフルスケールでROIが出てから移行すべきです。<br>
+          Bの月20〜28万円、初期20〜40万円という金額感はいかがでしょうか？」
+        </div>
+      </div>
+
+      <div class="qa-panel">
+        <div class="qa-header">先方の声を引き出す質問 ── 予算感の確認</div>
+        <div class="qa-q">「B2Bデジタルへの月次投資として、現時点でどのくらいの予算をお考えですか？」</div>
+        <div class="qa-answers">
+          <div class="qa-answer green"><div class="ans-label">「Pattern Bくらいは出せる」</div><div class="ans-text">「ありがとうございます。では7月からPattern Bで動きます。9月に3ヶ月KPIを見てCへ移行するか判断しましょう」</div></div>
+          <div class="qa-answer red"><div class="ans-label">「もう少し抑えたい」</div><div class="ans-text">「まずPattern A（LINEのみ・月10〜13万円）で始めて、3ヶ月後にBへ移行する段階投資でも構いません。どちらが動きやすいですか？」<div class="ans-response">→ 先延ばしにせず二択で答えさせる</div></div></div>
+        </div>
+      </div>
+
+      <div class="timer-warn">⏱ 15:24 を過ぎたら「費用の詳細はお手元の資料でご確認ください。クロージングに移ります」と切り上げる</div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. クロージング ==================== -->
+  <div class="block">
+    <div class="block-header">
+      <div class="time-badge" style="background:#16a34a;">
+        <div class="time-start">15:25</div>
+        <div class="time-duration">5分</div>
+      </div>
+      <div class="block-title-area">
+        <div class="block-label" style="color:#16a34a;">CLOSING</div>
+        <div class="block-title">次回アクション確認 ＋ クロージング</div>
+        <div class="block-goal">誰が何をいつまでにやるかを全員で確認して終わる</div>
+      </div>
+      <div class="block-meta"><span class="outcome-badge outcome-close">クロージング</span></div>
+    </div>
+    <div class="block-body">
+      <div class="script-row">
+        <div class="script-who who-me">新井 ▶ 話す</div>
+        <div class="script-text speak">
+          「残り5分で本日の決定事項とアクションを確認します。」
+        </div>
+      </div>
+
+      <table class="action-table">
+        <tr>
+          <th>アクション</th>
+          <th>担当</th>
+          <th>期限</th>
+        </tr>
+        <tr>
+          <td>LINE Liny 稟議開始（ルートB・Phase1）</td>
+          <td><span class="who-lv">LOUVREDO</span></td>
+          <td class="deadline-red">6/13（金）</td>
+        </tr>
+        <tr>
+          <td>Instagram 編集長・承認者を社内決定し共有</td>
+          <td><span class="who-lv">LOUVREDO</span></td>
+          <td class="deadline-red">6/13（金）</td>
+        </tr>
+        <tr>
+          <td>LP仕様確認7項目への回答</td>
+          <td><span class="who-lv">LOUVREDO</span></td>
+          <td class="deadline-red">6/13（金）</td>
+        </tr>
+        <tr>
+          <td>バナナ実験 動画素材の共有 or 撮影日程連絡</td>
+          <td><span class="who-lv">LOUVREDO</span></td>
+          <td>6/20（金）</td>
+        </tr>
+        <tr>
+          <td>Instagram パスワード・アカウント権限共有</td>
+          <td><span class="who-lv">LOUVREDO</span></td>
+          <td>6/13（金）</td>
+        </tr>
+        <tr>
+          <td>LP初稿（簡易版）提出</td>
+          <td><span class="who-ap">Artpeace</span></td>
+          <td>仕様確認回答後 7日以内</td>
+        </tr>
+        <tr>
+          <td>Reels B2B版 初稿提出</td>
+          <td><span class="who-ap">Artpeace</span></td>
+          <td>素材受領後 5日以内</td>
+        </tr>
+        <tr>
+          <td>Instagram 6月分 投稿カレンダー提出</td>
+          <td><span class="who-ap">Artpeace</span></td>
+          <td>6/14（土）</td>
+        </tr>
+        <tr>
+          <td>Liny 初期設定・シナリオ設計 開始</td>
+          <td><span class="who-ap">Artpeace</span></td>
+          <td>稟議完了後すぐ</td>
+        </tr>
+      </table>
+
+      <div class="script-row" style="margin-top:18px;">
+        <div class="script-who who-me">新井 ▶ 話す（締め）</div>
+        <div class="script-text speak">
+          「以上です。今日のポイントを一言でまとめると──<br><br>
+          <em>「6月中旬のLINE稟議完了が、この夏の施策全体を動かすスイッチ」</em>です。<br><br>
+          LP・Reels・Instagramはすべて並行で進められます。でもLINEだけは稟議という外部プロセスがあるため、他を止めてでも最優先で動いていただきたいです。<br><br>
+          次回定例は<strong>7月8日（火）14時</strong>でよろしいでしょうか？<br>
+          その場でLINE設定の進捗・LP初稿・Instagram第1投稿の3点を確認します。<br><br>
+          本日もありがとうございました。資料は全部メールでお送りします。」
+        </div>
+      </div>
+      <div class="script-row">
+        <div class="script-who who-action">アクション</div>
+        <div class="script-text action">本日の4つのHTMLリンクをまとめてSlack or メールで送付する（アジェンダ / LP骨子 / リール台本・費用試算）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 備えるもの ==================== -->
+  <div class="block" style="margin-top:32px; border-color:#e85d26;">
+    <div class="block-header" style="background:#fff8f0;">
+      <div class="time-badge" style="background:#e85d26;">
+        <div class="time-start" style="font-size:14px;">準備</div>
+        <div class="time-duration">チェックリスト</div>
+      </div>
+      <div class="block-title-area">
+        <div class="block-title">MTG前に準備すること</div>
+      </div>
+      <div class="block-meta"></div>
+    </div>
+    <div class="block-body">
+      <ul class="check-list">
+        <li><div class="check-icon todo"></div>アジェンダ HTML（Gist URL）を手元にコピーしておく</li>
+        <li><div class="check-icon todo"></div>LP骨子 HTML（Gist URL）を手元にコピーしておく</li>
+        <li><div class="check-icon todo"></div>SNSリール試作・費用試算 HTML（Gist URL）を手元にコピーしておく</li>
+        <li><div class="check-icon todo"></div>LINE提案書PDF（8ページ）を開いておく</li>
+        <li><div class="check-icon todo"></div>本台本をもう一度通読して、ターン順序を頭に入れる</li>
+        <li><div class="check-icon todo"></div>タイマーアプリを起動しておく（各セクションの時間管理用）</li>
+        <li><div class="check-icon todo"></div>メモ帳を用意（先方の決定事項・担当者名を即記録する）</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Artpeace 新井哲雄　｜　LOUVREDO B2B成長定例MTG 進行台本　｜　2026-06-10 14:00〜15:30
+</div>
+
+</body>
+</html>

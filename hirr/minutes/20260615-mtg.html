@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MTG骨子 2026.06.15 | 利休宝園 ECリニューアル</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b24;
+      --border: #272e3c;
+      --gold: #c9a84c;
+      --gold-dim: #8a6f30;
+      --text: #ced4de;
+      --muted: #6e7889;
+      --green: #3ecf6b;
+      --red: #e05555;
+      --yellow: #e8b840;
+      --blue: #5b9cf6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; font-size: 14px; line-height: 1.75; }
+
+    .doc-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 48px 24px;
+    }
+    .doc-header .label {
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .doc-header h1 {
+      font-size: 24px;
+      color: #edf0f6;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .doc-header .meta {
+      display: flex;
+      gap: 24px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .doc-header .meta span strong { color: var(--text); }
+
+    .doc-body {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: 100vh;
+    }
+    .toc {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 32px 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .toc h2 { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+    .toc a {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 5px 8px;
+      border-radius: 4px;
+      margin-bottom: 2px;
+    }
+    .toc a:hover, .toc a.active { color: var(--gold); background: rgba(201,168,76,.08); }
+    .toc .num { color: var(--gold-dim); margin-right: 6px; }
+
+    main { padding: 40px 56px 100px; max-width: 860px; }
+
+    section { margin-bottom: 60px; scroll-margin-top: 24px; }
+    .sec-label {
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    h2 { font-size: 20px; color: #edf0f6; font-weight: 700; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    h3 { font-size: 14px; color: #c8d0de; font-weight: 700; margin: 20px 0 10px; }
+    p { margin-bottom: 10px; }
+    ul, ol { padding-left: 20px; margin-bottom: 12px; }
+    li { margin-bottom: 5px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px 22px;
+      margin-bottom: 12px;
+    }
+    .card.gold { border-color: var(--gold); }
+    .card.red  { border-color: var(--red); background: #120808; }
+    .card.yellow { border-color: var(--yellow); background: #12100a; }
+    .card.green { border-color: var(--green); background: #080f0a; }
+    .card.blue  { border-color: var(--blue); background: #080c14; }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      padding: 2px 7px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .badge.red    { background: #2a0808; color: var(--red); }
+    .badge.green  { background: #082010; color: var(--green); }
+    .badge.gold   { background: #1a1200; color: var(--gold); }
+    .badge.yellow { background: #1a1400; color: var(--yellow); }
+    .badge.blue   { background: #08101a; color: var(--blue); }
+    .badge.gray   { background: #1a1e28; color: var(--muted); }
+
+    .rule {
+      border-left: 3px solid var(--gold);
+      background: #100e06;
+      padding: 12px 16px;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+    .rule strong { color: var(--gold); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px; }
+    th { background: #1a1e28; color: var(--muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+    .goal-box {
+      background: linear-gradient(135deg, #1a1500 0%, #0e1118 100%);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+    }
+    .goal-box p { font-size: 16px; color: #edf0f6; line-height: 1.8; margin-bottom: 8px; }
+    .goal-box .sub { font-size: 13px; color: var(--muted); }
+
+    .num-list { list-style: none; padding: 0; }
+    .num-list li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .num-list li:last-child { border-bottom: none; }
+    .num-list .n {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      min-width: 28px;
+      padding-top: 2px;
+    }
+    .num-list .body strong { color: #edf0f6; display: block; margin-bottom: 3px; }
+
+    .checklist { list-style: none; padding: 0; }
+    .checklist li { padding: 6px 0; border-bottom: 1px solid var(--border); display: flex; gap: 10px; align-items: flex-start; }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist .cb { margin-top: 3px; width: 14px; height: 14px; border: 1.5px solid var(--border); border-radius: 2px; flex-shrink: 0; }
+
+    a { color: var(--gold); text-decoration: none; }
+    code { background: #1a1e28; padding: 2px 6px; border-radius: 3px; font-size: 12px; color: #90c8f0; }
+  </style>
+</head>
+<body>
+
+<div class="doc-header">
+  <div class="label">定例MTG 骨子</div>
+  <h1>利休宝園 ECリニューアル — 7/1公開判断MTG</h1>
+  <div class="meta">
+    <span><strong>日時：</strong>2026年6月15日（日）予定</span>
+    <span><strong>参加：</strong>HIRR側（笹木様・桝尾様・村山様） / AP側（新井・久保・橋本）</span>
+    <span><strong>形式：</strong>Zoom</span>
+  </div>
+</div>
+
+<div class="doc-body">
+  <nav class="toc">
+    <h2>目次</h2>
+    <a href="#purpose"><span class="num">01</span>本日の目的</a>
+    <a href="#current"><span class="num">02</span>現在地の整理</a>
+    <a href="#definition"><span class="num">03</span>7/1公開の定義</a>
+    <a href="#decide"><span class="num">04</span>今日「決める」こと</a>
+    <a href="#direction"><span class="num">05</span>今日「方針と締切を決める」こと（④〜⑨）</a>
+    <a href="#brand"><span class="num">06</span>ブランド・表現の最低限</a>
+    <a href="#phase"><span class="num">07</span>第1フェーズ / 第2フェーズ</a>
+    <a href="#fallback"><span class="num">08</span>本日未決の場合の判断ルール</a>
+    <a href="#roles"><span class="num">09</span>役割分担と締切</a>
+    <a href="#landing"><span class="num">10</span>本日の着地点</a>
+  </nav>
+
+  <main>
+
+    <!-- 01 目的 -->
+    <section id="purpose">
+      <div class="sec-label">01</div>
+      <h2>本日の目的</h2>
+
+      <div class="goal-box">
+        <p>今回の公開は「完成版公開」ではない。<br>
+        <strong style="color:var(--gold);">7/1に予約販売をecforceで受注開始できる状態をつくる公開</strong>である。<br>
+        そのために必要な項目だけを優先して決める。</p>
+        <div class="sub">ワイヤーの細部議論ではなく、公開に必要な仕様・商品・運用を締める会。第1フェーズでやることと、第2フェーズに回すことを明確に分ける。</div>
+      </div>
+
+      <div class="card gold">
+        <h3 style="margin-top:0;">この会議の位置づけ</h3>
+        <ul>
+          <li>7/1公開を実現するための<strong>判断事項を確定する会</strong></li>
+          <li>ワイヤーの細部議論ではなく、仕様・商品・運用を締める会</li>
+          <li>第1フェーズ / 第2フェーズの境界線を引く会</li>
+        </ul>
+      </div>
+
+      <div class="rule">
+        <strong>本日の優先順位：</strong>予約定期仕様 → 商品構成 → 送料 → カテゴリ / ラベル → 方針・締切を決める項目<br>
+        この順に決めないと後段の議論が空回りするため、04・05の順番で進める。
+      </div>
+    </section>
+
+    <!-- 02 現在地 -->
+    <section id="current">
+      <div class="sec-label">02</div>
+      <h2>現在地の整理</h2>
+
+      <p>「どこが詰まっていて、どこは進んでいるか」を全員で揃える。</p>
+
+      <div class="grid2">
+        <div class="card green">
+          <h3 style="margin-top:0;color:var(--green);">進んでいること</h3>
+          <ul>
+            <li>Amazon Pay：<span class="badge green">審査完了</span> 認証情報の共有が次のアクション</li>
+            <li>特商法・定期便プラン文言：修正版（0612-1739）でFIX前提</li>
+            <li>ecforceキックオフ・設定進行中</li>
+            <li>ブランド方針：C案-2（美意識強め）で確定済み</li>
+          </ul>
+        </div>
+        <div class="card yellow">
+          <h3 style="margin-top:0;color:var(--yellow);">詰まっているところ</h3>
+          <ul>
+            <li>SBペイメント（SBPS）：<span class="badge yellow">審査待ち</span> 結果確認が必要</li>
+            <li>予約定期購入の実装方式が最重要論点</li>
+            <li>ロゴ：6月末FIXが必要（パッケージ発注リードタイム）</li>
+            <li>利用規約・プライバシーポリシー：SBPS審査用の暫定文言を設定済み。弁護士チェックは<span class="badge yellow">APボール</span>（見積もり提出が必要）</li>
+          </ul>
+        </div>
+        <div class="card green">
+          <h3 style="margin-top:0;color:var(--green);">追加で進んでいること</h3>
+          <ul>
+            <li>ドメイン切替：<span class="badge green">お名前.comログイン情報取得済み</span> 公開時の切替確認のみ</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">前提確認</h3>
+        <ul>
+          <li>Shopify → ecforceへの移行案件</li>
+          <li>7/1公開は絶対条件（SNSでアナウンス済み）</li>
+          <li>Shopifyの人力運用に戻る案は不可</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 03 定義 -->
+    <section id="definition">
+      <div class="sec-label">03</div>
+      <h2>7/1公開の定義</h2>
+
+      <div class="grid2">
+        <div class="card green">
+          <h3 style="margin-top:0;color:var(--green);">7/1時点で達成すべきこと</h3>
+          <ul class="checklist">
+            <li><span class="cb"></span>予約販売を開始できる</li>
+            <li><span class="cb"></span>予約定期購入をecforceで受注できる</li>
+            <li><span class="cb"></span>予約商品と通常商品が混同しない</li>
+            <li><span class="cb"></span>送料・解約・返金・支払い方法が明示されている</li>
+            <li><span class="cb"></span>会員移行・パスワード再設定導線が成立している</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--muted);">今回あえてやり切らないこと</h3>
+          <ul>
+            <li>ギフト機能の拡張</li>
+            <li>ポイント機能</li>
+            <li>コラムや読み物拡充</li>
+            <li>細かな販促施策</li>
+            <li>ロゴの細部ブラッシュアップ（発注可能状態を優先）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 今日「決める」こと -->
+    <section id="decide">
+      <div class="sec-label">04</div>
+      <h2>今日「決める」こと</h2>
+
+      <div class="card red" style="margin-bottom:24px;">
+        <p style="margin:0;"><strong style="color:var(--red);">これが決まらないと後工程が止まる。本日その場で必ずFIXする。</strong></p>
+      </div>
+
+      <ul class="num-list">
+
+        <li>
+          <span class="n">①</span>
+          <div class="body">
+            <strong>予約定期購入の仕様</strong>
+            <table style="margin-top:10px;">
+              <tr><th>確認事項</th><th>状況</th></tr>
+              <tr><td>実装方式（ecforce上での設計）</td><td>要確定</td></tr>
+              <tr><td>決済方式（クレカ / Amazon Pay）</td><td>Amazon Pay審査完了 <span class="badge green">確認済</span></td></tr>
+              <tr><td>SBペイメント（SBPS）審査結果</td><td><span class="badge yellow">審査待ち</span> 本日確認</td></tr>
+              <tr><td>解約・返金方針</td><td>特商法修正版でFIX前提</td></tr>
+              <tr><td>発送データ生成方法</td><td>要確認（配送タイミング：第2・第3金曜日）</td></tr>
+            </table>
+          </div>
+        </li>
+
+        <li>
+          <span class="n">②</span>
+          <div class="body">
+            <strong>7/1時点の商品構成</strong>
+            <div class="rule" style="margin-top:10px;margin-bottom:14px;">
+              7/1公開時は、<strong>予約販売を主役にするため、通常商品は最小構成で開始する</strong>。
+            </div>
+            <div class="grid3" style="margin-top:0;">
+              <div class="card gold" style="padding:14px;">
+                <div style="font-size:11px;color:var(--gold);margin-bottom:6px;">2026年産 予約商品</div>
+                <ul style="font-size:13px;">
+                  <li>はえぬき 予約単発</li>
+                  <li>はえぬき 予約定期</li>
+                  <li>つや姫 予約単発</li>
+                  <li>つや姫 予約定期</li>
+                  <li>雪若丸 予約単発</li>
+                  <li>雪若丸 予約定期</li>
+                  <li>いのちの壱 予約単発</li>
+                  <li>いのちの壱 予約定期</li>
+                  <li>玄米24kg 予約</li>
+                </ul>
+              </div>
+              <div class="card" style="padding:14px;">
+                <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">2025年産 通常商品</div>
+                <ul style="font-size:13px;">
+                  <li>はえぬき 5kg（在庫限り）</li>
+                </ul>
+                <p style="font-size:12px;color:var(--muted);margin:8px 0 0;">※ 7/1時点で扱う通常商品はこれのみ。<br>新米（予約分）の発送開始後に入れ替え。</p>
+              </div>
+              <div class="card" style="padding:14px;">
+                <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">パックご飯</div>
+                <ul style="font-size:13px;">
+                  <li>つや姫・はえぬき等 5種類</li>
+                  <li>単品販売のみ（定期なし）</li>
+                  <li>常時取り扱い（季節性なし）</li>
+                </ul>
+                <p style="font-size:12px;color:var(--muted);margin:8px 0 0;">※ 7/1は最小構成で掲載。専用LPは第2フェーズ対応。</p>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <span class="n">③</span>
+          <div class="body">
+            <strong>送料ルール</strong>
+            <div class="rule" style="margin-top:10px;margin-bottom:14px;">
+              <strong>本日の着地：</strong>通常送料ルールをFIXし、定期便送料優遇は可否判断と<strong>回答期限まで決める</strong>。
+            </div>
+            <table style="margin-top:0;">
+              <tr><th>項目</th><th>方針</th></tr>
+              <tr><td>全品送料無料</td><td><span class="badge red">採用しない</span></td></tr>
+              <tr><td>地域別送料</td><td>維持</td></tr>
+              <tr><td>加算単位</td><td>10kgごとに送料加算（5kg × 2袋 = 10kg扱い）</td></tr>
+              <tr><td>予約定期便の合わせ買い</td><td>他商品との同時購入不可。同商品は最大6個まで可</td></tr>
+              <tr><td>定期便送料優遇</td><td>3回に1回無料が実装可能（検討中）</td></tr>
+              <tr><td>玄米24kg / パックご飯</td><td>別体系（要確定）</td></tr>
+            </table>
+          </div>
+        </li>
+
+      </ul>
+    </section>
+
+    <!-- 05 今日「方針と締切を決める」こと -->
+    <section id="direction">
+      <div class="sec-label">05</div>
+      <h2>今日「方針と締切を決める」こと</h2>
+
+      <div class="card yellow" style="margin-bottom:24px;">
+        <p style="margin:0;"><strong style="color:var(--yellow);">今日その場で完全FIXではなく、担当者と回答期限を確定する項目。</strong></p>
+      </div>
+
+      <ul class="num-list">
+
+        <li>
+          <span class="n">④</span>
+          <div class="body">
+            <strong>カテゴリ / ラベル</strong>
+            <div class="grid2" style="margin-top:10px;">
+              <div class="card" style="padding:14px;">
+                <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">表の導線（フロント）</div>
+                <ul style="font-size:13px;">
+                  <li>予約販売</li>
+                  <li>定期便</li>
+                  <li>通常購入</li>
+                  <li>パックご飯</li>
+                </ul>
+              </div>
+              <div class="card" style="padding:14px;">
+                <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">裏の管理（ecforce内部）</div>
+                <ul style="font-size:13px;">
+                  <li>精米 / 玄米</li>
+                  <li>品種</li>
+                  <li>内容量</li>
+                </ul>
+              </div>
+            </div>
+            <div class="card blue" style="padding:14px;margin-bottom:12px;">
+              <div style="font-size:11px;color:var(--blue);margin-bottom:8px;">口頭補足 — 先方への説明イメージ</div>
+              <ol style="font-size:13px;padding-left:18px;">
+                <li>まず「<strong>予約販売を見る</strong>」へ誘導（7〜9月の主導線）</li>
+                <li>次に「<strong>いま買えるお米を見る</strong>」へ（通常商品・在庫限り）</li>
+                <li>その後「<strong>用途ラベルで絞る</strong>」で品種選択をサポート</li>
+              </ol>
+            </div>
+            <div class="card" style="padding:14px;">
+              <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">商品ラベル</div>
+              <div class="grid2">
+                <ul style="font-size:13px;">
+                  <li><strong>用途ラベル（主）</strong></li>
+                  <li>毎日のごはんに</li>
+                  <li>白ごはんを主役に</li>
+                  <li>おかずに合わせる</li>
+                  <li>特別な一袋</li>
+                  <li>まとめて確保したい方へ</li>
+                </ul>
+                <ul style="font-size:13px;">
+                  <li><strong>補助ラベル（味わい）</strong></li>
+                  <li>必要に応じて設定</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <span class="n">⑤</span>
+          <div class="body">
+            <strong>ロゴ</strong>
+            <div class="card red" style="margin-top:10px;padding:14px;">
+              <ul style="font-size:13px;">
+                <li><span class="badge red">6月末FIX必須</span> パッケージ発注のリードタイム（1ヶ月3,000枚）</li>
+                <li>新米発送に間に合わせるための最終期限</li>
+                <li>完成度100%ではなく、<strong>発注可能状態を優先</strong></li>
+                <li>今日：方向性の最終確認 → 6月末FIX合意を取る</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <span class="n">⑥</span>
+          <div class="body">
+            <strong>ドメイン切替</strong>
+            <div class="card blue" style="margin-top:10px;padding:14px;">
+              <ul style="font-size:13px;">
+                <li><span class="badge green">ログイン情報取得済み</span> お名前.comへのアクセスは確保済み</li>
+                <li>公開当日の切替作業に問題がなければOK（担当：橋本）</li>
+                <li>今日：切替タイミングと当日の連絡体制を確認するのみ</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <span class="n">⑦</span>
+          <div class="body">
+            <strong>利用規約・プライバシーポリシー</strong>
+            <div class="card" style="margin-top:10px;padding:14px;">
+              <ul style="font-size:13px;">
+                <li>SBPS審査用の暫定文言を設定済み（ecforce内に反映）</li>
+                <li>弁護士チェックは<span class="badge yellow">APボール</span>：見積もり提出が必要（AP側未対応）</li>
+                <li>今日：HIRR側への報告と、見積もり提出の期限をAP側で確約する</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <span class="n">⑧</span>
+          <div class="body">
+            <strong>メール / メーラー / 領収書</strong>
+            <div class="card" style="margin-top:10px;padding:14px;">
+              <ul style="font-size:13px;">
+                <li>Amazon Pay認証情報の共有 → ecforce連携設定（担当：橋本）</li>
+                <li>contact@ の受け方確定 / 送信タイミング・担当の確認</li>
+                <li>適格請求書発行事業者の登録有無確認</li>
+                <li>公開本体のボトルネックではないが、担当と期限を今日確定する</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <span class="n">⑨</span>
+          <div class="body">
+            <strong>商品詳細・商品一覧 デザイン方針確認</strong>
+            <div class="card" style="margin-top:10px;padding:14px;">
+              <ul style="font-size:13px;">
+                <li>担当：久保（AP側で制作進行中）</li>
+                <li>今日：現状共有 + HIRR側からの方針・要望の確認</li>
+                <li>細部FIXは今日しない。「この方向で進める」合意と、修正があれば期限設定まで</li>
+              </ul>
+            </div>
+            <div class="card blue" style="padding:14px;margin-top:8px;">
+              <div style="font-size:11px;color:var(--blue);margin-bottom:6px;">確認したいポイント（久保から提示）</div>
+              <ul style="font-size:13px;">
+                <li>商品一覧のレイアウト・カード構成の方向性</li>
+                <li>商品詳細の購入ボックス・情報表示の構成</li>
+                <li>予約商品と通常商品の表示上の区別方法</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+      </ul>
+    </section>
+
+    <!-- 06 ブランド -->
+    <section id="brand">
+      <div class="sec-label">06</div>
+      <h2>ブランド・表現で今回必要な最低限</h2>
+
+      <p style="color:var(--muted);">ワイヤー詳細は別トラック。ここでは表現ルールだけ確認する。</p>
+
+      <div class="card gold">
+        <h3 style="margin-top:0;">確認事項（変更なし・改めて共有）</h3>
+        <table>
+          <tr><td>ブランドの主語</td><td>利休宝園（個人名を主語にしない）</td></tr>
+          <tr><td>「こめじい」の扱い</td><td>ストーリーページのみで使用。FV・商品一覧には出さない</td></tr>
+          <tr><td>松竹梅</td><td>商品一覧・商品詳細・パンくずに露出させない</td></tr>
+          <tr><td>予約 / 定期 / 通常の違い</td><td>画面上で明確に分かるようにする</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 07 フェーズ -->
+    <section id="phase">
+      <div class="sec-label">07</div>
+      <h2>第1フェーズ / 第2フェーズの切り分け</h2>
+
+      <div class="grid2">
+        <div class="card gold">
+          <h3 style="margin-top:0;color:var(--gold);">第1フェーズ（7/1公開までに必須）</h3>
+          <ol style="font-size:13px;padding-left:18px;">
+            <li>初回販売商品の内容整理</li>
+            <li>予約定期購入仕様のFIX</li>
+            <li>送料の確定</li>
+            <li>商品カテゴリ確定</li>
+            <li>商品ラベル確定</li>
+            <li>特商法 / 解約方針反映</li>
+            <li>予約販売 / 通常販売 / 定期販売の表記確定</li>
+            <li>メール告知・会員移行段取り</li>
+            <li>ロゴFIX（発注可能状態）</li>
+            <li>ドメイン切替（お名前.com → ecforce）</li>
+            <li>利用規約・プライバシーポリシーのリーガルチェック完了</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--muted);">第2フェーズ（公開後）</h3>
+          <ul style="font-size:13px;">
+            <li>ギフトサービス管理</li>
+            <li>ポイント機能</li>
+            <li>メーラー最適化の細部</li>
+            <li>追加コンテンツ・コラム</li>
+            <li>販促拡張</li>
+            <li>LINE連携（月5万・検討中）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 判断ルール -->
+    <section id="fallback">
+      <div class="sec-label">08</div>
+      <h2>本日未決の場合の判断ルール</h2>
+
+      <p style="color:var(--muted);margin-bottom:20px;">「持ち帰りで止まる」を防ぐためのルールを共有しておく。</p>
+
+      <div class="grid3">
+        <div class="card gold">
+          <h3 style="margin-top:0;color:var(--gold);">本日中に決める必要があるもの</h3>
+          <p style="font-size:13px;">AP側のたたき台で<strong style="color:var(--gold);">仮FIX</strong>する。後日修正可能なものは承認を待たず進める。</p>
+        </div>
+        <div class="card yellow">
+          <h3 style="margin-top:0;color:var(--yellow);">HIRR確認が必要なもの</h3>
+          <p style="font-size:13px;"><strong style="color:var(--yellow);">回答期限をその場で設定</strong>する。「いつまでに返事をもらえるか」を明言してもらって終わる。</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--muted);">公開後対応でよいもの</h3>
+          <p style="font-size:13px;"><strong>第2フェーズへ移管</strong>する。今日の議題から外し、スコープを守る。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 役割分担 -->
+    <section id="roles">
+      <div class="sec-label">09</div>
+      <h2>役割分担と締切</h2>
+
+      <div class="grid2">
+        <div class="card">
+          <h3 style="margin-top:0;">アートピース側</h3>
+          <ul>
+            <li>ecforce仕様FIX</li>
+            <li>送料仕様整理</li>
+            <li>商品構成反映</li>
+            <li>特商法 / 解約導線反映</li>
+            <li>会員移行 / メール文面整備</li>
+            <li>ロゴ制作進行（6月末FIX）</li>
+            <li>ドメイン切替手続き</li>
+            <li>法的文書リーガルチェック調整</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">HIRR側</h3>
+          <ul>
+            <li>商品構成の最終判断</li>
+            <li>送料最終確認</li>
+            <li>決済方針判断</li>
+            <li>ロゴ方向性判断</li>
+            <li>メール送信準備</li>
+            <li>お名前.comログイン情報共有</li>
+            <li>Amazon Pay認証情報共有</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card red">
+        <h3 style="margin-top:0;color:var(--red);">会議で締めるべきこと</h3>
+        <p>誰が・何を・<strong style="color:var(--red);">いつまでに</strong>返すかを全員が明言して終わる。</p>
+      </div>
+    </section>
+
+    <!-- 10 着地点 -->
+    <section id="landing">
+      <div class="sec-label">10</div>
+      <h2>本日の着地点</h2>
+
+      <p>この会議が終わった時点で、以下の状態を作る。</p>
+
+      <ul class="checklist" style="margin-top:16px;">
+        <li><span class="cb"></span>予約定期購入の仕様が1本に決まっている</li>
+        <li><span class="cb"></span>7/1公開時の商品構成が決まっている</li>
+        <li><span class="cb"></span>送料ルールが決まっている</li>
+        <li><span class="cb"></span>カテゴリ / ラベルの方向が決まっている</li>
+        <li><span class="cb"></span>ロゴを6月末までにFIXする前提が共有されている</li>
+        <li><span class="cb"></span>第1フェーズ / 第2フェーズが切れている</li>
+        <li><span class="cb"></span>誰が何をいつまでにやるかが明確になっている</li>
+        <li><span class="cb"></span>Amazon Pay認証情報の共有タイミングが決まっている</li>
+        <li><span class="cb"></span>ドメイン切替の段取りが決まっている</li>
+        <li><span class="cb"></span>未決事項の判断期限が全て設定されている</li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+
+</body>
+</html>

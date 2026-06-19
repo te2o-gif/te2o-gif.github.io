@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>説明台本 — 関係資産型CS・運用</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#1B2F6B;
+  --primary-light:#2A4099;
+  --accent:#E85D26;
+  --green:#1A7A4A;
+  --bg:#F4F6FA;
+  --white:#fff;
+  --text:#1A1A2E;
+  --text2:#4A5568;
+  --border:#E2E8F0;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);line-height:1.9;font-size:15px}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;width:200px;height:100vh;background:var(--primary);overflow-y:auto;z-index:100;padding:18px 0}
+.nav-logo{padding:0 16px 18px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:12px}
+.nav-logo .co{font-size:10px;opacity:.45;letter-spacing:2px;text-transform:uppercase;color:#fff}
+.nav-logo .tl{font-size:12px;font-weight:700;margin-top:4px;line-height:1.4;color:#fff}
+.nav-sec{padding:10px 16px 3px;font-size:10px;opacity:.4;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:#fff}
+.nav a{display:block;padding:7px 16px;color:rgba(255,255,255,.6);text-decoration:none;font-size:12px;transition:.2s;border-left:3px solid transparent}
+.nav a:hover,.nav a.active{color:#fff;background:rgba(255,255,255,.08);border-left-color:var(--accent)}
+
+/* MAIN */
+.main{margin-left:200px;min-height:100vh}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;padding:44px 48px}
+.hero-tag{display:inline-block;background:var(--accent);color:#fff;font-size:10px;font-weight:700;letter-spacing:2px;padding:3px 10px;border-radius:3px;margin-bottom:14px;text-transform:uppercase}
+.hero h1{font-size:24px;font-weight:800;line-height:1.4;margin-bottom:10px}
+.hero p{font-size:14px;opacity:.75;max-width:520px}
+.hero-meta{margin-top:20px;display:flex;gap:20px;font-size:11px;opacity:.5}
+
+/* CONTENT */
+.content{padding:48px;max-width:780px}
+
+/* SCRIPT BLOCK */
+.script{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(27,47,107,.08);margin-bottom:48px}
+.script-header{padding:20px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.script-header h2{font-size:18px;font-weight:800;color:#fff;margin:0}
+.script-header .meta{font-size:12px;color:rgba(255,255,255,.7);white-space:nowrap}
+.script-body{padding:32px}
+
+/* SCENE */
+.scene{margin-bottom:36px}
+.scene:last-child{margin-bottom:0}
+.scene-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);padding:4px 10px;border:1px solid var(--accent);border-radius:4px;display:inline-block;margin-bottom:14px}
+.scene h3{font-size:16px;font-weight:700;color:var(--primary);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--border)}
+
+/* SPEECH BUBBLES / TEXT BLOCKS */
+.speech{margin-bottom:14px}
+.speech p{color:var(--text2);line-height:2;font-size:14.5px;margin-bottom:6px}
+.speech p:last-child{margin-bottom:0}
+
+/* EMPHASIS QUOTE */
+.eq{background:linear-gradient(135deg,#EEF2FF,#E0E7FF);border-left:4px solid var(--primary);border-radius:0 8px 8px 0;padding:14px 20px;margin:18px 0;font-weight:700;color:var(--primary);font-size:15px;line-height:1.7}
+.eq.accent{background:linear-gradient(135deg,#FFF3ED,#FFE8D6);border-left-color:var(--accent);color:#C04A1A}
+.eq.green{background:linear-gradient(135deg,#EDFAF4,#D4F1E4);border-left-color:#27AE60;color:#1A5C36}
+
+/* LIST IN SPEECH */
+.speech-list{margin:10px 0 10px 16px}
+.speech-list li{color:var(--text2);font-size:14.5px;line-height:1.9;margin-bottom:2px}
+
+/* SCENE DIVIDER */
+.scene-div{border:none;border-top:1px dashed var(--border);margin:28px 0}
+
+/* TIMING */
+.timing{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:8px 14px;font-size:12.5px;color:var(--text2);margin-bottom:20px;display:inline-flex;align-items:center;gap:8px}
+.timing::before{content:'⏱';font-size:14px}
+
+/* TIPS */
+.tip{background:#FFFBF0;border:1px solid #FFE082;border-radius:8px;padding:12px 16px;margin:14px 0;font-size:13px;color:#7B5800}
+.tip::before{content:'💡 ';font-weight:700}
+
+/* CLOSE */
+.close-box{background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:10px;padding:28px;text-align:center;margin-top:24px;color:#fff}
+.close-box h3{color:#FFD166;font-size:18px;margin-bottom:10px}
+.close-box p{color:rgba(255,255,255,.8);font-size:14px}
+
+/* FOOTER */
+.footer{background:var(--primary);color:#fff;padding:24px 48px}
+.footer p{color:rgba(255,255,255,.5);font-size:12px}
+
+@media(max-width:768px){
+  .nav{display:none}.main{margin-left:0}.content{padding:20px}
+  .script-header{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">
+    <div class="co">Artpeace</div>
+    <div class="tl">説明台本<br>関係資産型CS・運用</div>
+  </div>
+  <div class="nav-sec">台本</div>
+  <a href="#script1">① リーダーMTG台本</a>
+  <a href="#script2">② Kenshin説明台本</a>
+</nav>
+
+<main class="main">
+
+<div class="hero">
+  <div class="hero-tag">Scripts</div>
+  <h1>説明台本<br>関係資産型CS・運用</h1>
+  <p>リーダーミーティング用とKenshin進化説明用の2本の台本。読み上げ・発表用にフォーマット済み。</p>
+  <div class="hero-meta"><span>Artpeace株式会社</span><span>2025年</span></div>
+</div>
+
+<div class="content">
+
+<!-- SCRIPT 1 -->
+<div class="script" id="script1">
+  <div class="script-header" style="background:linear-gradient(135deg,#1B2F6B,#2A4099)">
+    <div>
+      <div style="font-size:10px;opacity:.6;letter-spacing:1px;text-transform:uppercase;color:#fff;margin-bottom:4px">Script 01</div>
+      <h2>リーダーミーティング用台本</h2>
+    </div>
+    <div class="meta">想定時間：約6〜8分</div>
+  </div>
+  <div class="script-body">
+
+    <div class="timing">6〜8分 ／ リーダー向け ／ 方向性の共有と意見収集</div>
+
+    <!-- SCENE 1 -->
+    <div class="scene">
+      <div class="scene-label">Opening</div>
+      <h3>導入 — これからのAPの方向性</h3>
+      <div class="speech">
+        <p>今日は、これからのAPのCS・運用の方向性について共有します。</p>
+        <p>まず、結論からお伝えすると、APがこれから目指したいのは、</p>
+      </div>
+      <div class="eq">「AIで効率化し、人との関係を資産に変える」という形です。</div>
+    </div>
+
+    <hr class="scene-div">
+
+    <!-- SCENE 2 -->
+    <div class="scene">
+      <div class="scene-label">Context</div>
+      <h3>前提 — AI時代の変化</h3>
+      <div class="speech">
+        <p>生成AIによって、文章作成や情報整理、データ分析、コンテンツ制作などは、これまで以上に速く、低コストでできるようになっています。</p>
+        <p>今後、成果物の品質や量、スピードだけで勝負していくと、AIや他社との価格競争に巻き込まれる可能性があります。</p>
+        <p>一方で、</p>
+      </div>
+      <ul class="speech-list">
+        <li>顧客一人ひとりの背景を理解すること</li>
+        <li>関係者の意見を調整すること</li>
+        <li>重要な判断をすること</li>
+        <li>約束に責任を持つこと</li>
+        <li>顧客と一緒に改善を積み重ねること</li>
+      </ul>
+      <div class="speech">
+        <p>は、AIだけでは完結しません。</p>
+        <p>そこでAPは、AIを競合として考えるのではなく、AIに任せられる業務は積極的にAIへ任せ、その結果生まれた時間や余力を、顧客との対話や改善に再投資していきたいと考えています。</p>
+      </div>
+    </div>
+
+    <hr class="scene-div">
+
+    <!-- SCENE 3 -->
+    <div class="scene">
+      <div class="scene-label">Core Concept</div>
+      <h3>核心 — 「関係資産」という考え方</h3>
+      <div class="speech">
+        <p>その中で重要になるのが、<strong>「関係資産」</strong>という考え方です。</p>
+        <p>関係資産とは、顧客との対話・共創・日々の運用を通じて蓄積される、</p>
+      </div>
+      <ul class="speech-list">
+        <li>顧客への理解</li>
+        <li>築いてきた信頼</li>
+        <li>一緒に課題を乗り越えた経験</li>
+        <li>改善してきた履歴</li>
+        <li>人的なつながり</li>
+        <li>顧客固有の現場ノウハウ</li>
+      </ul>
+      <div class="speech">
+        <p>などのことです。</p>
+        <p>これらは、AIが情報として整理することはできても、実際に顧客と時間を共有し、約束を守り、改善を重ねてきた事実そのものを、短期間で再現することはできません。</p>
+        <p>APは、こうした関係資産が、運用を続けるほど蓄積されていくCSをつくりたいと考えています。</p>
+      </div>
+    </div>
+
+    <hr class="scene-div">
+
+    <!-- SCENE 4 -->
+    <div class="scene">
+      <div class="scene-label">3 Mechanisms</div>
+      <h3>具体策 — 3つの仕組み</h3>
+      <div class="speech">
+        <p>そのために、具体的には3つの仕組みを作りたいです。</p>
+      </div>
+
+      <div class="eq">① AI代替リスク・関係資産診断</div>
+      <div class="speech">
+        <p>これは、現在提供しているサービスが、どれくらいAIや他社に代替されやすいか、また、顧客との間にどのような関係資産が蓄積されているかを確認するものです。</p>
+        <p>診断する内容は、例えば、</p>
+      </div>
+      <ul class="speech-list">
+        <li>成果物の品質やスピードだけが選ばれる理由になっていないか</li>
+        <li>顧客の背景や現場事情を理解できているか</li>
+        <li>顧客と一緒に改善を進められているか</li>
+        <li>過去の判断や約束が記録されているか</li>
+        <li>担当者が変わっても知識や関係性が引き継がれるか</li>
+        <li>問題が起きた際の責任者が明確になっているか</li>
+      </ul>
+      <div class="speech">
+        <p>といった項目です。この診断によって、何をAIに任せるのか、何を人が担うのか、どの関係資産を優先的に強化するのかを明確にします。</p>
+      </div>
+
+      <div class="eq">② AIと人間の役割分担設計</div>
+      <div class="speech">
+        <p>問い合わせ、オンボーディング、定例会、トラブル対応、契約更新など、顧客接点ごとにAIと人の役割を整理します。</p>
+        <p>例えば、定型的な案内、情報整理、議事録、データ分析などはAIが担う。一方で、顧客固有の事情を理解すること、データの意味を解釈すること、関係者を調整すること、重要な判断をすること、クレームに対応すること、約束や責任を引き受けることは人が担う。</p>
+      </div>
+      <div class="eq accent">高頻度で低リスクの業務はAIへ。感情・例外・重要判断・責任を伴う場面は人へ。</div>
+
+      <div class="eq">③ 関係資産・成果レポート</div>
+      <div class="speech">
+        <p>現在の月次報告は、「何件対応したか」「何時間作業したか」といった作業報告が中心になりやすいと思います。ただ、AI時代には、作業量だけではAPの価値を示しにくくなります。</p>
+        <p>そのため、今後は、</p>
+      </div>
+      <ul class="speech-list">
+        <li>何が顧客の利用定着や継続につながったか</li>
+        <li>AIによってどの業務を効率化できたか</li>
+        <li>そこで生まれた時間を何に再投資したか</li>
+        <li>顧客について新しく何を理解できたか</li>
+        <li>顧客の声から何を改善したか</li>
+        <li>どの約束を守り、次に何を約束するのか</li>
+      </ul>
+      <div class="speech">
+        <p>まで可視化して報告します。</p>
+      </div>
+    </div>
+
+    <hr class="scene-div">
+
+    <!-- SCENE 5 -->
+    <div class="scene">
+      <div class="scene-label">Service Flow</div>
+      <h3>サービスの一体化</h3>
+      <div class="speech">
+        <p>この3つを別々に行うのではなく、</p>
+      </div>
+      <div class="eq">診断 → AIと人の役割設計 → 運用 → 成果と関係資産の可視化 → 次の改善</div>
+      <div class="speech">
+        <p>という一つのサービス導線にします。</p>
+        <p>診断で、守るべき価値と強化すべき部分を見つける。役割分担によって、AIで効率化できる業務を整理し、人が顧客と向き合う時間を生み出す。そして、継続的な運用とレポートによって、顧客理解・信頼・改善履歴・人的なつながり・現場ノウハウを資産として蓄積していく。</p>
+      </div>
+    </div>
+
+    <hr class="scene-div">
+
+    <!-- SCENE 6 -->
+    <div class="scene">
+      <div class="scene-label">Vision</div>
+      <h3>APが目指す姿</h3>
+      <div class="speech">
+        <p>この仕組みができることで、APは単発の成果物を納品する会社ではなく、</p>
+      </div>
+      <div class="eq green">運用を続けるほど、クライアントに対する理解と提供価値が高まっていくパートナー</div>
+      <div class="speech">
+        <p>になれると思っています。クライアントにとっても、単なる業務効率化やコスト削減だけではなく、利用定着、契約継続、紹介、追加提案、新しい事業機会につながる支援になります。</p>
+        <p>最終的に、APの価値をこのように打ち出したいです。</p>
+      </div>
+      <div class="eq">AIで効率化できる業務は、AIへ。判断・対話・共創・信頼形成など、人が担うべき役割は、人へ。APは、AIと人の役割分担を整理し、顧客との関係や運用ノウハウが継続的に蓄積される仕組みを設計する。</div>
+      <div class="speech">
+        <p>これを、APの新しい<strong>「関係資産型CS・運用」</strong>として、今後サービス内容や提案方法に落とし込んでいきたいと思っています。</p>
+      </div>
+    </div>
+
+    <hr class="scene-div">
+
+    <!-- CLOSING -->
+    <div class="scene">
+      <div class="scene-label">Closing</div>
+      <h3>クロージング</h3>
+      <div class="speech">
+        <p>AIを使うこと自体を目的にするのではなく、AIによって生まれた時間を、顧客にもっと向き合うために使いたいと思っています。APだからこそ築ける関係や、運用を通して蓄積される知識を、きちんと価値として提供できる形にしていきたいです。</p>
+        <p>今日はまず、この方向性について、皆さんの意見や、実際の現場に落とし込む際の課題を聞かせてもらえればと思います。</p>
+        <p>よろしくお願いします。</p>
+      </div>
+      <div class="tip">意見を引き出す問いかけ例：「現在の業務の中で、AIに任せられそうなものはありますか？」「顧客との間で、一番大切にしてきたことは何ですか？」</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SCRIPT 2 -->
+<div class="script" id="script2">
+  <div class="script-header" style="background:linear-gradient(135deg,#C04A1A,#E85D26)">
+    <div>
+      <div style="font-size:10px;opacity:.6;letter-spacing:1px;text-transform:uppercase;color:#fff;margin-bottom:4px">Script 02</div>
+      <h2>EC診断「Kenshin」進化説明台本</h2>
+    </div>
+    <div class="meta">想定時間：約7〜9分</div>
+  </div>
+  <div class="script-body">
+
+    <div class="timing">7〜9分 ／ チーム向け ／ Kenshin進化方針の共有</div>
+
+    <!-- SCENE 1 -->
+    <div class="scene">
+      <div class="scene-label">Opening</div>
+      <h3>導入 — Kenshinの進化について</h3>
+      <div class="speech">
+        <p>今日は、今APで作っているEC診断「Kenshin」について、今後どのように発展させていくかを共有します。</p>
+        <p>まず、今あるKenshinを否定したり、大きく作り直したりするという話ではありません。現在のEC課題を見つける診断を土台にしながら、APがこれから目指す、</p>
+      </div>
+      <div class="eq accent">「AIで効率化し、人との関係を資産に変える」という考え方まで診断できるものに進化させたい</div>
+      <div class="speech">
+        <p>という提案です。</p>
+      </div>
+    </div>
+
+    <hr class="scene-div">
+
+    <!-- SCENE 2 -->
+    <div class="scene">
+      <div class="scene-label">Problem</div>
+      <h3>課題 — 単なるAI診断にならないために</h3>
+      <div class="speech">
+        <p>今後、EC運用の中でも、文章作成、情報整理、分析、問い合わせ対応、レポート作成など、多くの業務をAIで効率化できるようになります。</p>
+        <p>ただ、診断項目として単純に「AIを使っていますか」「どれくらい自動化できていますか」だけを追加すると、一般的なAI活用診断で終わってしまいます。</p>
+        <p>APが作りたいのは、AIの導入度を測る診断ではありません。</p>
+      </div>
+      <div class="eq">「ECのどこに課題があるかを見つける診断」から、「何をAIに任せ、どこで人が関わり、何を関係資産として蓄積するかを決める診断」へ進化させる。</div>
+    </div>
+
+    <hr class="scene-div">
+
+    <!-- SCENE 3 -->
+    <div class="scene">
+      <div class="scene-label">Core Concept</div>
+      <h3>核心 — 「関係資産」という考え方</h3>
+      <div class="speech">
+        <p>ここでいう関係資産とは、顧客との対話や共創、日々の運用を通じて蓄積される、</p>
+      </div>
+      <ul class="speech-list">
+        <li>顧客への理解、築いてきた信頼</li>
+        <li>一緒に課題を解決した経験、改善してきた履歴</li>
+        <li>人的なつながり、顧客固有の現場ノウハウ</li>
+      </ul>
+      <div class="speech">
+        <p>などのことです。これらは、AIが整理や分析をすることはできても、実際に顧客と時間を共有し、約束を守り、改善を積み重ねた事実そのものを、短期間で再現することはできません。</p>
+      </div>
+    </div>
+
+    <hr class="scene-div">
+
+    <!-- SCENE 4 -->
+    <div class="scene">
+      <div class="scene-label">5 Axes</div>
+      <h3>5つの診断軸</h3>
+      <div class="speech">
+        <p>この考え方をKenshinに落とし込むために、診断を大きく5つの軸で構成したいと考えています。</p>
+      </div>
+
+      <div class="eq">① ECの基礎健康度</div>
+      <div class="speech">
+        <p>ここは、現在のKenshinが担っている役割を生かします。集客、売上、購入率、リピート、LTV、UI・UX、CRM、データ活用、運用体制などを見て、現在のECにどのような課題があるかを確認します。</p>
+        <p>ただし、課題を見つけて終わるのではなく、その課題が「AIで効率化すべきものなのか」「人が顧客に向き合うべきものなのか」「運用や組織の仕組みを変えるべきものなのか」まで分類します。</p>
+      </div>
+
+      <div class="eq">② AIによる効率化の余地</div>
+      <div class="speech">
+        <p>日々行っている業務の中から、どの業務をAIへ任せられるかを診断します。繰り返し発生しているか、手順や判断基準が明確か、情報整理や文章作成が中心か、顧客ごとの差が少ないかといった基準で確認します。</p>
+        <p>結果では、AIに任せる業務の優先順位と、どの程度の時間や負担を減らせるかまで示します。</p>
+      </div>
+
+      <div class="eq">③ 人が担うべき重要な顧客接点</div>
+      <div class="speech">
+        <p>AIに任せる業務を見つけるだけでなく、人が直接関わるべき場面も明確にします。顧客の感情が大きく動いている、個別事情や背景の理解が必要、例外対応が必要、契約や売上への影響が大きいといった場面です。</p>
+        <p>「どの顧客接点を人が担うのか」「AI対応から人へ切り替える条件」「誰が最終的に責任を持つのか」まで設計します。</p>
+      </div>
+
+      <div class="eq accent">④ 関係資産の蓄積度 ← AP独自の診断軸</div>
+      <div class="speech">
+        <p>ここがAP独自の診断軸になると思っています。</p>
+        <p>顧客理解・信頼・共有体験・改善履歴・人的なつながり・現場ノウハウの蓄積状態を診断します。例えば、購買データだけでなく顧客が何を大切にしているか理解できているか、顧客の声によって何を改善したか本人へ返しているか、担当者が変わっても顧客理解が組織に残るかといった内容です。</p>
+        <p>結果では、現在どのような関係資産が蓄積されているか、どの関係資産が担当者個人に依存しているか、今後どれを優先して増やすべきかを可視化します。</p>
+      </div>
+
+      <div class="eq">⑤ AIで生まれた余白の再投資</div>
+      <div class="speech">
+        <p>ここが診断全体を一本につなぐ、最も重要な部分です。AIで業務を効率化できたとしても、空いた時間が別の作業で埋まるだけでは、APが目指す価値にはつながりません。</p>
+        <p>例えば、問い合わせ内容の分類をAI化して、月に20時間削減できたとします。その20時間を、顧客インタビューや休眠顧客への個別対応に再投資する。その結果として、顧客理解が深まり、再購入や利用定着、信頼が増える。この流れまで設計する必要があります。</p>
+      </div>
+      <div class="eq green">「AIで何時間減らせるか」だけではなく、「生まれた時間をどこへ再投資すれば、事業成果と関係資産を増やせるか」まで診断する。</div>
+    </div>
+
+    <hr class="scene-div">
+
+    <!-- SCENE 5 -->
+    <div class="scene">
+      <div class="scene-label">Type Matrix</div>
+      <h3>4タイプのマトリクス</h3>
+      <div class="speech">
+        <p>診断結果について、すべてを合算して「何点です」と出すだけでは、何を改善すべきか分かりにくくなります。</p>
+        <p>「AI活用」と「関係資産」の2つの軸で、現在の状態を4つのタイプに分類できます。</p>
+      </div>
+      <ul class="speech-list">
+        <li><strong>手作業依存型</strong>：AI活用も関係資産も弱い。日々の作業に追われている。</li>
+        <li><strong>効率化先行型</strong>：AI化は進んでいるが、顧客との関係が薄い。代替されやすい。</li>
+        <li><strong>属人伴走型</strong>：顧客との関係は強いが、担当者個人に依存。標準化が必要。</li>
+        <li><strong>関係資産型運用</strong>：AIで業務を効率化し、人が重要な顧客接点に集中。運用を続けるほど組織に蓄積される。</li>
+      </ul>
+      <div class="eq accent">目指す場所は、もちろん「関係資産型運用」。</div>
+    </div>
+
+    <hr class="scene-div">
+
+    <!-- SCENE 6 -->
+    <div class="scene">
+      <div class="scene-label">Output</div>
+      <h3>診断結果で返すもの</h3>
+      <div class="speech">
+        <p>最終的に、Kenshinの診断結果としてクライアントへ返すのは、単なる点数や課題一覧ではなく、次の5つです。</p>
+      </div>
+      <ul class="speech-list">
+        <li><strong>現在のEC課題</strong></li>
+        <li><strong>AIに任せるべき業務の優先順位</strong></li>
+        <li><strong>人が直接関わるべき顧客接点</strong></li>
+        <li><strong>優先的に増やすべき関係資産</strong></li>
+        <li><strong>90日間の具体的な改善計画</strong>（何をAI化するか・誰が責任を持つか・生まれた時間を何へ再投資するか・どの成果と関係資産を確認するか）</li>
+      </ul>
+      <div class="eq">この結果を、「AIと人のEC運用処方箋」として渡す。</div>
+    </div>
+
+    <hr class="scene-div">
+
+    <!-- SCENE 7 -->
+    <div class="scene">
+      <div class="scene-label">Experience Design</div>
+      <h3>診断体験自体もAI×人で</h3>
+      <div class="speech">
+        <p>また、Kenshinの診断体験自体も、AIと人の役割分担を表現できると思います。</p>
+        <p>回答内容の集計、データ整理、課題候補の抽出、レポートの初稿作成はAIが担う。一方で、数字の背景を聞く、本当の課題を見極める、優先順位を一緒に決める、90日間の約束を決める部分は、APの担当者が担います。</p>
+      </div>
+      <div class="eq green">診断結果を自動で送って終わるのではなく、AIが診断を効率化し、APの人がクライアントと一緒に結果を解釈する。この対話そのものが、クライアントとの関係資産をつくる最初の機会になる。</div>
+    </div>
+
+    <hr class="scene-div">
+
+    <!-- SCENE 8 -->
+    <div class="scene">
+      <div class="scene-label">Closing</div>
+      <h3>クロージング — Kenshinの定義</h3>
+      <div class="speech">
+        <p>最終的に、Kenshinをこのように定義したいと考えています。</p>
+      </div>
+      <div class="eq">Kenshinは、ECサイトの課題を見つけるだけの診断ではありません。現在のEC成果と運用体制を分析し、AIに任せる業務、人が担うべき顧客接点、蓄積すべき関係資産を明確にします。AIで生まれた時間を、顧客理解・対話・共創・改善へ再投資し、運用を続けるほど顧客との関係と事業ノウハウが蓄積される状態を目指します。</div>
+      <div class="eq accent">「ECの問題を見つける診断から、AIと人の最適な役割を決め、選ばれ続ける理由をつくる診断へ。」</div>
+      <div class="speech">
+        <p>KenshinでAI導入の有無を測りたいわけではありません。AIによって人を減らすのではなく、人が本当に向き合うべき顧客接点を見つける診断にしたいと思っています。その結果、効率化と顧客との関係強化を同時に実現できるものにしたいです。</p>
+        <p>今日は、この方向性について、現在のKenshinにどこまで組み込めそうか、また、診断項目や実装面でどのような課題があるか、皆さんの意見を聞かせてもらいたいです。</p>
+        <p>よろしくお願いします。</p>
+      </div>
+      <div class="tip">議論のたたき台として：「現在の診断の中で、AI×関係資産の視点で特に強化できそうな部分はどこですか？」</div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<div class="footer">
+  <p>Artpeace株式会社 — 関係資産型CS・運用 説明台本 2025</p>
+</div>
+
+</main>
+
+<script>
+document.querySelectorAll('.nav a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+const secs=document.querySelectorAll('[id]');
+const links=document.querySelectorAll('.nav a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{if(window.scrollY+80>=s.offsetTop)cur=s.id});
+  links.forEach(a=>{
+    a.classList.toggle('active',a.getAttribute('href')==='#'+cur);
+  });
+});
+</script>
+</body>
+</html>

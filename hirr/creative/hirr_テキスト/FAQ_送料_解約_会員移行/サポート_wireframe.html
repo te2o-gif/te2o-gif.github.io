@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ / サポート | 利休宝園</title>
+  <link rel="stylesheet" href="../../wireframe.css">
+</head>
+<body class="submitted">
+  <div class="topbar">予約販売・送料・解約・会員移行に関するよくある質問をまとめています。</div>
+  <header class="submitted-header">
+    <a class="submitted-logo" href="../../wireframe_index.html">ロゴ</a>
+    <nav class="submitted-nav" aria-label="グローバルナビ">
+      <a href="../商品一覧/商品一覧_wireframe.html">商品一覧</a>
+      <a href="../商品一覧/商品一覧_wireframe.html#subscription">定期便</a>
+      <a href="../利休宝園について/利休宝園について_wireframe.html">About</a>
+      <a class="active" href="サポート_wireframe.html">FAQ</a>
+      <a href="#contact">お問い合わせ</a>
+    </nav>
+    <div class="submitted-icons">♡ 🛒</div>
+  </header>
+
+  <div class="wire-dark-heading">
+    <h1>FAQ / サポート</h1>
+    <p>SUPPORT</p>
+  </div>
+
+  <main class="wire-container">
+
+    <section class="wire-title-center">
+      <p>予約販売・送料・解約・会員移行・問い合わせを1ページに集約しています。<br>商品詳細・特商法・メール文面と同じ条件を記載します。</p>
+    </section>
+
+    <section class="wire-section">
+      <h2>予約販売FAQ</h2>
+      <div class="wire-accordion">
+        <strong>Q. 予約したお米はいつ届きますか。</strong>
+        <span style="float:right">＋</span>
+        <p style="margin:12px 0 0;color:#596272;">A. 2026年10月中旬以降、順次発送します。</p>
+      </div>
+      <div class="wire-accordion">
+        <strong>Q. 注文時に決済されますか。</strong>
+        <span style="float:right">＋</span>
+        <p style="margin:12px 0 0;color:#596272;">A. 予約商品は注文時に一括決済となります。</p>
+      </div>
+      <div class="wire-accordion">
+        <strong>Q. 予約販売と通常販売の違いは何ですか。</strong>
+        <span style="float:right">＋</span>
+        <p style="margin:12px 0 0;color:#596272;">A. 予約販売は収穫前に注文し、発送は後日となる買い方です。通常販売は今買えるお米で、受注後順次発送します。</p>
+      </div>
+      <div class="wire-accordion">
+        <strong>Q. 予約定期便は何回届きますか。</strong>
+        <span style="float:right">＋</span>
+        <p style="margin:12px 0 0;color:#596272;">A. 6か月または12か月など、商品ごとに商品詳細ページで表示します。</p>
+      </div>
+      <div class="wire-accordion">
+        <strong>Q. 予約定期便と通常定期便の違いは何ですか。</strong>
+        <span style="float:right">＋</span>
+        <p style="margin:12px 0 0;color:#596272;">A. 予約定期便は注文時一括決済で、初回発送は10月中旬以降です。通常定期便は都度決済となります。</p>
+      </div>
+      <div class="wire-accordion">
+        <strong>Q. 玄米24kg予約とは何ですか。</strong>
+        <span style="float:right">＋</span>
+        <p style="margin:12px 0 0;color:#596272;">A. まとめて確保したい方向けの特別ラインです。送料条件は商品詳細で確認できます。</p>
+      </div>
+      <div class="wire-actions">
+        <a class="wire-btn secondary" href="../予約販売とは/予約販売とは_wireframe.html">予約販売について詳しく</a>
+      </div>
+    </section>
+
+    <section class="wire-section" id="shipping">
+      <h2>送料と配送について</h2>
+      <div class="wire-panel" style="background:#fffbe8;border-color:#dec476;margin-bottom:28px;">
+        <p>全品送料無料ではなく、地域別送料を適用します。ecforceの「商品の大きさ」設定で段階送料を実装します。</p>
+      </div>
+      <table class="wire-table">
+        <tr>
+          <th>商品</th>
+          <th>送料体系（暫定）</th>
+        </tr>
+        <tr>
+          <th>5kg</th>
+          <td>大きさ1000想定。地域別送料。</td>
+        </tr>
+        <tr>
+          <th>10kg / 5kg×2</th>
+          <td>大きさ2000想定。同一送料枠に入れるか要決定。</td>
+        </tr>
+        <tr>
+          <th>5kg×3以上</th>
+          <td>大きさ2001以上の次段階送料。</td>
+        </tr>
+        <tr>
+          <th>玄米24kg</th>
+          <td>別配送パターンまたは送料込み価格を検討。</td>
+        </tr>
+        <tr>
+          <th>パックご飯</th>
+          <td>通常米と別送料体系の可能性あり。</td>
+        </tr>
+      </table>
+    </section>
+
+    <section class="wire-section" id="cancel">
+      <h2>解約・キャンセル・返金</h2>
+      <div class="wire-panel" style="background:#fffbe8;border-color:#dec476;border-width:2px;margin-bottom:28px;">
+        <p><strong>正式条件を記載するエリアです。</strong><br>
+        予約商品・予約定期便・通常定期でルールが異なる場合は表で分けます。特商法と必ず一致させます。</p>
+      </div>
+      <div class="wire-card-grid">
+        <div class="wire-card">
+          <h3>予約商品のキャンセル</h3>
+          <p>キャンセル可能期限・手数料・返金方法を記載</p>
+        </div>
+        <div class="wire-card">
+          <h3>予約定期便の途中解約</h3>
+          <p>回数縛り・発送準備後の扱いを記載</p>
+        </div>
+        <div class="wire-card">
+          <h3>返金方法</h3>
+          <p>決済方法ごとの返金タイミングを記載</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wire-section">
+      <h2>会員移行・パスワード再設定</h2>
+      <div class="wire-card-grid">
+        <div class="wire-card">
+          <h3>Shopifyで登録済みの方</h3>
+          <p>ecforce移行後はパスワード再設定が必要になる場合があります。メールアドレスは引き継ぎます。</p>
+          <div class="wire-actions"><a class="wire-btn secondary" href="#">パスワード再設定へ</a></div>
+        </div>
+        <div class="wire-card">
+          <h3>ログインできない場合</h3>
+          <p>メールアドレス・迷惑メールフォルダ・再設定メールの確認導線を用意します。</p>
+          <div class="wire-actions"><a class="wire-btn secondary" href="#contact">問い合わせる</a></div>
+        </div>
+        <div class="wire-card">
+          <h3>過去の注文履歴について</h3>
+          <p>Shopify時代の注文履歴はecforce上では確認できません。ご了承ください。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wire-section" id="law">
+      <h2>特商法・利用規約</h2>
+      <div class="wire-card-grid">
+        <a class="wire-card" href="#">
+          <h3>特定商取引法に基づく表記</h3>
+          <p>事業者情報・支払い・引渡し時期・返品条件。</p>
+        </a>
+        <a class="wire-card" href="#">
+          <h3>利用規約</h3>
+          <p>会員・購入・定期便・禁止事項。</p>
+        </a>
+        <a class="wire-card" href="#">
+          <h3>プライバシーポリシー</h3>
+          <p>個人情報の取り扱い。</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="wire-section wire-panel strong wire-title-center" id="contact">
+      <h2>解決しない場合はお問い合わせへ</h2>
+      <p>返信先は <code>contact@rikyu-hoen.com</code> を想定。ecforceの問い合わせ管理に接続します。</p>
+      <div class="wire-actions">
+        <a class="wire-btn primary-blue" href="#">お問い合わせフォーム</a>
+        <a class="wire-btn secondary" href="../商品一覧/商品一覧_wireframe.html">予約商品へ戻る</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="submitted-footer">
+    <div class="submitted-footer-grid">
+      <div>
+        <div class="submitted-logo">ロゴ</div>
+        <p>〒999-0121<br>山形県東置賜郡川西町大字上小松932番地</p>
+      </div>
+      <div>
+        <h3>MENU</h3>
+        <p><a href="../商品一覧/商品一覧_wireframe.html">商品一覧</a></p>
+        <p><a href="../商品一覧/商品一覧_wireframe.html#subscription">定期便</a></p>
+        <p><a href="../利休宝園について/利休宝園について_wireframe.html">About</a></p>
+        <p><a href="サポート_wireframe.html">FAQ</a></p>
+      </div>
+      <div>
+        <h3>SUPPORT</h3>
+        <p><a href="#contact">お問い合わせ</a></p>
+        <p><a href="#law">特定商取引法に基づく表記</a></p>
+        <p><a href="../予約販売とは/予約販売とは_wireframe.html">予約販売とは</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCA案件：新井イニシアチブ戦略 | 2026.06.12</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif; background: #F4F6FA; color: #1a1a2e; line-height: 1.7; font-size: 15px; }
+  .container { max-width: 960px; margin: 0 auto; padding: 32px 20px; }
+
+  .page-header { background: linear-gradient(135deg, #1F3864 0%, #2E74B5 100%); color: white; border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; }
+  .page-header h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .page-header .sub { font-size: 13px; opacity: 0.8; }
+  .badge-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .badge { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; padding: 4px 14px; font-size: 12px; }
+
+  .section { background: white; border-radius: 10px; padding: 28px 32px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .section-title { font-size: 17px; font-weight: 700; color: #1F3864; border-left: 4px solid #2E74B5; padding-left: 12px; margin-bottom: 20px; }
+
+  .alert { border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; font-size: 14px; }
+  .alert-red { background: #FFF0F0; border-left: 4px solid #D32F2F; color: #7f1f1f; }
+  .alert-blue { background: #EEF4FF; border-left: 4px solid #2E74B5; color: #1F3864; }
+  .alert-green { background: #F0FFF4; border-left: 4px solid #2E7D32; color: #1B5E20; }
+  .alert-orange { background: #FFF8E1; border-left: 4px solid #F57F17; color: #7f4f00; }
+  .alert-title { font-weight: 700; margin-bottom: 6px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-bottom: 16px; }
+  th { background: #1F3864; color: white; padding: 10px 14px; text-align: left; font-weight: 600; }
+  td { padding: 10px 14px; border-bottom: 1px solid #E8EDF5; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #F8FAFF; }
+  .tag { display: inline-block; padding: 2px 9px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+  .tag-red { background: #FFEBEE; color: #C62828; }
+  .tag-orange { background: #FFF3E0; color: #E65100; }
+  .tag-green { background: #E8F5E9; color: #2E7D32; }
+  .tag-blue { background: #E3F2FD; color: #1565C0; }
+  .tag-gray { background: #F5F5F5; color: #616161; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card { background: #F8FAFF; border: 1px solid #D0DDF0; border-radius: 8px; padding: 18px 20px; }
+  .card-title { font-weight: 700; color: #1F3864; margin-bottom: 10px; font-size: 14px; }
+
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: #D0DDF0; }
+  .tl-item { position: relative; margin-bottom: 20px; }
+  .tl-item::before { content: ''; position: absolute; left: -24px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: #2E74B5; border: 2px solid white; box-shadow: 0 0 0 2px #2E74B5; }
+  .tl-item.now::before { background: #D32F2F; box-shadow: 0 0 0 2px #D32F2F; }
+  .tl-date { font-size: 12px; color: #888; margin-bottom: 3px; }
+  .tl-content { font-size: 14px; }
+  .tl-content strong { color: #1F3864; }
+
+  .script-block { background: #F8FAFF; border: 1px solid #B0C4DE; border-radius: 8px; padding: 18px 22px; margin-bottom: 12px; }
+  .script-scene { font-size: 11px; color: #888; margin-bottom: 6px; font-weight: 600; letter-spacing: 0.05em; }
+  .script-text { font-size: 14px; line-height: 1.8; color: #1a1a2e; }
+  .script-text em { color: #1565C0; font-style: normal; font-weight: 600; }
+  .script-note { font-size: 11.5px; color: #888; margin-top: 8px; padding-top: 8px; border-top: 1px solid #dce6f4; }
+
+  .priority-item { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid #EEF2FA; }
+  .priority-item:last-child { border-bottom: none; }
+  .priority-num { width: 30px; height: 30px; border-radius: 50%; background: #1F3864; color: white; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .priority-body { flex: 1; }
+  .priority-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+  .priority-desc { font-size: 13px; color: #555; }
+  .priority-why { font-size: 12px; color: #555; margin-top: 6px; background: #EEF4FF; padding: 6px 10px; border-radius: 5px; }
+
+  ul.list { padding-left: 18px; }
+  ul.list li { margin-bottom: 6px; font-size: 14px; }
+  ul.list li::marker { color: #2E74B5; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="page-header">
+  <h1>TCA（コンテンツシード）案件 ─ 新井イニシアチブ戦略</h1>
+  <div class="sub">作成：2026年6月12日　｜　LIME 新井</div>
+  <div class="badge-row">
+    <span class="badge">7月 本格始動</span>
+    <span class="badge">9月末 ローンチ</span>
+    <span class="badge">目標売上 9.3億（現状6.2億）</span>
+    <span class="badge">レベニューシェア 5〜8%（最低保証80万/月）</span>
+  </div>
+</div>
+
+<!-- ① 案件の本質 -->
+<div class="section">
+  <div class="section-title">① この案件の本質 ─ なぜ新井が必要か</div>
+
+  <div class="alert alert-blue">
+    <div class="alert-title">案件構造を一言で言うと</div>
+    光田（SHISHI/LIME役員）が長年かけて関係構築してきた案件を、初期費用ゼロ・レベニューシェアのBPOモデルで受注した。システムは森が担う。そこに「EC運営の実動部隊」としてアートピース（LIME傘下）の新井が入る。<strong>新井がいなければBPOが成立しない。</strong>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">LIME側の役割分担</div>
+      <table>
+        <tr><td>光田（SHISHI/LIME役員）</td><td>戦略・全体統括・CS関係</td></tr>
+        <tr><td>森（LIME役員）</td><td>FlexBX構築・システム開発</td></tr>
+        <tr><td>渡邊</td><td>システム実装・API連携</td></tr>
+        <tr><td>高野</td><td>データ分析・KPI・BI</td></tr>
+        <tr><td>水田</td><td>上流工程・契約推進</td></tr>
+        <tr style="background:#EEF4FF"><td><strong>新井（私）</strong></td><td><strong>PM・CS責任者・BPO全般</strong></td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title">コンテンツシード側</div>
+      <table>
+        <tr><td>大塚</td><td>社長・最終承認</td></tr>
+        <tr><td>新倉</td><td>役員・現場統括</td></tr>
+        <tr><td>片桐（金髪ボブ）</td><td>現場運営・先輩 ─ キーパーソン</td></tr>
+        <tr><td>関口</td><td>現場運営・後輩<br><span class="tag tag-red">「辞める」発言あり</span></td></tr>
+        <tr><td>八重樫</td><td>CSチーム</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="alert alert-orange">
+    <div class="alert-title">提案書（スライド28）に記載された新井の役割</div>
+    「プロジェクトマネージャー ─ PM・進行管理・カスタマーサクセスチーム責任者」<br>
+    つまり<strong>構築以外のすべての実務オペレーションを統括する責任者</strong>。光田が「描いた絵」を、新井が「現場で動かす」という役割分担。3年計画のうち、CS・受発注運用は<strong>1〜2年目はLIME（新井）主導</strong>。
+  </div>
+</div>
+
+<!-- ② 担当業務の全容 -->
+<div class="section">
+  <div class="section-title">② 新井が担う業務の全容 ─「構築以外」の範囲</div>
+
+  <table>
+    <tr><th>カテゴリ</th><th>具体的な業務</th><th>移管リスク</th><th>優先度</th></tr>
+    <tr>
+      <td><strong>受注・出荷</strong></td>
+      <td>受注〆・販売報告リスト・ピッキング依頼・出荷指示ファイル（5点セット）・GoQ取込・キャンセル処理・発送完了確認</td>
+      <td><span class="tag tag-red">高</span></td>
+      <td><span class="tag tag-red">最優先</span></td>
+    </tr>
+    <tr>
+      <td><strong>在庫管理</strong></td>
+      <td>滝山在庫スプシ更新・棚卸し反映・産廃手配・不足リスト・GoQステータス整理</td>
+      <td><span class="tag tag-red">高</span></td>
+      <td><span class="tag tag-red">最優先</span></td>
+    </tr>
+    <tr>
+      <td><strong>商品登録</strong></td>
+      <td>CSV一括登録・タイトル連結くん整形・カテゴリ設定・FTP画像アップロード・個別登録</td>
+      <td><span class="tag tag-red">高</span></td>
+      <td><span class="tag tag-orange">FlexBX移行後に標準化</span></td>
+    </tr>
+    <tr>
+      <td><strong>CS対応</strong></td>
+      <td>Re:lation（メール）対応・スマイルフォン（電話）・不良品対応</td>
+      <td><span class="tag tag-orange">中</span></td>
+      <td><span class="tag tag-orange">2番手</span></td>
+    </tr>
+    <tr>
+      <td><strong>コンテンツ制作</strong></td>
+      <td>商品画像・SNS告知画像・WordPressページ（月10〜15P）・バナー・LP・プレスリリース</td>
+      <td><span class="tag tag-orange">中</span></td>
+      <td><span class="tag tag-orange">3番手</span></td>
+    </tr>
+    <tr>
+      <td><strong>マーケ・広告</strong></td>
+      <td>Google広告・X広告・Criteo・LINE公式・X投稿・Instagram（立ち上げ）・メルマガ</td>
+      <td><span class="tag tag-orange">中</span></td>
+      <td><span class="tag tag-blue">並行で学習・引き継ぎ</span></td>
+    </tr>
+    <tr>
+      <td><strong>経理・事務</strong></td>
+      <td>委託商品売上集計・決済代行請求管理・広告費請求管理</td>
+      <td><span class="tag tag-orange">中</span></td>
+      <td><span class="tag tag-gray">4番手</span></td>
+    </tr>
+    <tr>
+      <td><strong>SOP・SLA設計</strong></td>
+      <td>全業務SOP作成・SLA基準設定・移管計画管理・ナレッジ四半期納品</td>
+      <td>─</td>
+      <td><span class="tag tag-red">最優先（新井が主導設計）</span></td>
+    </tr>
+  </table>
+</div>
+
+<!-- ③ 現状の課題と打ち手 -->
+<div class="section">
+  <div class="section-title">③ 新井が直面する3つの課題と打ち手</div>
+
+  <div class="priority-item">
+    <div class="priority-num">1</div>
+    <div class="priority-body">
+      <div class="priority-title">業務フローがブラックボックス</div>
+      <div class="priority-desc">受注〜出荷のフロー（GoQロジ・滝山連携）は独自手順が多く、片桐さんの頭の中にしかない。移管リスク「高」領域が最も集中している。</div>
+      <div class="priority-why">→ <strong>打ち手：</strong>ヒアリングシートを今週中に片桐さんに送付。「引き取るために理解したい」というスタンスで接触する。</div>
+    </div>
+  </div>
+
+  <div class="priority-item">
+    <div class="priority-num">2</div>
+    <div class="priority-body">
+      <div class="priority-title">片桐・関口との関係がゼロ</div>
+      <div class="priority-desc">現場は疲弊・離職リスクあり。「また外から管理しに来た」と受け取られると、情報が出てこなくなる。</div>
+      <div class="priority-why">→ <strong>打ち手：</strong>最初の接触を「教えてもらいに来た人」として設計する。「私が引き取る、負担を減らすために来た」を最初に伝える。</div>
+    </div>
+  </div>
+
+  <div class="priority-item">
+    <div class="priority-num">3</div>
+    <div class="priority-body">
+      <div class="priority-title">アートピース社内の実務体制が未確定</div>
+      <div class="priority-desc">WBSには新井担当が39業務以上。1人では物理的に回らない。</div>
+      <div class="priority-why">→ <strong>打ち手：</strong>7月本格始動までに社内で1〜2名を明確にアサインする。これを社内MTGで決める（最重要社内議題）。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ④ 次回MTGの台本 -->
+<div class="section">
+  <div class="section-title">④ 次回MTG（6/12）での立ち回り ─ 台本</div>
+
+  <div class="alert alert-green">
+    <div class="alert-title">今日のMTGで目指す結果</div>
+    「構築以外は新井が主導する」という認識をチーム全体で合わせること。そのために「7月から何をするか」の具体的な着手計画を自分から提示する。
+  </div>
+
+  <div class="script-block">
+    <div class="script-scene">【開幕】冒頭で先手を打つ（2分）</div>
+    <div class="script-text">
+      「今日、私から一点確認させてください。7月から本格始動するにあたって、<em>構築以外のオペレーション全般は私が責任を持って進める</em>という認識でいます。そこで6月中にやっておくべきことを整理して提案したいのですが、少しお時間いただけますか。」
+    </div>
+    <div class="script-note">→「構築以外は新井」という役割境界を、全員が聞いている状態で宣言する。光田さんが同意すれば、コンテンツシード側も同じ認識になる。</div>
+  </div>
+
+  <div class="script-block">
+    <div class="script-scene">【提案1】ヒアリングの進め方を自分から提示する</div>
+    <div class="script-text">
+      「片桐さん・関口さんに、<em>今の業務フローを教えていただくためのヒアリングシートを今週中にお送りしたい</em>と思っています。受注・出荷・CS・商品登録を中心に、私が引き取るための準備として使わせてください。森さんの要件ヒアリングとの切り分けも確認させてください。」
+    </div>
+    <div class="script-note">→ ヒアリングシートはすでに完成している。「今週中に送る」と期日を宣言することで行動力を示す。</div>
+  </div>
+
+  <div class="script-block">
+    <div class="script-scene">【提案2】移管の優先順位を業務仕分け表を元に提案する</div>
+    <div class="script-text">
+      「業務仕分け提案表を拝見しました。私の担当は受注・出荷・在庫管理が移管リスク"高"になっています。<em>この領域を9月ローンチ前に並行運用できる状態にするには、6月中にSOPの作成を始める必要があります。</em>今日、片桐さんとのヒアリング設計を決めさせてください。」
+    </div>
+    <div class="script-note">→ WBSと仕分け表を読み込んでいることを示しつつ、「だから今やること」を逆算して提案する。数字で語る習慣を見せる。</div>
+  </div>
+
+  <div class="script-block">
+    <div class="script-scene">【提案3】スコープ拡張（一迅社・アオペラ）への運営側の意見を出す</div>
+    <div class="script-text">
+      「6/13付の範囲拡張のご相談資料（一迅社・アオペラ）も確認しました。パターンA/Bの判断は御社次第ですが、<em>運営面では、THEキャラの業務フローが安定してからでないと並行は難しい</em>と考えています。優先順位の確認をしてもよいですか。」
+    </div>
+    <div class="script-note">→ 最新資料を把握していることを示す。運営側の現実的な意見として発言し、「分かっている人」ポジションを確立する。</div>
+  </div>
+
+  <div class="script-block">
+    <div class="script-scene">【クロージング】今日の決定事項を自分でまとめる</div>
+    <div class="script-text">
+      「本日の確認事項をまとめます。①ヒアリングシートを6/13（金）中に片桐さん・関口さんに送付、②業務仕分け表を6/19（金）MTGまでに共有・確認、③アオペラ・一迅社のスコープはTHEキャラ安定後を前提に調整する、という認識でよいでしょうか。」
+    </div>
+    <div class="script-note">→ 議事まとめを自分でやる。PMとしての「仕切り」能力を自然に示す。これを継続するだけで、徐々にリーダーシップが定着する。</div>
+  </div>
+</div>
+
+<!-- ⑤ 7月ロードマップ -->
+<div class="section">
+  <div class="section-title">⑤ 7月本格始動に向けたロードマップ</div>
+
+  <div class="timeline">
+    <div class="tl-item now">
+      <div class="tl-date">今週（6/10〜6/13）</div>
+      <div class="tl-content">
+        <strong>業務仕分け表の確認</strong>（水田さん修正版）<br>
+        <strong>ヒアリングシート送付</strong>（片桐さん・関口さん宛）<br>
+        Backlogへ先方メンバー招待
+      </div>
+    </div>
+    <div class="tl-item now">
+      <div class="tl-date">6/12（金）定例MTG ← 今日</div>
+      <div class="tl-content">
+        <strong>「構築以外は新井」の役割境界を全員の前で確認</strong><br>
+        ヒアリング・SOP着手の合意を取る<br>
+        一迅社・アオペラ スコープ優先順位の確認
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">6月中</div>
+      <div class="tl-content">
+        <strong>片桐さんとの1on1ヒアリング</strong>（受注・出荷・CS中心）<br>
+        受注〜出荷フローのAS-IS可視化（フロー図作成）<br>
+        ハム太郎LP 4点決定（ドメイン・サーバー・素材・掲載情報）<br>
+        契約書締結（7月末目標）<br>
+        アートピース社内の実務担当アサイン（社内MTGで確定）
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">7月〜（本格始動）</div>
+      <div class="tl-content">
+        <strong>受注・出荷・CS対応のSOP作成開始</strong><br>
+        週次MTGで「私のパート」として進捗報告<br>
+        Criteo・Google広告の権限取得・引き継ぎ開始<br>
+        FlexBX要件定義フリーズ（7月末）への対応<br>
+        KPI策定議論の本格化
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">8〜9月（並行運用期）</div>
+      <div class="tl-content">
+        <strong>受注・出荷の並行稼働（最低2週間）監督</strong><br>
+        MakeShop → FlexBX 移行時のCS・受注体制確立<br>
+        データ移行：商品CSV変換・基礎情報登録（弊社担当分）<br>
+        9月末ローンチ → 10月オープン
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">10月〜（運用本格稼働）</div>
+      <div class="tl-content">
+        FlexBX新環境での全業務オペレーション開始<br>
+        CRM/LINE・メルマガ設計の実装<br>
+        SEO・広告施策の本格展開<br>
+        四半期ごとのSOP・ナレッジ納品開始
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ⑥ イニシアチブ3原則 -->
+<div class="section">
+  <div class="section-title">⑥ 新井がイニシアチブを取るための3原則</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">原則1：「助けに来た人」として入る</div>
+      <p style="font-size:13px;color:#555;">片桐さん・関口さんは疲弊している。「管理しに来た人」ではなく「引き取りに来た人」として最初の接触を設計する。最初のヒアリングでは相手の業務負荷への共感から入ること。「私が引き受けるので、教えてください」が正しい入り口。</p>
+    </div>
+    <div class="card">
+      <div class="card-title">原則2：「具体的なNext Action」で動く</div>
+      <p style="font-size:13px;color:#555;">MTGで「〜と思います」で終わらず、「〇日までに〇〇します」まで言い切る。議事まとめも自分でやる。「仕切れる人」として認知されることが、CS責任者としての地位を確立する最短経路。</p>
+    </div>
+    <div class="card">
+      <div class="card-title">原則3：棲み分けを守る</div>
+      <p style="font-size:13px;color:#555;">「戦略は光田・構築は森・運用は新井」の棲み分けを守る。戦略の土俵で光田と競合しない。その代わり、オペレーションの全領域では誰よりも詳しい状態を作る。それが自然なリーダーシップになる。</p>
+    </div>
+    <div class="card">
+      <div class="card-title">ボーナス：数字で語る習慣を今から</div>
+      <p style="font-size:13px;color:#555;">「受注〜出荷に1タイトル40〜60分かかっている」「月商3,245万・粗利率23.4%」「事後通販比率80.4%」という数字を把握した上で発言する。数字を持っている人が自然にリーダーシップを取れる。</p>
+    </div>
+  </div>
+
+  <div class="alert alert-red" style="margin-top:16px;">
+    <div class="alert-title">やってはいけないこと</div>
+    <ul class="list">
+      <li>「まだ案件理解が浅いので…」という前置きをMTGで言わない。理解していなくても「確認させてください」で進める。</li>
+      <li>光田さんにBPO運用の全事項をお伺いしない。新井の判断で動く領域を早めに確立する。</li>
+      <li>ヒアリングを後回しにしない。7月本格始動から逆算すると、6月のヒアリング完了が必須条件。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ⑦ 今日の確認事項 -->
+<div class="section">
+  <div class="section-title">⑦ 6/12 MTGで確認・決定すること</div>
+  <table>
+    <tr><th>確認事項</th><th>期待する結論</th></tr>
+    <tr>
+      <td>新井の役割境界の確認（「構築以外は新井」）</td>
+      <td>全員の前で合意。以降はこの認識で動く</td>
+    </tr>
+    <tr>
+      <td>片桐さん・関口さんへのヒアリング設計</td>
+      <td>今週中（6/13）にシートを送付することを承認</td>
+    </tr>
+    <tr>
+      <td>業務仕分け表の展開タイミング</td>
+      <td>6/19のMTGでCSに展開する方針を確認</td>
+    </tr>
+    <tr>
+      <td>一迅社・アオペラのスコープ優先順位</td>
+      <td>THEキャラ安定後（10月以降）を前提に調整する方向</td>
+    </tr>
+    <tr>
+      <td>ハム太郎LP 4点決定の期限</td>
+      <td>6月中に決定することの合意</td>
+    </tr>
+  </table>
+</div>
+
+<p style="text-align:center;font-size:11px;color:#aaa;margin-top:20px;">Generated by LIME 新井 ｜ 2026.06.12 ｜ TCA案件 内部資料</p>
+
+</div>
+</body>
+</html>
